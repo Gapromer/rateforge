@@ -2,6 +2,10 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2.0.2] — 2026-12-26
+### Changed
+- Connected live Stripe Payment Link (`https://buy.stripe.com/5kQ14g2HS9LccGjfHF7AI00`) in `src/config/monetization.ts` for Day-1 monetization.
+
 ## [2.0.1] — 2026-12-26
 ### Changed
 - Set live production URL (`https://rateforge.ts6rp4bchc.workers.dev`) in `src/config/siteData.json`, `index.html`, and `/marketing/` launch assets.

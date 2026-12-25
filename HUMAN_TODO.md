@@ -28,13 +28,10 @@ Edit **`src/config/siteData.json`** (automatically feeds app, canonical tags, `o
 - `operatorName` & `jurisdiction` → your legal info (for `/privacy` and `/terms`)
 - Re-run `npm run build`.
 
-## 3. Connect Day-1 Monetization & Upload the Ready-Made Pro Kit
-The **$19 Pro Freelance Kit** is already written and zipped locally at:
-- **`/Users/tonyditria/Desktop/zero-budget-startup/pro-kit/RateForge-Pro-Freelance-Kit-v1.zip`** *(gitignored on purpose so it stays private if your GitHub repo is public!)*
-
-1. Create a free **LemonSqueezy** (or **Stripe Payment Links**) product at `$19` and upload that zip file.
-2. Paste your real checkout URL into `proKit.checkoutUrl` in **`src/config/monetization.ts`**.
-3. Replace placeholder URLs in `affiliateStack` in **`src/config/monetization.ts`** with your approved partner links.
+## 3. Monetization Status (Day-1 Revenue Connected!)
+- [x] **Stripe Payment Link live** in `src/config/monetization.ts` (`https://buy.stripe.com/5kQ14g2HS9LccGjfHF7AI00`).
+- [ ] Optional: replace placeholder URLs in `affiliateStack` in **`src/config/monetization.ts`** once approved to partner programs.
+- [ ] Optional: update `operatorName`, `contactEmail`, and `jurisdiction` in **`src/config/siteData.json`** (currently placeholders on `/privacy` and `/terms`).
 
 ## 4. Launch & Indexing Checklist
 1. Submit `https://<YOUR_DOMAIN>/sitemap.xml` to Google Search Console & Bing Webmaster Tools.

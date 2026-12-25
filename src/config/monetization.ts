@@ -19,7 +19,7 @@ export const MONETIZATION_CONFIG = {
     name: 'RateForge Pro Freelance Kit',
     priceDisplay: '$19',
     billingNote: 'One-time payment · Instant download',
-    checkoutUrl: 'https://checkout.lemonsqueezy.com/buy/REPLACE_WITH_YOUR_PRODUCT_ID',
+    checkoutUrl: 'https://buy.stripe.com/5kQ14g2HS9LccGjfHF7AI00',
     shortPitch:
       'Close higher-rate clients with battle-tested proposal, SOW, pricing matrix, and rate-increase email templates.',
     includes: [
