@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2.0.1] — 2026-12-26
+### Changed
+- Set live production URL (`https://rateforge.ts6rp4bchc.workers.dev`) in `src/config/siteData.json`, `index.html`, and `/marketing/` launch assets.
+- Added `wrangler.jsonc` for Cloudflare Workers Static Assets deployment.
+
 ## [2.0.0] — 2026-12-25
 ### Added
 - **Real Pro Freelance Kit Digital Product:** Authored all 5 editable templates + buyer README and packaged into `pro-kit/RateForge-Pro-Freelance-Kit-v1.zip` (excluded from public Git via `.gitignore` for revenue protection).

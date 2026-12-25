@@ -1,6 +1,6 @@
 # RateForge — Zero-Budget Launch & Marketing Playbook
 
-Replace `https://rateforge.example.com` with your live domain before posting.
+Replace `https://rateforge.ts6rp4bchc.workers.dev` with your live domain before posting.
 
 ---
 
@@ -21,7 +21,7 @@ What it does:
 
 There are also pre-loaded presets for Web Developers, UX Designers, Copywriters, Video Editors, and Marketing Consultants.
 
-Link: https://rateforge.example.com
+Link: https://rateforge.ts6rp4bchc.workers.dev
 
 Would love honest feedback on any edge cases or tax/billing scenarios you'd want added!
 
@@ -58,7 +58,7 @@ I built RateForge to turn this into a complete pricing workspace:
 100% free. 100% client-side. No login. No email gate.
 
 Try it with presets for devs, designers, copywriters, video editors & consultants:
-https://rateforge.example.com
+https://rateforge.ts6rp4bchc.workers.dev
 
 ---
 
@@ -74,7 +74,7 @@ When you quote using a salaried hourly rate, you quietly absorb:
 
 I just launched **RateForge**, a free, browser-based pricing suite built to calculate your sustainable hourly rate, day rate, fixed-price project quote, and monthly retainer — plus one-click printable client estimates.
 
-No signup required. Try it here: https://rateforge.example.com
+No signup required. Try it here: https://rateforge.ts6rp4bchc.workers.dev
 
 What’s the biggest pricing mistake you made in your first year of freelancing?
 
