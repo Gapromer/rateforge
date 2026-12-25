@@ -47,8 +47,14 @@ async function loadSeoPages() {
   }
 }
 
+function buildCanonicalUrl(slug) {
+  if (slug === '/') return `${SITE_URL}/`;
+  const clean = slug.replace(/^\/+|\/+$/g, '');
+  return `${SITE_URL}/${clean}/`;
+}
+
 function buildJsonLd(route) {
-  const url = `${SITE_URL}${route.slug === '/' ? '/' : route.slug}`;
+  const url = buildCanonicalUrl(route.slug);
   const graph = [];
 
   if (route.slug.startsWith('/guides/')) {
@@ -170,7 +176,7 @@ async function main() {
   const ogImageUrl = `${SITE_URL}/og-image.png`;
 
   for (const route of routes) {
-    const canonical = `${SITE_URL}${route.slug === '/' ? '/' : route.slug}`;
+    const canonical = buildCanonicalUrl(route.slug);
     let html = baseHtml
       .replace(/<title>[\s\S]*?<\/title>/, `<title>${escapeAttr(route.title)}</title>`)
       .replace(
@@ -230,7 +236,7 @@ async function main() {
   const sitemapUrls = routes
     .map(
       (r) => `  <url>
-    <loc>${SITE_URL}${r.slug === '/' ? '/' : r.slug}</loc>
+    <loc>${buildCanonicalUrl(r.slug)}</loc>
     <lastmod>${TODAY}</lastmod>
     <changefreq>monthly</changefreq>
     <priority>${r.priority}</priority>
