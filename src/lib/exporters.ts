@@ -1,5 +1,13 @@
 import { formatMoney, type CurrencyCode } from '../config/site';
-import type { QuoteInputs, QuoteResults, RateInputs, RateResults, RetainerInputs, RetainerResults } from './calculator';
+import {
+  calculateAnchorQuoteOptions,
+  type QuoteInputs,
+  type QuoteResults,
+  type RateInputs,
+  type RateResults,
+  type RetainerInputs,
+  type RetainerResults,
+} from './calculator';
 
 export function downloadTextFile(filename: string, content: string, mime = 'text/plain;charset=utf-8'): void {
   const blob = new Blob([content], { type: mime });
@@ -49,6 +57,13 @@ export function generateQuoteMarkdown(
     })
     .join('\n');
 
+  const anchors = calculateAnchorQuoteOptions(inputs, results)
+    .map(
+      (opt) =>
+        `| ${opt.name} (${opt.tag}) | ${formatMoney(opt.total, currency)} | ${formatMoney(opt.deposit, currency)} | ${opt.summary} |`
+    )
+    .join('\n');
+
   return `# Project Estimate: ${inputs.projectTitle}
 
 **Prepared for:** ${inputs.clientName}  
@@ -66,6 +81,11 @@ ${rows}
 ${results.rushAmount > 0 ? `- Rush Multiplier (${inputs.rushMultiplier}×): +${formatMoney(results.rushAmount, currency)}\n` : ''}${results.discountAmount > 0 ? `- Discount (${inputs.discountPercent}%): -${formatMoney(results.discountAmount, currency)}\n` : ''}- **Total Project Fee: ${formatMoney(results.total, currency)}**
 - Total Estimated Effort: ${results.totalHours}h (Effective rate: ${formatMoney(results.effectiveHourlyRate, currency)}/h)
 
+## 3-Tier Anchor Options (Good / Better / Best)
+| Option | Investment | Upfront Deposit (${inputs.depositPercent}%) | Includes |
+|---|---:|---:|---|
+${anchors}
+
 ## Payment Schedule
 - Upfront Deposit (${inputs.depositPercent}%): ${formatMoney(results.depositAmount, currency)}
 - Final Balance on Completion: ${formatMoney(results.finalBalance, currency)}
@@ -73,6 +93,40 @@ ${results.rushAmount > 0 ? `- Rush Multiplier (${inputs.rushMultiplier}×): +${f
 ---
 *Generated with RateForge — Free Freelance Rate & Quote Suite*
 `;
+}
+
+export function generateQuoteEmail(
+  inputs: QuoteInputs,
+  results: QuoteResults,
+  currency: CurrencyCode,
+  includeThreeTiers = false
+): string {
+  const deliverables = inputs.items.map((item) => `• ${item.title}`).join('\n');
+  const anchors = includeThreeTiers
+    ? '\nInvestment Options:\n' +
+      calculateAnchorQuoteOptions(inputs, results)
+        .map((opt) => `• ${opt.name} (${opt.tag}): ${formatMoney(opt.total, currency)} — ${opt.summary}`)
+        .join('\n') +
+      '\n'
+    : `\nTotal Project Fee: ${formatMoney(results.total, currency)} (valid for ${inputs.validDays} days)\n`;
+
+  return `Subject: Proposal & Estimate — ${inputs.projectTitle}
+
+Hi ${inputs.clientName || 'there'},
+
+Thanks again for sharing the details for ${inputs.projectTitle}. Based on our scope discussion, here is a clear estimate:
+
+Included Deliverables:
+${deliverables}
+${anchors}
+Payment Schedule:
+• ${inputs.depositPercent}% upfront deposit (${formatMoney(results.depositAmount, currency)}) to reserve kickoff capacity
+• Remaining balance (${formatMoney(results.finalBalance, currency)}) on completion prior to final handoff
+
+Let me know which option fits best (or if you'd like to adjust Phase 1 scope) and I'll send over the quick SOW + deposit invoice to get started.
+
+Best,
+[Your Name]`;
 }
 
 export function generateQuoteCsv(

@@ -7,7 +7,9 @@ import { RetainerPlanner } from './components/RetainerPlanner';
 import { MonetizationSection, ProKitModal } from './components/MonetizationSection';
 import { HistoryPanel } from './components/HistoryPanel';
 import { SeoContentSection } from './components/SeoContentSection';
+import { CommandPaletteModal } from './components/CommandPaletteModal';
 import { LegalPage } from './pages/LegalPage';
+import { GuidePage } from './pages/GuidePage';
 import {
   DEFAULT_QUOTE_INPUTS,
   DEFAULT_RATE_INPUTS,
@@ -36,6 +38,8 @@ import {
 } from './lib/storage';
 import { buildShareUrl, readShareParams } from './lib/shareUrl';
 import { downloadTextFile } from './lib/exporters';
+
+const GUIDE_PATH = '/guides/how-to-calculate-freelance-rate';
 
 function updateHeadMeta(title: string, description: string, canonicalUrl: string) {
   document.title = title;
@@ -94,6 +98,7 @@ export function App() {
   const [history, setHistory] = useState<SavedSnapshot[]>(() => loadHistory());
   const [proModalOpen, setProModalOpen] = useState(false);
   const [shortcutsOpen, setShortcutsOpen] = useState(false);
+  const [presetsOpen, setPresetsOpen] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
 
   const showToast = (message: string) => {
@@ -111,7 +116,7 @@ export function App() {
     const onPopState = () => {
       const next = window.location.pathname;
       setPathname(next);
-      if (next !== '/privacy' && next !== '/terms') {
+      if (next !== '/privacy' && next !== '/terms' && next !== GUIDE_PATH) {
         const page = findSeoPageByPath(next);
         setActiveTab(page.defaultTab);
         setRateInputs((prev) => ({ ...prev, ...page.ratePreset }));
@@ -134,15 +139,26 @@ export function App() {
         `Terms of service for ${SITE_CONFIG.name}.`,
         `${SITE_CONFIG.siteUrl}/terms`
       );
+    } else if (pathname === GUIDE_PATH) {
+      updateHeadMeta(
+        `How to Calculate Your Freelance Rate (2026 Guide) | ${SITE_CONFIG.name}`,
+        'Step-by-step freelance rate formula, worked $85,000 example, utilization math, and fixed-price quote rules.',
+        `${SITE_CONFIG.siteUrl}${GUIDE_PATH}`
+      );
     } else {
       const url = `${SITE_CONFIG.siteUrl}${currentPage.slug === '/' ? '/' : currentPage.slug}`;
       updateHeadMeta(currentPage.title, currentPage.metaDescription, url);
     }
   }, [pathname, currentPage]);
 
-  // Keyboard shortcuts: 1/2/3 switch tabs, t toggles theme, ? opens shortcuts modal
+  // Keyboard shortcuts: Cmd/Ctrl+K role presets, 1/2/3 tabs, T theme, ? help, Esc close
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setPresetsOpen((prev) => !prev);
+        return;
+      }
       const target = e.target as HTMLElement | null;
       const inInput =
         target &&
@@ -153,6 +169,7 @@ export function App() {
       if (e.key === 'Escape') {
         setProModalOpen(false);
         setShortcutsOpen(false);
+        setPresetsOpen(false);
         return;
       }
       if (inInput) return;
@@ -171,10 +188,14 @@ export function App() {
       window.history.pushState({}, '', nextPath);
     }
     setPathname(nextPath);
-    if (nextPath !== '/privacy' && nextPath !== '/terms') {
+    if (nextPath !== '/privacy' && nextPath !== '/terms' && nextPath !== GUIDE_PATH) {
       const page = findSeoPageByPath(nextPath);
       setActiveTab(page.defaultTab);
-      setRateInputs((prev) => ({ ...DEFAULT_RATE_INPUTS, currency: prev.currency, ...page.ratePreset }));
+      setRateInputs((prev) => ({
+        ...DEFAULT_RATE_INPUTS,
+        currency: prev.currency,
+        ...page.ratePreset,
+      }));
       if (page.quotePreset) {
         setQuoteInputs((prev) => ({ ...prev, ...page.quotePreset }));
       }
@@ -252,6 +273,7 @@ export function App() {
   };
 
   const isLegal = pathname === '/privacy' || pathname === '/terms';
+  const isGuide = pathname === GUIDE_PATH;
 
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
@@ -262,6 +284,7 @@ export function App() {
         onChangeCurrency={handleCurrencyChange}
         onOpenProModal={() => setProModalOpen(true)}
         onOpenShortcuts={() => setShortcutsOpen(true)}
+        onOpenPresets={() => setPresetsOpen(true)}
         onNavigate={navigate}
       />
 
@@ -271,6 +294,8 @@ export function App() {
             type={pathname === '/privacy' ? 'privacy' : 'terms'}
             onBack={() => navigate('/')}
           />
+        ) : isGuide ? (
+          <GuidePage onNavigate={navigate} onOpenProModal={() => setProModalOpen(true)} />
         ) : (
           <>
             {/* Hero */}
@@ -290,14 +315,15 @@ export function App() {
             </section>
 
             {/* Primary Mode Tabs */}
-            <nav
+            <div
+              role="tablist"
               aria-label="Calculator modes"
               className="no-print inline-flex w-full flex-wrap gap-1.5 rounded-2xl border border-slate-200 bg-white p-1.5 shadow-sm sm:w-auto dark:border-slate-800 dark:bg-slate-900"
             >
               {[
-                { id: 'rate' as const, label: 'Hourly & Day Rate', icon: Calculator, key: '1' },
-                { id: 'quote' as const, label: 'Project Quote Builder', icon: FileText, key: '2' },
-                { id: 'retainer' as const, label: 'Retainer Planner', icon: Repeat, key: '3' },
+                { id: 'rate' as const, label: 'Hourly & Day Rate', icon: Calculator },
+                { id: 'quote' as const, label: 'Project Quote Builder', icon: FileText },
+                { id: 'retainer' as const, label: 'Retainer Planner', icon: Repeat },
               ].map((tab) => {
                 const Icon = tab.icon;
                 const active = activeTab === tab.id;
@@ -305,6 +331,8 @@ export function App() {
                   <button
                     key={tab.id}
                     type="button"
+                    role="tab"
+                    aria-selected={active}
                     onClick={() => setActiveTab(tab.id)}
                     className={`inline-flex flex-1 items-center justify-center gap-2 rounded-xl px-4 py-2 text-xs font-bold transition sm:flex-none sm:text-sm ${
                       active
@@ -317,7 +345,7 @@ export function App() {
                   </button>
                 );
               })}
-            </nav>
+            </div>
 
             {/* Active Calculator Workspace */}
             <section>
@@ -348,6 +376,7 @@ export function App() {
                   onChange={(patch) => setQuoteInputs((prev) => ({ ...prev, ...patch }))}
                   onSaveSnapshot={handleSaveSnapshot}
                   onOpenProModal={() => setProModalOpen(true)}
+                  onNotify={showToast}
                 />
               )}
               {activeTab === 'retainer' && (
@@ -385,7 +414,24 @@ export function App() {
             © {new Date().getFullYear()} {SITE_CONFIG.name}. Free, privacy-first freelance pricing
             tools. No data leaves your browser.
           </p>
-          <div className="flex items-center gap-4 font-medium">
+          <div className="flex flex-wrap items-center justify-center gap-4 font-medium">
+            <a
+              href={GUIDE_PATH}
+              onClick={(e) => {
+                e.preventDefault();
+                navigate(GUIDE_PATH);
+              }}
+              className="hover:text-indigo-600 dark:hover:text-indigo-400"
+            >
+              Pricing Guide
+            </a>
+            <a
+              href="/downloads/rateforge-free-quote-checklist.md"
+              download
+              className="hover:text-indigo-600 dark:hover:text-indigo-400"
+            >
+              Free Checklist
+            </a>
             <a
               href="/privacy"
               onClick={(e) => {
@@ -418,6 +464,11 @@ export function App() {
       </footer>
 
       <ProKitModal open={proModalOpen} onClose={() => setProModalOpen(false)} />
+      <CommandPaletteModal
+        open={presetsOpen}
+        onClose={() => setPresetsOpen(false)}
+        onNavigate={navigate}
+      />
 
       {/* Keyboard shortcuts modal */}
       {shortcutsOpen && (
@@ -446,6 +497,7 @@ export function App() {
             </div>
             <ul className="mt-3 space-y-2 text-xs text-slate-600 dark:text-slate-300">
               {[
+                ['⌘K / Ctrl+K', 'Open role preset switcher'],
                 ['1', 'Switch to Hourly & Day Rate Calculator'],
                 ['2', 'Switch to Project Quote Builder'],
                 ['3', 'Switch to Retainer Planner'],
@@ -469,6 +521,7 @@ export function App() {
       {toast && (
         <div
           role="status"
+          aria-live="polite"
           className="no-print fixed bottom-5 left-1/2 z-50 flex -translate-x-1/2 items-center gap-2 rounded-full bg-slate-900 px-4 py-2 text-xs font-semibold text-white shadow-lg dark:bg-white dark:text-slate-900"
         >
           <Check className="h-3.5 w-3.5 text-emerald-400 dark:text-emerald-600" />

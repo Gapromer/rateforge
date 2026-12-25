@@ -17,7 +17,7 @@ export interface RateTier {
   label: string;
   description: string;
   hourly: number;
-  day: number; // 8-hour day (or 7h? Keep transparent: 8h standard, customizable)
+  day: number; // 8-hour standard day
   weekly: number;
   monthly: number;
   annualGross: number;
@@ -34,6 +34,9 @@ export interface RateResults {
   effectiveBreakEvenHourly: number;
   effectiveSustainableHourly: number;
   billableDaysPerYear: number;
+  naiveSalaryHourly: number; // What people wrongly get by dividing gross salary / 2080
+  underchargeMultiplier: number; // Sustainable hourly / naive hourly
+  equivalentFullTimeSalary: number; // Estimated W-2 / salaried gross to match net take-home
   tiers: {
     baseline: RateTier;
     recommended: RateTier;
@@ -70,6 +73,17 @@ export interface QuoteResults {
   effectiveHourlyRate: number;
   depositAmount: number;
   finalBalance: number;
+}
+
+export interface AnchorQuoteOption {
+  id: 'essential' | 'recommended' | 'signature';
+  name: string;
+  tag: string;
+  multiplier: number;
+  total: number;
+  deposit: number;
+  effectiveHourly: number;
+  summary: string;
 }
 
 export interface RetainerInputs {
@@ -113,7 +127,6 @@ export function calculateFreelanceRates(inputs: RateInputs): RateResults {
   const profitBuffer = clamp(inputs.profitBufferPercent, 0, 100) / 100;
 
   // Gross needed before taxes so that after taxRate + expenses, user keeps targetTakeHome
-  // (Gross - Expenses) * (1 - taxRate) = targetTakeHome  =>  Gross = targetTakeHome / (1 - taxRate) + Expenses
   const preTaxProfitNeeded = targetTakeHome / Math.max(1 - taxRate, 0.05);
   const annualTaxes = preTaxProfitNeeded - targetTakeHome;
   const annualGrossNeeded = preTaxProfitNeeded + annualExpenses;
@@ -126,10 +139,16 @@ export function calculateFreelanceRates(inputs: RateInputs): RateResults {
   const effectiveBreakEvenHourly = annualGrossNeeded / billableHoursPerYear;
   const effectiveSustainableHourly = effectiveBreakEvenHourly * (1 + profitBuffer);
 
+  // Reality check: naive rate if someone divides targetTakeHome by 2,080 employee hours
+  const naiveSalaryHourly = Math.max(targetTakeHome / 2080, 1);
+  const underchargeMultiplier = effectiveSustainableHourly / naiveSalaryHourly;
+  // Rough equivalent pre-tax W-2 salary assuming ~22% blended employee tax + employer-paid benefits
+  const equivalentFullTimeSalary = targetTakeHome / 0.78;
+
   const buildTier = (label: string, description: string, hourlyRaw: number): RateTier => {
     const hourly = Math.max(1, roundToNearest(hourlyRaw, hourlyRaw >= 50 ? 5 : 1));
     const day = hourly * 8;
-    const weekly = billableHoursPerYear / workingWeeks * hourly;
+    const weekly = (billableHoursPerYear / workingWeeks) * hourly;
     const monthly = (hourly * billableHoursPerYear) / 12;
     const annualGross = hourly * billableHoursPerYear;
     return { label, description, hourly, day, weekly, monthly, annualGross };
@@ -146,6 +165,9 @@ export function calculateFreelanceRates(inputs: RateInputs): RateResults {
     effectiveBreakEvenHourly,
     effectiveSustainableHourly,
     billableDaysPerYear,
+    naiveSalaryHourly,
+    underchargeMultiplier,
+    equivalentFullTimeSalary,
     tiers: {
       baseline: buildTier(
         'Baseline Floor',
@@ -209,6 +231,58 @@ export function calculateProjectQuote(inputs: QuoteInputs): QuoteResults {
   };
 }
 
+export function calculateAnchorQuoteOptions(
+  inputs: QuoteInputs,
+  results: QuoteResults
+): AnchorQuoteOption[] {
+  const depositRatio = clamp(inputs.depositPercent, 0, 100) / 100;
+  const baseHours = Math.max(results.totalHours, 1);
+
+  const build = (
+    id: AnchorQuoteOption['id'],
+    name: string,
+    tag: string,
+    multiplier: number,
+    summary: string
+  ): AnchorQuoteOption => {
+    const total = roundToNearest(results.total * multiplier, results.total >= 500 ? 50 : 10);
+    return {
+      id,
+      name,
+      tag,
+      multiplier,
+      total,
+      deposit: total * depositRatio,
+      effectiveHourly: total / baseHours,
+      summary,
+    };
+  };
+
+  return [
+    build(
+      'essential',
+      'Essential',
+      'Lean Scope',
+      0.85,
+      'Core deliverables only, standard turnaround, 1 consolidated revision round.'
+    ),
+    build(
+      'recommended',
+      'Recommended',
+      'Most Popular',
+      1,
+      'Full scope, QA testing, documentation & 2 revision rounds included.'
+    ),
+    build(
+      'signature',
+      'Signature',
+      'Anchor High',
+      1.35,
+      'Priority SLA, expedited milestones, strategic workshop + 30-day post-launch support.'
+    ),
+  ];
+}
+
 export function calculateRetainer(inputs: RetainerInputs): RetainerResults {
   const hourlyRate = clamp(inputs.hourlyRate, 0, 10_000);
   const monthlyHours = clamp(inputs.monthlyHours, 1, 300);
@@ -226,7 +300,7 @@ export function calculateRetainer(inputs: RetainerInputs): RetainerResults {
   const totalContractValue = monthlyFee * commitmentMonths;
   const annualizedValue = monthlyFee * 12;
   const maxRolloverHours = Math.round(monthlyHours * rolloverCap * 10) / 10;
-  const hoursSavedVsAdHoc = Math.round((monthlyHours * 0.1) * 10) / 10; // est. sales/admin saved
+  const hoursSavedVsAdHoc = Math.round(monthlyHours * 0.1 * 10) / 10;
 
   return {
     baseMonthly,

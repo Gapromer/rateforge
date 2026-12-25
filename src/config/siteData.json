@@ -1,0 +1,10 @@
+{
+  "name": "RateForge",
+  "tagline": "Freelance Rate, Quote & Retainer Calculator Suite",
+  "siteUrl": "https://rateforge.example.com",
+  "contactEmail": "hello@rateforge.example.com",
+  "operatorName": "[YOUR NAME / COMPANY]",
+  "jurisdiction": "[COUNTRY / JURISDICTION]",
+  "twitterHandle": "@rateforge",
+  "defaultCurrency": "USD"
+}

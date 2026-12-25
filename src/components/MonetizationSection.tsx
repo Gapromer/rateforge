@@ -182,13 +182,16 @@ export const ProKitModal: React.FC<ProKitModalProps> = ({ open, onClose }) => {
             Maybe later
           </button>
         </div>
-        <p className="mt-3 text-center text-[11px] text-slate-400">
-          {proKit.guarantee} · Instant digital download. Note: Replace checkout URL in{' '}
-          <code className="rounded bg-slate-100 px-1 py-0.5 dark:bg-slate-800">
-            src/config/monetization.ts
-          </code>
-          .
-        </p>
+        <div className="mt-3 flex flex-col items-center gap-1.5 text-center text-[11px] text-slate-500 dark:text-slate-400">
+          <a
+            href="/downloads/rateforge-free-quote-checklist.md"
+            download
+            className="font-semibold text-indigo-600 hover:underline dark:text-indigo-400"
+          >
+            Prefer to try first? Download the free Quote Checklist (.md) →
+          </a>
+          <span>{proKit.guarantee} · Instant digital download.</span>
+        </div>
       </div>
     </div>
   );

@@ -1,18 +1,26 @@
-import React from 'react';
+import React, { useState } from 'react';
 import {
   BookmarkPlus,
+  Copy,
   Download,
   FileSpreadsheet,
+  Layers,
   Plus,
   Printer,
   Sparkles,
   Trash2,
 } from 'lucide-react';
 import { formatMoney, type CurrencyCode } from '../config/site';
-import type { QuoteInputs, QuoteLineItem, QuoteResults } from '../lib/calculator';
+import {
+  calculateAnchorQuoteOptions,
+  type QuoteInputs,
+  type QuoteLineItem,
+  type QuoteResults,
+} from '../lib/calculator';
 import {
   downloadTextFile,
   generateQuoteCsv,
+  generateQuoteEmail,
   generateQuoteMarkdown,
 } from '../lib/exporters';
 
@@ -23,6 +31,7 @@ interface QuoteBuilderProps {
   onChange: (patch: Partial<QuoteInputs>) => void;
   onSaveSnapshot: (headline: string) => void;
   onOpenProModal: () => void;
+  onNotify: (message: string) => void;
 }
 
 const RUSH_OPTIONS = [
@@ -38,7 +47,11 @@ export const QuoteBuilder: React.FC<QuoteBuilderProps> = ({
   onChange,
   onSaveSnapshot,
   onOpenProModal,
+  onNotify,
 }) => {
+  const [showThreeTiers, setShowThreeTiers] = useState(false);
+  const anchorOptions = calculateAnchorQuoteOptions(inputs, results);
+
   const updateItem = (id: string, patch: Partial<QuoteLineItem>) => {
     onChange({
       items: inputs.items.map((item) => (item.id === id ? { ...item, ...patch } : item)),
@@ -58,6 +71,16 @@ export const QuoteBuilder: React.FC<QuoteBuilderProps> = ({
   const removeItem = (id: string) => {
     if (inputs.items.length <= 1) return;
     onChange({ items: inputs.items.filter((i) => i.id !== id) });
+  };
+
+  const handleCopyEmail = async () => {
+    const emailText = generateQuoteEmail(inputs, results, currency, showThreeTiers);
+    try {
+      await navigator.clipboard.writeText(emailText);
+      onNotify('Client proposal email copied!');
+    } catch {
+      window.prompt('Copy client proposal email:', emailText);
+    }
   };
 
   return (
@@ -80,10 +103,14 @@ export const QuoteBuilder: React.FC<QuoteBuilderProps> = ({
 
         <div className="grid gap-3 sm:grid-cols-2">
           <div>
-            <label className="mb-1 block text-xs font-medium text-slate-500 dark:text-slate-400">
+            <label
+              htmlFor="quote-client-name"
+              className="mb-1 block text-xs font-medium text-slate-500 dark:text-slate-400"
+            >
               Client Name
             </label>
             <input
+              id="quote-client-name"
               type="text"
               value={inputs.clientName}
               onChange={(e) => onChange({ clientName: e.target.value })}
@@ -91,10 +118,14 @@ export const QuoteBuilder: React.FC<QuoteBuilderProps> = ({
             />
           </div>
           <div>
-            <label className="mb-1 block text-xs font-medium text-slate-500 dark:text-slate-400">
+            <label
+              htmlFor="quote-project-title"
+              className="mb-1 block text-xs font-medium text-slate-500 dark:text-slate-400"
+            >
               Project Title
             </label>
             <input
+              id="quote-project-title"
               type="text"
               value={inputs.projectTitle}
               onChange={(e) => onChange({ projectTitle: e.target.value })}
@@ -163,10 +194,14 @@ export const QuoteBuilder: React.FC<QuoteBuilderProps> = ({
         {/* Multipliers & Terms */}
         <div className="grid gap-4 border-t border-slate-100 pt-4 sm:grid-cols-2 dark:border-slate-800">
           <div>
-            <label className="mb-1 block text-xs font-medium text-slate-500 dark:text-slate-400">
+            <label
+              htmlFor="quote-default-rate"
+              className="mb-1 block text-xs font-medium text-slate-500 dark:text-slate-400"
+            >
               Default Hourly Rate ({currency})
             </label>
             <input
+              id="quote-default-rate"
               type="number"
               min={1}
               value={inputs.defaultHourlyRate}
@@ -175,10 +210,14 @@ export const QuoteBuilder: React.FC<QuoteBuilderProps> = ({
             />
           </div>
           <div>
-            <label className="mb-1 block text-xs font-medium text-slate-500 dark:text-slate-400">
+            <label
+              htmlFor="quote-risk-buffer"
+              className="mb-1 block text-xs font-medium text-slate-500 dark:text-slate-400"
+            >
               Complexity / Risk Buffer ({inputs.complexityBufferPercent}%)
             </label>
             <input
+              id="quote-risk-buffer"
               type="range"
               min={0}
               max={50}
@@ -198,6 +237,7 @@ export const QuoteBuilder: React.FC<QuoteBuilderProps> = ({
               <button
                 key={opt.value}
                 type="button"
+                aria-pressed={inputs.rushMultiplier === opt.value}
                 onClick={() => onChange({ rushMultiplier: opt.value })}
                 className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
                   inputs.rushMultiplier === opt.value
@@ -213,10 +253,14 @@ export const QuoteBuilder: React.FC<QuoteBuilderProps> = ({
 
         <div className="grid gap-4 sm:grid-cols-3">
           <div>
-            <label className="mb-1 block text-xs font-medium text-slate-500 dark:text-slate-400">
+            <label
+              htmlFor="quote-discount"
+              className="mb-1 block text-xs font-medium text-slate-500 dark:text-slate-400"
+            >
               Discount (%)
             </label>
             <input
+              id="quote-discount"
               type="number"
               min={0}
               max={50}
@@ -226,10 +270,14 @@ export const QuoteBuilder: React.FC<QuoteBuilderProps> = ({
             />
           </div>
           <div>
-            <label className="mb-1 block text-xs font-medium text-slate-500 dark:text-slate-400">
+            <label
+              htmlFor="quote-deposit"
+              className="mb-1 block text-xs font-medium text-slate-500 dark:text-slate-400"
+            >
               Upfront Deposit (%)
             </label>
             <input
+              id="quote-deposit"
               type="number"
               min={0}
               max={100}
@@ -239,10 +287,14 @@ export const QuoteBuilder: React.FC<QuoteBuilderProps> = ({
             />
           </div>
           <div>
-            <label className="mb-1 block text-xs font-medium text-slate-500 dark:text-slate-400">
+            <label
+              htmlFor="quote-validity"
+              className="mb-1 block text-xs font-medium text-slate-500 dark:text-slate-400"
+            >
               Quote Validity (days)
             </label>
             <input
+              id="quote-validity"
               type="number"
               min={7}
               max={90}
@@ -273,80 +325,155 @@ export const QuoteBuilder: React.FC<QuoteBuilderProps> = ({
           </span>
         </div>
 
-        <div className="space-y-2 text-sm">
-          {inputs.items.map((item) => {
-            const rate = item.rateOverride ?? inputs.defaultHourlyRate;
-            return (
-              <div key={item.id} className="flex items-baseline justify-between gap-2">
-                <span className="text-slate-700 dark:text-slate-300">
-                  {item.title}{' '}
-                  <span className="text-xs text-slate-400">({item.hours}h)</span>
-                </span>
-                <span className="shrink-0 font-medium tabular-nums text-slate-900 dark:text-white">
-                  {formatMoney(item.hours * rate, currency)}
+        {/* Toggle Single vs 3-Tier Anchor */}
+        <div className="no-print flex items-center justify-between gap-2 rounded-xl bg-slate-50 p-1.5 dark:bg-slate-950/70">
+          <button
+            type="button"
+            onClick={() => setShowThreeTiers(false)}
+            className={`flex-1 rounded-lg px-2.5 py-1.5 text-[11px] font-semibold transition ${
+              !showThreeTiers
+                ? 'bg-white text-slate-900 shadow-sm dark:bg-slate-800 dark:text-white'
+                : 'text-slate-500 hover:text-slate-800 dark:text-slate-400'
+            }`}
+          >
+            Single Quote
+          </button>
+          <button
+            type="button"
+            onClick={() => setShowThreeTiers(true)}
+            className={`inline-flex flex-1 items-center justify-center gap-1 rounded-lg px-2.5 py-1.5 text-[11px] font-semibold transition ${
+              showThreeTiers
+                ? 'bg-white text-indigo-700 shadow-sm dark:bg-indigo-600 dark:text-white'
+                : 'text-slate-500 hover:text-slate-800 dark:text-slate-400'
+            }`}
+          >
+            <Layers className="h-3 w-3" />
+            3-Tier Anchor Options
+          </button>
+        </div>
+
+        {showThreeTiers ? (
+          <div className="space-y-2.5">
+            {anchorOptions.map((opt) => (
+              <div
+                key={opt.id}
+                className={`rounded-xl border p-3 ${
+                  opt.id === 'recommended'
+                    ? 'border-indigo-500 bg-indigo-50/70 dark:border-indigo-500/60 dark:bg-indigo-950/35'
+                    : 'border-slate-200 bg-slate-50/60 dark:border-slate-800 dark:bg-slate-950/50'
+                }`}
+              >
+                <div className="flex items-baseline justify-between gap-2">
+                  <div>
+                    <span className="text-sm font-bold text-slate-900 dark:text-white">
+                      {opt.name}
+                    </span>{' '}
+                    <span className="rounded-full bg-white/80 px-2 py-0.5 text-[10px] font-bold text-indigo-700 dark:bg-slate-800 dark:text-indigo-300">
+                      {opt.tag}
+                    </span>
+                  </div>
+                  <span className="text-lg font-extrabold tabular-nums text-indigo-700 dark:text-indigo-300">
+                    {formatMoney(opt.total, currency)}
+                  </span>
+                </div>
+                <p className="mt-1 text-[11px] leading-relaxed text-slate-600 dark:text-slate-300">
+                  {opt.summary}
+                </p>
+                <div className="mt-1.5 flex justify-between text-[10px] tabular-nums text-slate-500 dark:text-slate-400">
+                  <span>
+                    Deposit ({inputs.depositPercent}%): {formatMoney(opt.deposit, currency)}
+                  </span>
+                  <span>~{formatMoney(opt.effectiveHourly, currency)}/hr eff.</span>
+                </div>
+              </div>
+            ))}
+          </div>
+        ) : (
+          <>
+            <div className="space-y-2 text-sm">
+              {inputs.items.map((item) => {
+                const rate = item.rateOverride ?? inputs.defaultHourlyRate;
+                return (
+                  <div key={item.id} className="flex items-baseline justify-between gap-2">
+                    <span className="text-slate-700 dark:text-slate-300">
+                      {item.title}{' '}
+                      <span className="text-xs text-slate-400">({item.hours}h)</span>
+                    </span>
+                    <span className="shrink-0 font-medium tabular-nums text-slate-900 dark:text-white">
+                      {formatMoney(item.hours * rate, currency)}
+                    </span>
+                  </div>
+                );
+              })}
+            </div>
+
+            <div className="space-y-1.5 border-t border-slate-100 pt-3 text-sm tabular-nums dark:border-slate-800">
+              <div className="flex justify-between text-slate-500 dark:text-slate-400">
+                <span>Subtotal</span>
+                <span>{formatMoney(results.subtotal, currency)}</span>
+              </div>
+              <div className="flex justify-between text-slate-500 dark:text-slate-400">
+                <span>Risk Buffer ({inputs.complexityBufferPercent}%)</span>
+                <span>+{formatMoney(results.bufferAmount, currency)}</span>
+              </div>
+              {results.rushAmount > 0 && (
+                <div className="flex justify-between text-amber-600 dark:text-amber-400">
+                  <span>Rush Fee ({inputs.rushMultiplier}×)</span>
+                  <span>+{formatMoney(results.rushAmount, currency)}</span>
+                </div>
+              )}
+              {results.discountAmount > 0 && (
+                <div className="flex justify-between text-emerald-600 dark:text-emerald-400">
+                  <span>Discount ({inputs.discountPercent}%)</span>
+                  <span>-{formatMoney(results.discountAmount, currency)}</span>
+                </div>
+              )}
+              <div className="flex items-baseline justify-between border-t border-slate-200 pt-3 dark:border-slate-700">
+                <span className="font-bold text-slate-900 dark:text-white">Total Project Fee</span>
+                <span className="text-2xl font-extrabold text-indigo-600 dark:text-indigo-400">
+                  {formatMoney(results.total, currency)}
                 </span>
               </div>
-            );
-          })}
-        </div>
+              <p className="text-right text-[11px] text-slate-500 dark:text-slate-400">
+                Effective rate: {formatMoney(results.effectiveHourlyRate, currency)}/hr
+              </p>
+            </div>
 
-        <div className="space-y-1.5 border-t border-slate-100 pt-3 text-sm tabular-nums dark:border-slate-800">
-          <div className="flex justify-between text-slate-500 dark:text-slate-400">
-            <span>Subtotal</span>
-            <span>{formatMoney(results.subtotal, currency)}</span>
-          </div>
-          <div className="flex justify-between text-slate-500 dark:text-slate-400">
-            <span>Risk Buffer ({inputs.complexityBufferPercent}%)</span>
-            <span>+{formatMoney(results.bufferAmount, currency)}</span>
-          </div>
-          {results.rushAmount > 0 && (
-            <div className="flex justify-between text-amber-600 dark:text-amber-400">
-              <span>Rush Fee ({inputs.rushMultiplier}×)</span>
-              <span>+{formatMoney(results.rushAmount, currency)}</span>
+            <div className="grid grid-cols-2 gap-2.5 rounded-xl bg-slate-50 p-3 text-xs tabular-nums dark:bg-slate-950/70">
+              <div>
+                <div className="text-slate-500 dark:text-slate-400">
+                  Deposit ({inputs.depositPercent}%)
+                </div>
+                <div className="mt-0.5 text-sm font-bold text-slate-900 dark:text-white">
+                  {formatMoney(results.depositAmount, currency)}
+                </div>
+              </div>
+              <div>
+                <div className="text-slate-500 dark:text-slate-400">Final Balance</div>
+                <div className="mt-0.5 text-sm font-bold text-slate-900 dark:text-white">
+                  {formatMoney(results.finalBalance, currency)}
+                </div>
+              </div>
             </div>
-          )}
-          {results.discountAmount > 0 && (
-            <div className="flex justify-between text-emerald-600 dark:text-emerald-400">
-              <span>Discount ({inputs.discountPercent}%)</span>
-              <span>-{formatMoney(results.discountAmount, currency)}</span>
-            </div>
-          )}
-          <div className="flex items-baseline justify-between border-t border-slate-200 pt-3 dark:border-slate-700">
-            <span className="font-bold text-slate-900 dark:text-white">Total Project Fee</span>
-            <span className="text-2xl font-extrabold text-indigo-600 dark:text-indigo-400">
-              {formatMoney(results.total, currency)}
-            </span>
-          </div>
-          <p className="text-right text-[11px] text-slate-500 dark:text-slate-400">
-            Effective rate: {formatMoney(results.effectiveHourlyRate, currency)}/hr
-          </p>
-        </div>
-
-        <div className="grid grid-cols-2 gap-2.5 rounded-xl bg-slate-50 p-3 text-xs tabular-nums dark:bg-slate-950/70">
-          <div>
-            <div className="text-slate-500 dark:text-slate-400">
-              Deposit ({inputs.depositPercent}%)
-            </div>
-            <div className="mt-0.5 text-sm font-bold text-slate-900 dark:text-white">
-              {formatMoney(results.depositAmount, currency)}
-            </div>
-          </div>
-          <div>
-            <div className="text-slate-500 dark:text-slate-400">Final Balance</div>
-            <div className="mt-0.5 text-sm font-bold text-slate-900 dark:text-white">
-              {formatMoney(results.finalBalance, currency)}
-            </div>
-          </div>
-        </div>
+          </>
+        )}
 
         <div className="no-print flex flex-wrap gap-2 pt-1">
           <button
             type="button"
+            onClick={handleCopyEmail}
+            className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-indigo-600 px-3 py-2 text-xs font-semibold text-white transition hover:bg-indigo-500"
+          >
+            <Copy className="h-3.5 w-3.5" />
+            Copy Email
+          </button>
+          <button
+            type="button"
             onClick={() => window.print()}
-            className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-slate-900 px-3 py-2 text-xs font-semibold text-white transition hover:bg-slate-700 dark:bg-indigo-600 dark:hover:bg-indigo-500"
+            className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-slate-900 px-3 py-2 text-xs font-semibold text-white transition hover:bg-slate-700 dark:bg-slate-700 dark:hover:bg-slate-600"
           >
             <Printer className="h-3.5 w-3.5" />
-            Print / PDF
+            PDF
           </button>
           <button
             type="button"

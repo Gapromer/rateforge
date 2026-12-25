@@ -56,6 +56,27 @@ export const SeoContentSection: React.FC<SeoContentSectionProps> = ({
             );
           })}
         </div>
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
+          <div>
+            <p className="text-sm font-bold text-slate-900 dark:text-white">
+              New to freelance pricing math?
+            </p>
+            <p className="text-xs text-slate-500 dark:text-slate-400">
+              Read the complete step-by-step guide with formulas and a worked $85,000 example.
+            </p>
+          </div>
+          <a
+            href="/guides/how-to-calculate-freelance-rate"
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate('/guides/how-to-calculate-freelance-rate');
+            }}
+            className="inline-flex items-center gap-1.5 rounded-xl bg-slate-900 px-4 py-2 text-xs font-semibold text-white transition hover:bg-indigo-600 dark:bg-indigo-600 dark:hover:bg-indigo-500"
+          >
+            <span>Read Pricing Guide</span>
+            <ArrowUpRight className="h-3.5 w-3.5" />
+          </a>
+        </div>
       </div>
 
       {/* FAQs */}

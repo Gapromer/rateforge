@@ -2,20 +2,26 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2.0.0] — 2026-12-25
+### Added
+- **Real Pro Freelance Kit Digital Product:** Authored all 5 editable templates + buyer README and packaged into `pro-kit/RateForge-Pro-Freelance-Kit-v1.zip` (excluded from public Git via `.gitignore` for revenue protection).
+- **Free Lead Magnet:** `public/downloads/rateforge-free-quote-checklist.md` linked from the Pro Kit modal, Guide page, and footer.
+- **Tax Region Quick Presets:** One-click presets for US Solo, UK Sole, EU Standard, IT Forfettario, Canada, and Australia.
+- **Salary vs. Freelance Reality Check:** Highlights the 2,080-hour naive-rate gap and equivalent W-2/salaried gross income.
+- **Billable Time Split Visual:** Shows annual billable client hours vs. unpaid sales/admin/learning hours.
+- **3-Tier Anchor Quote Mode & Email Export:** Toggle between Single Quote and Essential/Recommended/Signature client options; one-click **Copy Email** button generates a ready-to-send proposal email.
+- **Quick Preset Switcher (`⌘K` / `Ctrl+K`):** Instant search palette across all 13 calculator pages and the pricing guide.
+- **Pillar SEO Guide:** New `/guides/how-to-calculate-freelance-rate` page with formulas, worked $85,000 example table, and role links.
+- **4 Additional Vertical Calculator Pages:** Graphic Designer, Data Analyst, Photographer, and Virtual Assistant (now **16 total prerendered routes**).
+- **Custom OpenGraph Card:** Generated & visually verified 1200×630 `public/og-image.png`.
+- **Single-Source-of-Truth SEO Prerenderer:** Reads `src/config/siteData.json` and `src/config/seoPages.ts`; outputs `@graph` JSON-LD (`WebApplication`/`Article`, `FAQPage`, `BreadcrumbList`) and semantic `<noscript>` HTML fallback on every route.
+- **Expanded Marketing Kit:** Added `marketing/INDIE_HACKERS_POST.md` and `marketing/SEO_BACKLINK_PLAN.md`.
+- **Expanded Test Suite:** `7/7` Vitest tests covering math edge cases, anchor tiers, Markdown/CSV/Email exports, and JSON workspace import/export.
+
 ## [1.0.0] — 2026-12-25
 ### Added
-- Complete **RateForge** web application (Vite + React 19 + TypeScript + Tailwind CSS v4).
-- Core pricing math engine (`src/lib/calculator.ts`) with Vitest unit tests (`4/4` passing).
-- **Hourly & Day Rate Calculator** with 3-tier pricing output (`Baseline`, `Recommended`, `Premium`), gross revenue breakdown bar, quarterly tax reminder, and one-click transfer to Quote/Retainer builders.
-- **Project Quote Builder** with line items, rate overrides, risk/complexity buffer, rush multipliers, discount, deposit split, and print-ready PDF/Markdown/CSV export.
-- **Monthly Retainer Planner** with commitment term, discount, priority SLA premium, rollover hour cap, and annualized contract value.
-- **Secondary Power Features:** Shareable URL state links, `localStorage` snapshot history with restore/delete, JSON workspace export/import, currency switcher (`USD`, `EUR`, `GBP`, `CAD`, `AUD`), Dark/Light theme toggle, and keyboard shortcuts (`1`/`2`/`3`, `T`, `?`, `Esc`).
-- **Programmatic SEO & Static Prerendering:** `scripts/prerender-seo.mjs` builds 11 static routes with unique `<title>`, `<meta description>`, canonical URL, OpenGraph/Twitter cards, JSON-LD `WebApplication` schema, `sitemap.xml`, `robots.txt`, and `404.html`.
-- **Day-1 Monetization & Legal:** Centralized config (`src/config/monetization.ts`), Pro Kit modal & CTA, contextual affiliate stack cards, `/privacy` and `/terms` pages.
-- **Deploy Automation:** `.github/workflows/deploy.yml` (GitHub Pages), `vercel.json`, `netlify.toml`, and `HUMAN_TODO.md` instructions.
-- **Marketing Assets:** Ready-to-post launch playbook in `marketing/LAUNCH_PLAYBOOK.md` (Reddit, X thread, LinkedIn, Product Hunt, 45s video script).
+- Complete initial RateForge MVP with 3 interactive calculators, local history, URL state sharing, PDF/MD/CSV exports, Dark/Light theme, monetization config, legal pages, CI/CD configs, and initial SEO prerendering.
 
 ## [0.1.0] — 2026-12-25
 ### Added
-- Evaluated 5 zero-budget digital business opportunities and selected **RateForge** in `BUSINESS_PLAN.md`.
-- Initialized Git repository and core tracking documents.
+- Evaluated 5 zero-budget digital business ideas and selected RateForge in `BUSINESS_PLAN.md`.

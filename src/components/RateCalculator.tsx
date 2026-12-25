@@ -1,13 +1,15 @@
 import React from 'react';
 import {
+  AlertTriangle,
   ArrowRight,
   BookmarkPlus,
   Download,
+  Globe,
   Info,
   Share2,
   TrendingUp,
 } from 'lucide-react';
-import { formatMoney } from '../config/site';
+import { formatMoney, TAX_REGION_PRESETS } from '../config/site';
 import type { RateInputs, RateResults } from '../lib/calculator';
 import { downloadTextFile, generateRateSummaryMarkdown } from '../lib/exporters';
 
@@ -95,6 +97,7 @@ export const RateCalculator: React.FC<RateCalculatorProps> = ({
   const netPct = (results.targetTakeHome / gross) * 100;
   const taxPct = (results.annualTaxes / gross) * 100;
   const expPct = (results.annualExpenses / gross) * 100;
+  const billablePct = (results.billableHoursPerYear / Math.max(results.totalHoursPerYear, 1)) * 100;
 
   return (
     <div className="grid gap-6 lg:grid-cols-12">
@@ -107,6 +110,41 @@ export const RateCalculator: React.FC<RateCalculatorProps> = ({
           <span className="rounded-full bg-indigo-50 px-2.5 py-0.5 text-xs font-semibold text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300">
             Live Math
           </span>
+        </div>
+
+        {/* Tax Region Quick Presets */}
+        <div className="space-y-1.5">
+          <div className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            <Globe className="h-3 w-3" />
+            Quick Tax Region Preset
+          </div>
+          <div className="flex flex-wrap gap-1.5">
+            {TAX_REGION_PRESETS.map((preset) => {
+              const active =
+                inputs.taxRatePercent === preset.taxRatePercent &&
+                inputs.currency === preset.currency;
+              return (
+                <button
+                  key={preset.id}
+                  type="button"
+                  title={preset.note}
+                  onClick={() =>
+                    onChange({
+                      taxRatePercent: preset.taxRatePercent,
+                      currency: preset.currency,
+                    })
+                  }
+                  className={`rounded-lg px-2.5 py-1 text-[11px] font-semibold transition ${
+                    active
+                      ? 'bg-indigo-600 text-white shadow-sm'
+                      : 'border border-slate-200 bg-slate-50 text-slate-600 hover:border-indigo-400 hover:text-indigo-600 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-300'
+                  }`}
+                >
+                  {preset.label} ({preset.taxRatePercent}%)
+                </button>
+              );
+            })}
+          </div>
         </div>
 
         <SliderField
@@ -325,80 +363,128 @@ export const RateCalculator: React.FC<RateCalculatorProps> = ({
           ))}
         </div>
 
-        {/* Gross Revenue Breakdown */}
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <h3 className="text-sm font-bold text-slate-900 dark:text-white">
-              Required Annual Gross Revenue Breakdown
-            </h3>
-            <span className="text-sm font-bold tabular-nums text-slate-900 dark:text-white">
-              {formatMoney(results.annualGrossNeeded, c)} / yr
-            </span>
+        {/* Naive Salary Trap Reality Check */}
+        <div className="flex items-start gap-3 rounded-2xl border border-amber-200 bg-amber-50/70 p-4 text-xs text-amber-950 dark:border-amber-500/30 dark:bg-amber-950/25 dark:text-amber-200">
+          <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400" />
+          <div className="space-y-1">
+            <p className="font-bold">
+              Salary vs. Freelance Reality Check ({results.underchargeMultiplier.toFixed(1)}× Gap)
+            </p>
+            <p className="leading-relaxed">
+              Dividing {formatMoney(inputs.targetTakeHome, c)} by 2,080 employee hours gives{' '}
+              <strong>{formatMoney(results.naiveSalaryHourly, c)}/hr</strong> — a common trap.
+              Your real sustainable freelance rate is{' '}
+              <strong>{formatMoney(results.tiers.recommended.hourly, c)}/hr</strong> (matching an
+              approx. <strong>{formatMoney(results.equivalentFullTimeSalary, c)}/yr</strong>{' '}
+              full-time salaried role before employer benefits).
+            </p>
           </div>
+        </div>
 
-          <div
-            className="mt-3 flex h-3.5 w-full overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800"
-            aria-label="Annual gross revenue split"
-          >
-            <div
-              className="bg-emerald-500 transition-all"
-              style={{ width: `${netPct}%` }}
-              title={`Take-home: ${Math.round(netPct)}%`}
-            />
-            <div
-              className="bg-amber-400 transition-all"
-              style={{ width: `${taxPct}%` }}
-              title={`Taxes: ${Math.round(taxPct)}%`}
-            />
-            <div
-              className="bg-rose-500 transition-all"
-              style={{ width: `${expPct}%` }}
-              title={`Expenses: ${Math.round(expPct)}%`}
-            />
-          </div>
-
-          <div className="mt-4 grid gap-3 sm:grid-cols-3">
-            <div className="rounded-xl bg-slate-50 p-3 dark:bg-slate-800/60">
-              <div className="flex items-center gap-1.5 text-xs font-medium text-slate-500 dark:text-slate-400">
-                <span className="h-2.5 w-2.5 rounded-full bg-emerald-500" />
-                Net Take-Home
-              </div>
-              <div className="mt-1 text-base font-bold tabular-nums text-slate-900 dark:text-white">
-                {formatMoney(results.targetTakeHome, c)}
-              </div>
-              <div className="text-[11px] text-slate-500 dark:text-slate-400">
-                {Math.round(netPct)}% of gross
-              </div>
+        {/* Gross Revenue Breakdown + Billable Time Bar */}
+        <div className="space-y-5 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+          <div>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h3 className="text-sm font-bold text-slate-900 dark:text-white">
+                Required Annual Gross Revenue Breakdown
+              </h3>
+              <span className="text-sm font-bold tabular-nums text-slate-900 dark:text-white">
+                {formatMoney(results.annualGrossNeeded, c)} / yr
+              </span>
             </div>
 
-            <div className="rounded-xl bg-slate-50 p-3 dark:bg-slate-800/60">
-              <div className="flex items-center gap-1.5 text-xs font-medium text-slate-500 dark:text-slate-400">
-                <span className="h-2.5 w-2.5 rounded-full bg-amber-400" />
-                Estimated Taxes
-              </div>
-              <div className="mt-1 text-base font-bold tabular-nums text-slate-900 dark:text-white">
-                {formatMoney(results.annualTaxes, c)}
-              </div>
-              <div className="text-[11px] text-slate-500 dark:text-slate-400">
-                {Math.round(taxPct)}% of gross
-              </div>
+            <div
+              className="mt-3 flex h-3.5 w-full overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800"
+              aria-label="Annual gross revenue split"
+            >
+              <div
+                className="bg-emerald-500 transition-all"
+                style={{ width: `${netPct}%` }}
+                title={`Take-home: ${Math.round(netPct)}%`}
+              />
+              <div
+                className="bg-amber-400 transition-all"
+                style={{ width: `${taxPct}%` }}
+                title={`Taxes: ${Math.round(taxPct)}%`}
+              />
+              <div
+                className="bg-rose-500 transition-all"
+                style={{ width: `${expPct}%` }}
+                title={`Expenses: ${Math.round(expPct)}%`}
+              />
             </div>
 
-            <div className="rounded-xl bg-slate-50 p-3 dark:bg-slate-800/60">
-              <div className="flex items-center gap-1.5 text-xs font-medium text-slate-500 dark:text-slate-400">
-                <span className="h-2.5 w-2.5 rounded-full bg-rose-500" />
-                Business Expenses
+            <div className="mt-4 grid gap-3 sm:grid-cols-3">
+              <div className="rounded-xl bg-slate-50 p-3 dark:bg-slate-800/60">
+                <div className="flex items-center gap-1.5 text-xs font-medium text-slate-500 dark:text-slate-400">
+                  <span className="h-2.5 w-2.5 rounded-full bg-emerald-500" />
+                  Net Take-Home
+                </div>
+                <div className="mt-1 text-base font-bold tabular-nums text-slate-900 dark:text-white">
+                  {formatMoney(results.targetTakeHome, c)}
+                </div>
+                <div className="text-[11px] text-slate-500 dark:text-slate-400">
+                  {Math.round(netPct)}% of gross
+                </div>
               </div>
-              <div className="mt-1 text-base font-bold tabular-nums text-slate-900 dark:text-white">
-                {formatMoney(results.annualExpenses, c)}
+
+              <div className="rounded-xl bg-slate-50 p-3 dark:bg-slate-800/60">
+                <div className="flex items-center gap-1.5 text-xs font-medium text-slate-500 dark:text-slate-400">
+                  <span className="h-2.5 w-2.5 rounded-full bg-amber-400" />
+                  Estimated Taxes
+                </div>
+                <div className="mt-1 text-base font-bold tabular-nums text-slate-900 dark:text-white">
+                  {formatMoney(results.annualTaxes, c)}
+                </div>
+                <div className="text-[11px] text-slate-500 dark:text-slate-400">
+                  {Math.round(taxPct)}% of gross
+                </div>
               </div>
-              <div className="text-[11px] text-slate-500 dark:text-slate-400">
-                {Math.round(expPct)}% of gross
+
+              <div className="rounded-xl bg-slate-50 p-3 dark:bg-slate-800/60">
+                <div className="flex items-center gap-1.5 text-xs font-medium text-slate-500 dark:text-slate-400">
+                  <span className="h-2.5 w-2.5 rounded-full bg-rose-500" />
+                  Business Expenses
+                </div>
+                <div className="mt-1 text-base font-bold tabular-nums text-slate-900 dark:text-white">
+                  {formatMoney(results.annualExpenses, c)}
+                </div>
+                <div className="text-[11px] text-slate-500 dark:text-slate-400">
+                  {Math.round(expPct)}% of gross
+                </div>
               </div>
             </div>
           </div>
 
-          <div className="mt-4 flex items-start gap-2 rounded-xl border border-slate-100 bg-slate-50 p-3 text-xs text-slate-600 dark:border-slate-800 dark:bg-slate-950/60 dark:text-slate-400">
+          {/* Billable vs Non-Billable Bar */}
+          <div className="border-t border-slate-100 pt-4 dark:border-slate-800">
+            <div className="flex items-center justify-between text-xs font-semibold">
+              <span className="text-slate-700 dark:text-slate-200">
+                Annual Time Split ({Math.round(results.totalHoursPerYear)} total hrs)
+              </span>
+              <span className="tabular-nums text-indigo-600 dark:text-indigo-400">
+                {Math.round(billablePct)}% billable
+              </span>
+            </div>
+            <div className="mt-2 flex h-2.5 w-full overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
+              <div
+                className="bg-indigo-600 transition-all"
+                style={{ width: `${billablePct}%` }}
+                title={`Billable: ${Math.round(results.billableHoursPerYear)}h`}
+              />
+              <div
+                className="bg-slate-300 transition-all dark:bg-slate-600"
+                style={{ width: `${100 - billablePct}%` }}
+                title={`Non-billable: ${Math.round(results.nonBillableHoursPerYear)}h`}
+              />
+            </div>
+            <div className="mt-1.5 flex justify-between text-[11px] text-slate-500 dark:text-slate-400">
+              <span>{Math.round(results.billableHoursPerYear)}h client work</span>
+              <span>{Math.round(results.nonBillableHoursPerYear)}h sales, admin &amp; learning</span>
+            </div>
+          </div>
+
+          <div className="flex items-start gap-2 rounded-xl border border-slate-100 bg-slate-50 p-3 text-xs text-slate-600 dark:border-slate-800 dark:bg-slate-950/60 dark:text-slate-400">
             <Info className="mt-0.5 h-4 w-4 shrink-0 text-indigo-500" />
             <span>
               You have roughly{' '}

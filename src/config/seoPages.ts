@@ -179,6 +179,45 @@ export const SEO_PAGES: SeoPageConfig[] = [
     ctaLabel: 'Customize design rate',
   },
   {
+    slug: '/calculators/graphic-designer-rate',
+    title: 'Freelance Graphic Designer Rate Calculator | RateForge',
+    metaDescription:
+      'Price brand identity kits, packaging, social graphics, and print design sustainably with our free freelance graphic designer hourly and project calculator.',
+    h1: 'Freelance Graphic Designer Rate Calculator',
+    eyebrow: 'Role Preset · Brand & Visual Identity',
+    subtitle:
+      'Factor in font licenses, Creative Cloud, mockup libraries, and revision cycles before quoting your next logo, brand kit, or campaign.',
+    defaultTab: 'rate',
+    benchmarkNote:
+      'Freelance graphic designers typically bill $65–$130/hr, often bundling full brand identity packages at $2,500–$10,000+.',
+    ratePreset: {
+      targetTakeHome: 72000,
+      taxRatePercent: 26,
+      annualExpenses: 7800,
+      workingWeeksPerYear: 46,
+      hoursPerWeek: 38,
+      billableRatioPercent: 62,
+      profitBufferPercent: 15,
+    },
+    quotePreset: {
+      projectTitle: 'Brand Identity & Launch Asset Pack',
+      defaultHourlyRate: 100,
+      items: [
+        { id: 'gd-1', title: 'Brand direction & moodboards', hours: 8 },
+        { id: 'gd-2', title: 'Primary logo, marks & typography system', hours: 18 },
+        { id: 'gd-3', title: 'Brand guidelines PDF & social templates', hours: 12 },
+      ],
+    },
+    faqs: [
+      {
+        question: 'Should I charge licensing fees on top of graphic design rates?',
+        answer:
+          'For paid fonts, stock assets, or national ad campaigns, pass third-party license costs directly to the client and price usage rights explicitly.',
+      },
+    ],
+    ctaLabel: 'Customize graphic rate',
+  },
+  {
     slug: '/calculators/copywriter-rate',
     title: 'Freelance Copywriter Rate Calculator | RateForge',
     metaDescription:
@@ -248,6 +287,113 @@ export const SEO_PAGES: SeoPageConfig[] = [
     ctaLabel: 'Customize editor rate',
   },
   {
+    slug: '/calculators/photographer-rate',
+    title: 'Freelance Photographer Day Rate & Quote Calculator | RateForge',
+    metaDescription:
+      'Calculate commercial, editorial, and product photography day rates covering gear depreciation, insurance, editing time, and client usage rights.',
+    h1: 'Freelance Photographer Rate Calculator',
+    eyebrow: 'Role Preset · Photo & Production',
+    subtitle:
+      'Include camera/lens depreciation, studio rentals, liability insurance, and unpaid post-production sorting time in every shoot quote.',
+    defaultTab: 'rate',
+    benchmarkNote:
+      'Commercial photographers commonly experience 45%–55% billable shooting utilization once culling, color grading, and client admin are included.',
+    ratePreset: {
+      targetTakeHome: 68000,
+      taxRatePercent: 26,
+      annualExpenses: 16500,
+      workingWeeksPerYear: 46,
+      hoursPerWeek: 38,
+      billableRatioPercent: 52,
+      profitBufferPercent: 18,
+    },
+    quotePreset: {
+      projectTitle: 'Brand & Product Shoot Package',
+      defaultHourlyRate: 135,
+      items: [
+        { id: 'ph-1', title: 'Creative direction, shot list & prep', hours: 4 },
+        { id: 'ph-2', title: 'Full-day studio shoot', hours: 8 },
+        { id: 'ph-3', title: 'Culling, retouching & gallery export', hours: 10 },
+      ],
+    },
+    faqs: [
+      {
+        question: 'Should photographers bill editing separately from shoot days?',
+        answer:
+          'Yes—itemizing pre-production, shoot days, retouching, and usage licensing keeps clients from underestimating total production effort.',
+      },
+    ],
+    ctaLabel: 'Customize photo rate',
+  },
+  {
+    slug: '/calculators/data-analyst-rate',
+    title: 'Freelance Data Analyst & BI Consultant Rate Calculator | RateForge',
+    metaDescription:
+      'Calculate freelance SQL, Python, Looker, Tableau, and Power BI consulting rates and monthly analytics retainer fees.',
+    h1: 'Freelance Data Analyst & BI Rate Calculator',
+    eyebrow: 'Role Preset · Data, SQL & Analytics',
+    subtitle:
+      'Model profitable hourly, sprint, and retainer pricing for dashboard builds, warehouse audits, and executive reporting engagements.',
+    defaultTab: 'rate',
+    benchmarkNote:
+      'Independent data analysts and analytics engineers frequently command $95–$180/hr thanks to measurable executive ROI.',
+    ratePreset: {
+      targetTakeHome: 108000,
+      taxRatePercent: 29,
+      annualExpenses: 9500,
+      workingWeeksPerYear: 46,
+      hoursPerWeek: 40,
+      billableRatioPercent: 64,
+      profitBufferPercent: 20,
+    },
+    faqs: [
+      {
+        question: 'How should data consultants price ongoing dashboard maintenance?',
+        answer:
+          'Offer a monthly BI retainer (10–25 hrs/mo) covering data quality monitoring, schema changes, and ad-hoc stakeholder queries.',
+      },
+    ],
+    ctaLabel: 'Customize analyst rate',
+  },
+  {
+    slug: '/calculators/virtual-assistant-rate',
+    title: 'Virtual Assistant Rate & Retainer Calculator | RateForge',
+    metaDescription:
+      'Set profitable Virtual Assistant (VA) hourly rates and monthly support retainers accounting for taxes, software tools, and admin time.',
+    h1: 'Virtual Assistant Rate & Retainer Calculator',
+    eyebrow: 'Role Preset · Operations & Admin Support',
+    subtitle:
+      'Calculate sustainable hourly rates or predictable monthly support packages for executive assistance, inbox management, and ops.',
+    defaultTab: 'retainer',
+    benchmarkNote:
+      'Specialized executive & tech VAs commonly charge $35–$75/hr on monthly prepaid packages rather than unpredictable ad-hoc hours.',
+    ratePreset: {
+      targetTakeHome: 52000,
+      taxRatePercent: 24,
+      annualExpenses: 4200,
+      workingWeeksPerYear: 46,
+      hoursPerWeek: 35,
+      billableRatioPercent: 68,
+      profitBufferPercent: 15,
+    },
+    retainerPreset: {
+      hourlyRate: 50,
+      monthlyHours: 40,
+      commitmentMonths: 3,
+      discountPercent: 5,
+      slaPremiumPercent: 10,
+      rolloverCapPercent: 15,
+    },
+    faqs: [
+      {
+        question: 'Why should Virtual Assistants sell prepaid hour blocks?',
+        answer:
+          'Prepaid monthly retainers guarantee your cash flow, reduce invoicing friction, and prevent clients from reserving your week with zero hours used.',
+      },
+    ],
+    ctaLabel: 'Model VA retainer',
+  },
+  {
     slug: '/calculators/marketing-consultant-rate',
     title: 'Marketing Consultant Rate & Retainer Calculator | RateForge',
     metaDescription:
@@ -289,11 +435,11 @@ export const SEO_PAGES: SeoPageConfig[] = [
     slug: '/calculators/project-quote',
     title: 'Freelance Project Quote Calculator & Printable Estimate | RateForge',
     metaDescription:
-      'Build fixed-price freelance project quotes with line items, complexity risk buffers, rush multipliers, deposit schedules, and printable PDF export.',
+      'Build fixed-price freelance project quotes with line items, complexity risk buffers, rush multipliers, 3-tier anchor options, deposit schedules, and PDF export.',
     h1: 'Fixed-Price Project Quote Calculator',
     eyebrow: 'Quote Builder · Scope, Risk & Deposits',
     subtitle:
-      'Itemize deliverables, apply a scope-creep buffer and rush fee, preview your 50/50 deposit split, and export a clean client-ready quote in seconds.',
+      'Itemize deliverables, apply a scope-creep buffer and rush fee, preview Good/Better/Best options, copy the client email, and export a clean quote in seconds.',
     defaultTab: 'quote',
     benchmarkNote:
       'Never send a fixed quote without a 15%–30% risk buffer and a 30%–50% upfront deposit before work begins.',

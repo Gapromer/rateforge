@@ -7,47 +7,36 @@
 
 ## Phase 2: Architecture & Setup
 - [x] Initialize Git repository in `/Users/tonyditria/Desktop/zero-budget-startup`
-- [x] Create tracking docs (`ROADMAP.md`, `DECISION_LOG.md`, `HUMAN_TODO.md`, `CHANGELOG.md`)
-- [x] Scaffold Vite + React 19 + TypeScript + Tailwind CSS v4 project
-- [x] Set up centralized config files (`src/config/site.ts`, `src/config/monetization.ts`)
+- [x] Scaffold Vite + React 19 + TypeScript + Tailwind CSS v4 + Vitest
+- [x] Centralize config (`src/config/siteData.json`, `src/config/site.ts`, `src/config/monetization.ts`)
 
 ## Phase 3: MVP (Core Product)
-- [x] Build pure TypeScript pricing math engine (`src/lib/calculator.ts`) with Vitest unit tests
-- [x] Build responsive layout with Dark/Light mode, header navigation, and keyboard accessibility
-- [x] Implement **Hourly & Day Rate Calculator** (tax, expenses, billable utilization, vacation, profit buffer, 3-tier pricing cards, breakdown chart)
-- [x] Implement **Project Quote Builder** (line items, complexity/rush buffer, payment milestones, printable quote preview)
-- [x] Implement **Monthly Retainer Planner** (hours, SLA tier, retainer discount, effective rate & annual value)
-- [x] Implement legal pages (`/privacy`, `/terms`) with clear placeholders
-- [x] Implement Day-1 monetization hooks (Pro Kit modal/CTA + contextual affiliate stack cards, configured via `src/config/monetization.ts`)
-- [x] Add technical SEO foundations (`sitemap.xml`, `robots.txt`, JSON-LD, OG/Twitter tags, dynamic document titles)
+- [x] Pure TypeScript pricing math engine (`src/lib/calculator.ts`)
+- [x] Dark/Light mode, mobile-first layout, keyboard accessibility, `role="tablist"` ARIA support
+- [x] Hourly & Day Rate Calculator, Project Quote Builder, Monthly Retainer Planner
+- [x] Legal pages (`/privacy`, `/terms`) and Day-1 monetization hooks
 
-## Phase 4: Testing & Deploy
-- [x] Run unit tests (`npm test`), type-check (`tsc --noEmit`), and production build (`npm run build`)
-- [x] Run static route pre-renderer so every SEO landing page ships real HTML metadata & JSON-LD
-- [x] Verify deploy CLIs (`gh`, `vercel`, `wrangler`, `netlify`, `firebase` — none installed locally)
-- [x] Add `.github/workflows/deploy.yml` for GitHub Pages + `vercel.json` & `netlify.toml`
-- [x] Document 1-minute live deploy instructions in `HUMAN_TODO.md`
+## Phase 4: Testing & Deploy Prep
+- [x] Unit test suite (`7/7` tests passing — math, anchors, exports, JSON round-trip)
+- [x] `npm audit --omit=dev` verified (`0` vulnerabilities)
+- [x] Production build & automated SEO integrity audit (`16/16` unique prerendered routes)
+- [x] Live HTTP smoke test via `vite preview` (`200 OK` on all tested pages, sitemap, OG PNG, download)
+- [x] CI/CD configs (`.github/workflows/deploy.yml`, `vercel.json`, `netlify.toml`)
 
-## Phase 5: Optimization & Growth Loops (v1.0 Complete)
-- [x] High-value secondary features:
-  - [x] Shareable state via URL query parameters (one-click copy link)
-  - [x] Local calculation history (`localStorage`) with restore & delete
-  - [x] Export to Markdown, JSON, CSV, and printable PDF quote view
-  - [x] Import saved JSON workspace backup
-  - [x] Industry role presets + keyboard shortcuts (`1`/`2`/`3`, `T`, `?`, `Esc`)
-- [x] Programmatic SEO landing pages (8 vertical/use-case routes with unique metadata, pre-loaded presets, and FAQs):
-  - `/calculators/web-developer-rate`
-  - `/calculators/ux-designer-rate`
-  - `/calculators/copywriter-rate`
-  - `/calculators/video-editor-rate`
-  - `/calculators/marketing-consultant-rate`
-  - `/calculators/project-quote`
-  - `/calculators/retainer-pricing`
-  - `/calculators/day-rate-converter`
-- [x] Ready-to-post marketing assets in `/marketing/LAUNCH_PLAYBOOK.md` (Reddit, X thread, LinkedIn, Product Hunt, short video script)
-- [x] Final verification passed (build: 991ms, gzip bundle ~98 kB JS + 7.5 kB CSS)
+## Phase 5: v2.0 Growth, Product & Conversion Upgrades
+- [x] Actual downloadable Pro Kit bundle built & zipped (`pro-kit/RateForge-Pro-Freelance-Kit-v1.zip`, gitignored)
+- [x] Free lead-magnet download (`public/downloads/rateforge-free-quote-checklist.md`)
+- [x] Tax Region Quick Presets (`US Solo`, `UK Sole`, `EU Standard`, `IT Forfettario`, `Canada`, `Australia`)
+- [x] Salary vs. Freelance 2,080h Reality Check alert + Billable vs. Non-Billable time bar
+- [x] 3-Tier Anchor Quote toggle (`Essential` / `Recommended` / `Signature`) + one-click **Copy Client Email**
+- [x] `Cmd/Ctrl+K` quick role preset switcher (`CommandPaletteModal.tsx`)
+- [x] Expanded programmatic SEO to **16 prerendered routes** including Pillar Guide (`/guides/how-to-calculate-freelance-rate`) and 4 new role pages (Graphic Designer, Data Analyst, Photographer, Virtual Assistant)
+- [x] Single-source-of-truth SEO prerenderer with `FAQPage` + `BreadcrumbList` JSON-LD & `<noscript>` HTML fallback
+- [x] Custom 1200×630 OpenGraph preview card (`public/og-image.png`), visually verified
+- [x] Full marketing kit (`LAUNCH_PLAYBOOK.md`, `INDIE_HACKERS_POST.md`, `SEO_BACKLINK_PLAN.md`)
 
-## Next Human-Led Steps (See `HUMAN_TODO.md`)
-- [ ] Push to GitHub and enable Pages / connect Cloudflare Pages, Vercel, or Netlify
-- [ ] Swap placeholder domain & LemonSqueezy/Stripe/affiliate URLs
-- [ ] Submit `sitemap.xml` to Google Search Console and publish launch posts
+## Remaining Human-Only Actions (See `HUMAN_TODO.md`)
+- [ ] Push to GitHub & connect hosting (1 minute)
+- [ ] Update live domain in `src/config/siteData.json`
+- [ ] Upload `pro-kit/RateForge-Pro-Freelance-Kit-v1.zip` to LemonSqueezy/Stripe & swap URLs in `src/config/monetization.ts`
+- [ ] Submit `sitemap.xml` to Google Search Console & publish launch posts

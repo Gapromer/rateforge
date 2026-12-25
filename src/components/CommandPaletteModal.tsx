@@ -1,0 +1,111 @@
+import React, { useMemo, useState } from 'react';
+import { ArrowRight, BookOpen, Search, X } from 'lucide-react';
+import { SEO_PAGES } from '../config/seoPages';
+
+interface CommandPaletteModalProps {
+  open: boolean;
+  onClose: () => void;
+  onNavigate: (slug: string) => void;
+}
+
+export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
+  open,
+  onClose,
+  onNavigate,
+}) => {
+  const [query, setQuery] = useState('');
+
+  const items = useMemo(() => {
+    const all = [
+      ...SEO_PAGES.map((p) => ({
+        slug: p.slug,
+        title: p.slug === '/' ? 'General Freelance Rate Calculator' : p.h1,
+        eyebrow: p.eyebrow,
+      })),
+      {
+        slug: '/guides/how-to-calculate-freelance-rate',
+        title: 'Guide: How to Calculate Your Freelance Rate',
+        eyebrow: 'Pillar Guide · Formula & Examples',
+      },
+    ];
+    const q = query.trim().toLowerCase();
+    if (!q) return all;
+    return all.filter(
+      (i) => i.title.toLowerCase().includes(q) || i.eyebrow.toLowerCase().includes(q)
+    );
+  }, [query]);
+
+  if (!open) return null;
+
+  return (
+    <div
+      className="fixed inset-0 z-50 flex items-start justify-center bg-slate-950/60 px-4 pt-20 backdrop-blur-sm"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Quick role preset switcher"
+      onClick={onClose}
+    >
+      <div
+        className="w-full max-w-lg overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl dark:border-slate-800 dark:bg-slate-900"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div className="flex items-center gap-2 border-b border-slate-200 px-4 py-3 dark:border-slate-800">
+          <Search className="h-4 w-4 text-slate-400" />
+          <input
+            type="text"
+            autoFocus
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="Search role presets, quotes, retainers, or guides..."
+            className="w-full bg-transparent text-sm text-slate-900 placeholder-slate-400 focus:outline-none dark:text-white"
+          />
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close preset switcher"
+            className="rounded p-1 text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800"
+          >
+            <X className="h-4 w-4" />
+          </button>
+        </div>
+
+        <ul className="max-h-80 overflow-y-auto p-2">
+          {items.length === 0 ? (
+            <li className="px-3 py-6 text-center text-xs text-slate-500">
+              No matching presets found.
+            </li>
+          ) : (
+            items.map((item) => (
+              <li key={item.slug}>
+                <button
+                  type="button"
+                  onClick={() => {
+                    onNavigate(item.slug);
+                    onClose();
+                    setQuery('');
+                  }}
+                  className="flex w-full items-center justify-between gap-3 rounded-xl px-3 py-2.5 text-left transition hover:bg-indigo-50 dark:hover:bg-indigo-500/15"
+                >
+                  <div className="flex items-center gap-2.5">
+                    {item.slug.startsWith('/guides/') && (
+                      <BookOpen className="h-4 w-4 shrink-0 text-indigo-500" />
+                    )}
+                    <div>
+                      <div className="text-sm font-semibold text-slate-900 dark:text-white">
+                        {item.title}
+                      </div>
+                      <div className="text-[11px] text-slate-500 dark:text-slate-400">
+                        {item.eyebrow}
+                      </div>
+                    </div>
+                  </div>
+                  <ArrowRight className="h-3.5 w-3.5 shrink-0 text-slate-400" />
+                </button>
+              </li>
+            ))
+          )}
+        </ul>
+      </div>
+    </div>
+  );
+};

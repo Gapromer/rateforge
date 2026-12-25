@@ -1,88 +1,15 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { pathToFileURL } from 'node:url';
 
 const ROOT = process.cwd();
 const DIST = path.join(ROOT, 'dist');
-const SITE_URL = 'https://rateforge.example.com';
 const TODAY = new Date().toISOString().slice(0, 10);
 
-const ROUTES = [
-  {
-    slug: '/',
-    title: 'RateForge — Freelance Rate, Project Quote & Retainer Calculator',
-    description:
-      'Calculate your true sustainable freelance hourly rate, day rate, fixed-price project quote, and monthly retainer. Free, private, instant — no signup required.',
-    priority: '1.0',
-  },
-  {
-    slug: '/calculators/web-developer-rate',
-    title: 'Freelance Web Developer Rate Calculator (2026) | RateForge',
-    description:
-      'Find your ideal freelance web developer hourly and day rate for frontend, full-stack, React, and Shopify work.',
-    priority: '0.9',
-  },
-  {
-    slug: '/calculators/ux-designer-rate',
-    title: 'Freelance UX/UI Designer Rate Calculator | RateForge',
-    description:
-      'Calculate your freelance UX, UI, and product design hourly rate, day rate, and design sprint quote.',
-    priority: '0.9',
-  },
-  {
-    slug: '/calculators/copywriter-rate',
-    title: 'Freelance Copywriter Rate Calculator | RateForge',
-    description:
-      'Set profitable freelance copywriting rates for landing pages, email sequences, SEO articles, and brand retainers.',
-    priority: '0.9',
-  },
-  {
-    slug: '/calculators/video-editor-rate',
-    title: 'Freelance Video Editor Rate Calculator | RateForge',
-    description:
-      'Calculate freelance video editing day rates, YouTube package pricing, and monthly content retainer fees.',
-    priority: '0.9',
-  },
-  {
-    slug: '/calculators/marketing-consultant-rate',
-    title: 'Marketing Consultant Rate & Retainer Calculator | RateForge',
-    description:
-      'Price freelance growth marketing, paid ads, SEO, and fractional CMO retainers with clear SLA premiums.',
-    priority: '0.9',
-  },
-  {
-    slug: '/calculators/project-quote',
-    title: 'Freelance Project Quote Calculator & Printable Estimate | RateForge',
-    description:
-      'Build fixed-price freelance project quotes with line items, complexity risk buffers, rush multipliers, and PDF export.',
-    priority: '0.9',
-  },
-  {
-    slug: '/calculators/retainer-pricing',
-    title: 'Freelance Retainer Pricing Calculator | RateForge',
-    description:
-      'Calculate monthly freelance retainer fees, rollover hour caps, commitment discounts, and SLA premiums.',
-    priority: '0.9',
-  },
-  {
-    slug: '/calculators/day-rate-converter',
-    title: 'Hourly to Day Rate & Annual Income Converter | RateForge',
-    description:
-      'Instantly convert freelance hourly rates to 8-hour day rates, weekly sprints, monthly revenue, and net take-home pay.',
-    priority: '0.9',
-  },
-  {
-    slug: '/privacy',
-    title: 'Privacy Policy | RateForge',
-    description: 'Privacy policy for RateForge. 100% client-side calculations with no server storage.',
-    priority: '0.3',
-  },
-  {
-    slug: '/terms',
-    title: 'Terms of Service | RateForge',
-    description: 'Terms of service for RateForge.',
-    priority: '0.3',
-  },
-];
+const siteData = JSON.parse(
+  fs.readFileSync(path.join(ROOT, 'src', 'config', 'siteData.json'), 'utf8')
+);
+const SITE_URL = siteData.siteUrl.replace(/\/+$/, '');
 
 function escapeAttr(str) {
   return String(str)
@@ -92,32 +19,157 @@ function escapeAttr(str) {
     .replace(/>/g, '&gt;');
 }
 
-function buildJsonLd(route) {
-  const url = `${SITE_URL}${route.slug === '/' ? '/' : route.slug}`;
-  return JSON.stringify({
-    '@context': 'https://schema.org',
-    '@type': 'WebApplication',
-    name: route.title,
-    description: route.description,
-    url,
-    applicationCategory: 'BusinessApplication',
-    operatingSystem: 'Any (Browser-based)',
-    offers: {
-      '@type': 'Offer',
-      price: '0',
-      priceCurrency: 'USD',
-    },
-  });
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
 }
 
-function main() {
+async function loadSeoPages() {
+  // Node 24 supports importing TypeScript modules directly; fallback builds via esbuild if needed.
+  try {
+    const mod = await import(pathToFileURL(path.join(ROOT, 'src', 'config', 'seoPages.ts')).href);
+    return mod.SEO_PAGES;
+  } catch {
+    const esbuild = await import('esbuild');
+    const outFile = path.join(ROOT, 'node_modules', '.cache', 'seoPages.mjs');
+    fs.mkdirSync(path.dirname(outFile), { recursive: true });
+    await esbuild.build({
+      entryPoints: [path.join(ROOT, 'src', 'config', 'seoPages.ts')],
+      bundle: true,
+      format: 'esm',
+      platform: 'node',
+      outfile: outFile,
+    });
+    const mod = await import(pathToFileURL(outFile).href);
+    return mod.SEO_PAGES;
+  }
+}
+
+function buildJsonLd(route) {
+  const url = `${SITE_URL}${route.slug === '/' ? '/' : route.slug}`;
+  const graph = [];
+
+  if (route.slug.startsWith('/guides/')) {
+    graph.push({
+      '@type': 'Article',
+      headline: route.title,
+      description: route.description,
+      url,
+      dateModified: TODAY,
+      author: { '@type': 'Organization', name: siteData.name },
+    });
+  } else if (route.slug !== '/privacy' && route.slug !== '/terms') {
+    graph.push({
+      '@type': 'WebApplication',
+      name: route.title,
+      description: route.description,
+      url,
+      applicationCategory: 'BusinessApplication',
+      operatingSystem: 'Any (Browser-based)',
+      offers: {
+        '@type': 'Offer',
+        price: '0',
+        priceCurrency: 'USD',
+      },
+    });
+  }
+
+  if (route.faqs && route.faqs.length > 0) {
+    graph.push({
+      '@type': 'FAQPage',
+      mainEntity: route.faqs.map((faq) => ({
+        '@type': 'Question',
+        name: faq.question,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: faq.answer,
+        },
+      })),
+    });
+  }
+
+  if (route.slug !== '/') {
+    graph.push({
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: siteData.name, item: `${SITE_URL}/` },
+        { '@type': 'ListItem', position: 2, name: route.h1 || route.title, item: url },
+      ],
+    });
+  }
+
+  return JSON.stringify({ '@context': 'https://schema.org', '@graph': graph });
+}
+
+function buildNoscriptHtml(route) {
+  const faqsHtml =
+    route.faqs && route.faqs.length > 0
+      ? `<ul>${route.faqs
+          .map((f) => `<li><strong>${escapeHtml(f.question)}</strong>: ${escapeHtml(f.answer)}</li>`)
+          .join('')}</ul>`
+      : '';
+  return `<noscript><main style="max-width:720px;margin:2rem auto;padding:1rem;font-family:system-ui,sans-serif"><h1>${escapeHtml(
+    route.h1 || route.title
+  )}</h1><p>${escapeHtml(route.description)}</p>${faqsHtml}<p><a href="/">Open ${escapeHtml(
+    siteData.name
+  )} interactive calculator</a></p></main></noscript>`;
+}
+
+async function main() {
   const baseHtmlPath = path.join(DIST, 'index.html');
   if (!fs.existsSync(baseHtmlPath)) {
     throw new Error('dist/index.html not found. Run vite build first.');
   }
   const baseHtml = fs.readFileSync(baseHtmlPath, 'utf8');
+  const seoPages = await loadSeoPages();
 
-  for (const route of ROUTES) {
+  const routes = [
+    ...seoPages.map((p) => ({
+      slug: p.slug,
+      title: p.title,
+      h1: p.h1,
+      description: p.metaDescription,
+      priority: p.slug === '/' ? '1.0' : '0.9',
+      faqs: p.faqs,
+    })),
+    {
+      slug: '/guides/how-to-calculate-freelance-rate',
+      title: `How to Calculate Your Freelance Rate (2026 Guide) | ${siteData.name}`,
+      h1: 'How to Calculate Your Freelance Rate (Without Undercharging)',
+      description:
+        'Step-by-step freelance rate formula, worked $85,000 example, billable utilization math, and fixed-price quote rules.',
+      priority: '0.9',
+      faqs: [
+        {
+          question: 'What is the real freelance hourly rate formula?',
+          answer:
+            'Annual Gross Needed = (Target Net ÷ (1 − Effective Tax Rate)) + Annual Expenses. Divide by realistic billable hours per year (typically 1,000–1,300 hrs), then multiply by (1 + Profit Buffer).',
+        },
+      ],
+    },
+    {
+      slug: '/privacy',
+      title: `Privacy Policy | ${siteData.name}`,
+      h1: 'Privacy Policy',
+      description: `Privacy policy for ${siteData.name}. 100% client-side calculations with no server storage.`,
+      priority: '0.3',
+      faqs: [],
+    },
+    {
+      slug: '/terms',
+      title: `Terms of Service | ${siteData.name}`,
+      h1: 'Terms of Service',
+      description: `Terms of service for ${siteData.name}.`,
+      priority: '0.3',
+      faqs: [],
+    },
+  ];
+
+  const ogImageUrl = `${SITE_URL}/og-image.png`;
+
+  for (const route of routes) {
     const canonical = `${SITE_URL}${route.slug === '/' ? '/' : route.slug}`;
     let html = baseHtml
       .replace(/<title>[\s\S]*?<\/title>/, `<title>${escapeAttr(route.title)}</title>`)
@@ -140,10 +192,27 @@ function main() {
       .replace(
         /<meta\s+property="og:url"\s+content="[\s\S]*?"\s*\/>/,
         `<meta property="og:url" content="${canonical}" />`
+      )
+      .replace(
+        /<meta\s+property="og:image"\s+content="[\s\S]*?"\s*\/>/,
+        `<meta property="og:image" content="${ogImageUrl}" />`
+      )
+      .replace(
+        /<meta\s+name="twitter:title"\s+content="[\s\S]*?"\s*\/>/,
+        `<meta name="twitter:title" content="${escapeAttr(route.title)}" />`
+      )
+      .replace(
+        /<meta\s+name="twitter:description"\s+content="[\s\S]*?"\s*\/>/,
+        `<meta name="twitter:description" content="${escapeAttr(route.description)}" />`
+      )
+      .replace(
+        /<meta\s+name="twitter:image"\s+content="[\s\S]*?"\s*\/>/,
+        `<meta name="twitter:image" content="${ogImageUrl}" />`
       );
 
     const jsonLdTag = `<script type="application/ld+json">${buildJsonLd(route)}</script>\n  </head>`;
     html = html.replace('</head>', jsonLdTag);
+    html = html.replace('<div id="root"></div>', `<div id="root"></div>\n    ${buildNoscriptHtml(route)}`);
 
     if (route.slug === '/') {
       fs.writeFileSync(baseHtmlPath, html, 'utf8');
@@ -158,14 +227,16 @@ function main() {
   fs.writeFileSync(path.join(DIST, '404.html'), baseHtml, 'utf8');
 
   // sitemap.xml
-  const sitemapUrls = ROUTES.map(
-    (r) => `  <url>
+  const sitemapUrls = routes
+    .map(
+      (r) => `  <url>
     <loc>${SITE_URL}${r.slug === '/' ? '/' : r.slug}</loc>
     <lastmod>${TODAY}</lastmod>
     <changefreq>monthly</changefreq>
     <priority>${r.priority}</priority>
   </url>`
-  ).join('\n');
+    )
+    .join('\n');
 
   const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
@@ -182,7 +253,12 @@ Sitemap: ${SITE_URL}/sitemap.xml
 `;
   fs.writeFileSync(path.join(DIST, 'robots.txt'), robotsTxt, 'utf8');
 
-  console.log(`SEO prerender complete: ${ROUTES.length} routes, sitemap.xml, robots.txt, 404.html.`);
+  console.log(
+    `SEO prerender complete: ${routes.length} routes, JSON-LD (@graph + FAQPage + BreadcrumbList), noscript fallback, sitemap.xml, robots.txt, 404.html.`
+  );
 }
 
-main();
+main().catch((err) => {
+  console.error(err);
+  process.exit(1);
+});

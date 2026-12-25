@@ -1,13 +1,11 @@
 # HUMAN_TODO.md — Required Human Actions
 
-Everything that can be built, tested, and prepared autonomously at €0 cost is already done. Complete the checklist below to take **RateForge** live and start collecting revenue.
+Everything that can be built, packaged, tested, and verified autonomously at €0 cost is complete (`v2.0.0`). Only account-owned actions remain:
 
 ## 1. Publish Live in 1 Minute (Choose One Free Platform)
 
-No deploy CLIs (`gh`, `vercel`, `wrangler`, `netlify`, `firebase`) were installed in the local environment. Pick any permanent free tier:
-
 ### Option A — GitHub Pages (Already configured via `.github/workflows/deploy.yml`)
-1. Create a public GitHub repo named `rateforge` (or update `base` in `vite.config.ts` if using a different repo name).
+1. Create a public GitHub repo named `rateforge` (or adjust `base` in `vite.config.ts` if using a project subpath).
 2. Run:
    ```bash
    cd /Users/tonyditria/Desktop/zero-budget-startup
@@ -16,31 +14,32 @@ No deploy CLIs (`gh`, `vercel`, `wrangler`, `netlify`, `firebase`) were installe
    ```
 3. In GitHub: **Settings → Pages → Source: GitHub Actions**.
 
-### Option B — Cloudflare Pages (Recommended for custom domain + global edge speed)
-1. Push the repo to GitHub.
-2. Connect the repo in Cloudflare Pages with:
-   - **Build command:** `npm run build`
-   - **Build output directory:** `dist`
+### Option B — Cloudflare Pages (Recommended for custom domain + edge speed)
+1. Push the repo to GitHub and connect it in Cloudflare Pages.
+2. Build command: `npm run build` · Output directory: `dist`.
 
 ### Option C — Vercel Hobby / Netlify Free
-- Both `vercel.json` and `netlify.toml` are already included. Just run `npx vercel --prod` or import the GitHub repo in the dashboard.
+- `vercel.json` and `netlify.toml` are already configured. Just import the repo or run `npx vercel --prod`.
 
-## 2. Update Real Site Domain & Branding
-Edit `src/config/site.ts`:
-- Replace `siteUrl` (`https://rateforge.example.com`) with your real live URL.
-- Replace `contactEmail` (`hello@rateforge.example.com`) and `operatorName` (`[YOUR NAME / COMPANY]`).
-- Re-run `npm run build` so `sitemap.xml`, `robots.txt`, canonical tags, and JSON-LD regenerate automatically.
+## 2. Update Real Domain & Branding (Single File!)
+Edit **`src/config/siteData.json`** (automatically feeds app, canonical tags, `og:image`, `sitemap.xml`, `robots.txt`, and JSON-LD):
+- `siteUrl` → your real live URL
+- `contactEmail` → your real support email
+- `operatorName` & `jurisdiction` → your legal info (for `/privacy` and `/terms`)
+- Re-run `npm run build`.
 
-## 3. Connect Real Monetization Links (Day-1 Revenue)
-Edit `src/config/monetization.ts`:
-1. **Digital Product ($19 one-time):** Create a free account on **LemonSqueezy** or **Stripe Payment Links**, upload the *RateForge Pro Freelance Kit* zip/Notion template, and paste the real checkout URL into `proKit.checkoutUrl`.
-2. **Contextual Affiliates:** Sign up for affiliate programs (e.g., invoicing, bookkeeping, time tracking, business banking) and replace the placeholder URLs in `affiliateStack`.
+## 3. Connect Day-1 Monetization & Upload the Ready-Made Pro Kit
+The **$19 Pro Freelance Kit** is already written and zipped locally at:
+- **`/Users/tonyditria/Desktop/zero-budget-startup/pro-kit/RateForge-Pro-Freelance-Kit-v1.zip`** *(gitignored on purpose so it stays private if your GitHub repo is public!)*
 
-## 4. Legal Details
-Review and replace bracketed placeholders (`[YOUR NAME / ENTITY]`, `[COUNTRY / JURISDICTION]`, `[CONTACT EMAIL]`) in:
-- `src/pages/LegalPage.tsx` (powers `/privacy` and `/terms`).
+1. Create a free **LemonSqueezy** (or **Stripe Payment Links**) product at `$19` and upload that zip file.
+2. Paste your real checkout URL into `proKit.checkoutUrl` in **`src/config/monetization.ts`**.
+3. Replace placeholder URLs in `affiliateStack` in **`src/config/monetization.ts`** with your approved partner links.
 
-## 5. SEO & Distribution (After Going Live)
-1. Verify your domain in **Google Search Console** and submit `https://<YOUR_DOMAIN>/sitemap.xml`.
-2. Optional privacy-friendly analytics: add a free-tier snippet (e.g., Cloudflare Web Analytics or Plausible/Umami self-hosted) in `index.html`.
-3. Post the ready-made launch drafts from `/marketing/` to Reddit, X, LinkedIn, and Product Hunt.
+## 4. Launch & Indexing Checklist
+1. Submit `https://<YOUR_DOMAIN>/sitemap.xml` to Google Search Console & Bing Webmaster Tools.
+2. Optional free analytics: add Cloudflare Web Analytics snippet in `index.html`.
+3. Post the ready-made launch content in `/marketing/`:
+   - `marketing/LAUNCH_PLAYBOOK.md` (Reddit, X thread, LinkedIn, Product Hunt, 45s video script)
+   - `marketing/INDIE_HACKERS_POST.md`
+   - `marketing/SEO_BACKLINK_PLAN.md`
