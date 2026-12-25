@@ -1,0 +1,482 @@
+import { useEffect, useMemo, useState } from 'react';
+import { Calculator, FileText, Repeat, Check, X } from 'lucide-react';
+import { Header } from './components/Header';
+import { RateCalculator } from './components/RateCalculator';
+import { QuoteBuilder } from './components/QuoteBuilder';
+import { RetainerPlanner } from './components/RetainerPlanner';
+import { MonetizationSection, ProKitModal } from './components/MonetizationSection';
+import { HistoryPanel } from './components/HistoryPanel';
+import { SeoContentSection } from './components/SeoContentSection';
+import { LegalPage } from './pages/LegalPage';
+import {
+  DEFAULT_QUOTE_INPUTS,
+  DEFAULT_RATE_INPUTS,
+  DEFAULT_RETAINER_INPUTS,
+  findSeoPageByPath,
+} from './config/seoPages';
+import { SITE_CONFIG, type CurrencyCode } from './config/site';
+import {
+  calculateFreelanceRates,
+  calculateProjectQuote,
+  calculateRetainer,
+  type CalculatorTab,
+  type QuoteInputs,
+  type RateInputs,
+  type RetainerInputs,
+} from './lib/calculator';
+import {
+  addHistorySnapshot,
+  exportWorkspaceJson,
+  loadHistory,
+  loadTheme,
+  parseWorkspaceJson,
+  saveHistory,
+  saveTheme,
+  type SavedSnapshot,
+} from './lib/storage';
+import { buildShareUrl, readShareParams } from './lib/shareUrl';
+import { downloadTextFile } from './lib/exporters';
+
+function updateHeadMeta(title: string, description: string, canonicalUrl: string) {
+  document.title = title;
+  const setMeta = (selector: string, content: string) => {
+    const el = document.querySelector(selector);
+    if (el) el.setAttribute('content', content);
+  };
+  setMeta('meta[name="description"]', description);
+  setMeta('meta[property="og:title"]', title);
+  setMeta('meta[property="og:description"]', description);
+  setMeta('meta[property="og:url"]', canonicalUrl);
+  const canonical = document.querySelector('link[rel="canonical"]');
+  if (canonical) canonical.setAttribute('href', canonicalUrl);
+}
+
+export function App() {
+  const [pathname, setPathname] = useState<string>(() =>
+    typeof window !== 'undefined' ? window.location.pathname : '/'
+  );
+  const [theme, setTheme] = useState<'dark' | 'light'>(() => loadTheme());
+  const [activeTab, setActiveTab] = useState<CalculatorTab>(() => {
+    const shared = readShareParams();
+    if (shared.tab) return shared.tab;
+    return findSeoPageByPath(typeof window !== 'undefined' ? window.location.pathname : '/')
+      .defaultTab;
+  });
+
+  const currentPage = useMemo(() => findSeoPageByPath(pathname), [pathname]);
+
+  const [rateInputs, setRateInputs] = useState<RateInputs>(() => {
+    const page = findSeoPageByPath(typeof window !== 'undefined' ? window.location.pathname : '/');
+    const shared = readShareParams();
+    return {
+      ...DEFAULT_RATE_INPUTS,
+      ...page.ratePreset,
+      ...(shared.ratePatch ?? {}),
+    };
+  });
+
+  const [quoteInputs, setQuoteInputs] = useState<QuoteInputs>(() => {
+    const page = findSeoPageByPath(typeof window !== 'undefined' ? window.location.pathname : '/');
+    return {
+      ...DEFAULT_QUOTE_INPUTS,
+      ...(page.quotePreset ?? {}),
+    };
+  });
+
+  const [retainerInputs, setRetainerInputs] = useState<RetainerInputs>(() => {
+    const page = findSeoPageByPath(typeof window !== 'undefined' ? window.location.pathname : '/');
+    return {
+      ...DEFAULT_RETAINER_INPUTS,
+      ...(page.retainerPreset ?? {}),
+    };
+  });
+
+  const [history, setHistory] = useState<SavedSnapshot[]>(() => loadHistory());
+  const [proModalOpen, setProModalOpen] = useState(false);
+  const [shortcutsOpen, setShortcutsOpen] = useState(false);
+  const [toast, setToast] = useState<string | null>(null);
+
+  const showToast = (message: string) => {
+    setToast(message);
+    window.setTimeout(() => {
+      setToast((prev) => (prev === message ? null : prev));
+    }, 2400);
+  };
+
+  useEffect(() => {
+    saveTheme(theme);
+  }, [theme]);
+
+  useEffect(() => {
+    const onPopState = () => {
+      const next = window.location.pathname;
+      setPathname(next);
+      if (next !== '/privacy' && next !== '/terms') {
+        const page = findSeoPageByPath(next);
+        setActiveTab(page.defaultTab);
+        setRateInputs((prev) => ({ ...prev, ...page.ratePreset }));
+      }
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
+
+  useEffect(() => {
+    if (pathname === '/privacy') {
+      updateHeadMeta(
+        `Privacy Policy | ${SITE_CONFIG.name}`,
+        `Privacy policy for ${SITE_CONFIG.name}. 100% client-side calculations with no server storage.`,
+        `${SITE_CONFIG.siteUrl}/privacy`
+      );
+    } else if (pathname === '/terms') {
+      updateHeadMeta(
+        `Terms of Service | ${SITE_CONFIG.name}`,
+        `Terms of service for ${SITE_CONFIG.name}.`,
+        `${SITE_CONFIG.siteUrl}/terms`
+      );
+    } else {
+      const url = `${SITE_CONFIG.siteUrl}${currentPage.slug === '/' ? '/' : currentPage.slug}`;
+      updateHeadMeta(currentPage.title, currentPage.metaDescription, url);
+    }
+  }, [pathname, currentPage]);
+
+  // Keyboard shortcuts: 1/2/3 switch tabs, t toggles theme, ? opens shortcuts modal
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      const target = e.target as HTMLElement | null;
+      const inInput =
+        target &&
+        (target.tagName === 'INPUT' ||
+          target.tagName === 'TEXTAREA' ||
+          target.tagName === 'SELECT' ||
+          target.isContentEditable);
+      if (e.key === 'Escape') {
+        setProModalOpen(false);
+        setShortcutsOpen(false);
+        return;
+      }
+      if (inInput) return;
+      if (e.key === '1') setActiveTab('rate');
+      if (e.key === '2') setActiveTab('quote');
+      if (e.key === '3') setActiveTab('retainer');
+      if (e.key.toLowerCase() === 't') setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
+      if (e.key === '?') setShortcutsOpen((prev) => !prev);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
+
+  const navigate = (nextPath: string) => {
+    if (nextPath !== window.location.pathname) {
+      window.history.pushState({}, '', nextPath);
+    }
+    setPathname(nextPath);
+    if (nextPath !== '/privacy' && nextPath !== '/terms') {
+      const page = findSeoPageByPath(nextPath);
+      setActiveTab(page.defaultTab);
+      setRateInputs((prev) => ({ ...DEFAULT_RATE_INPUTS, currency: prev.currency, ...page.ratePreset }));
+      if (page.quotePreset) {
+        setQuoteInputs((prev) => ({ ...prev, ...page.quotePreset }));
+      }
+      if (page.retainerPreset) {
+        setRetainerInputs((prev) => ({ ...prev, ...page.retainerPreset }));
+      }
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const rateResults = useMemo(() => calculateFreelanceRates(rateInputs), [rateInputs]);
+  const quoteResults = useMemo(() => calculateProjectQuote(quoteInputs), [quoteInputs]);
+  const retainerResults = useMemo(() => calculateRetainer(retainerInputs), [retainerInputs]);
+
+  const handleCurrencyChange = (currency: CurrencyCode) => {
+    setRateInputs((prev) => ({ ...prev, currency }));
+  };
+
+  const handleSaveSnapshot = (headline: string) => {
+    const next = addHistorySnapshot(history, {
+      label: headline,
+      tab: activeTab,
+      headline,
+      rateInputs,
+      quoteInputs,
+      retainerInputs,
+    });
+    setHistory(next);
+    showToast('Saved snapshot locally');
+  };
+
+  const handleDeleteSnapshot = (id: string) => {
+    const next = history.filter((item) => item.id !== id);
+    setHistory(next);
+    saveHistory(next);
+  };
+
+  const handleRestoreSnapshot = (snap: SavedSnapshot) => {
+    setActiveTab(snap.tab);
+    setRateInputs(snap.rateInputs);
+    setQuoteInputs(snap.quoteInputs);
+    setRetainerInputs(snap.retainerInputs);
+    showToast('Snapshot restored');
+  };
+
+  const handleCopyShareLink = async () => {
+    const url = buildShareUrl(activeTab, rateInputs);
+    try {
+      await navigator.clipboard.writeText(url);
+      showToast('Shareable URL copied!');
+    } catch {
+      window.prompt('Copy your shareable calculation link:', url);
+    }
+  };
+
+  const handleExportJson = () => {
+    downloadTextFile(
+      'rateforge-workspace.json',
+      exportWorkspaceJson({ rateInputs, quoteInputs, retainerInputs }),
+      'application/json'
+    );
+    showToast('Workspace JSON downloaded');
+  };
+
+  const handleImportJson = (raw: string) => {
+    const parsed = parseWorkspaceJson(raw);
+    if (!parsed) {
+      showToast('Invalid JSON backup file');
+      return;
+    }
+    if (parsed.rateInputs) setRateInputs((prev) => ({ ...prev, ...parsed.rateInputs }));
+    if (parsed.quoteInputs) setQuoteInputs((prev) => ({ ...prev, ...parsed.quoteInputs }));
+    if (parsed.retainerInputs) setRetainerInputs((prev) => ({ ...prev, ...parsed.retainerInputs }));
+    showToast('Workspace imported!');
+  };
+
+  const isLegal = pathname === '/privacy' || pathname === '/terms';
+
+  return (
+    <div className="min-h-screen bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
+      <Header
+        theme={theme}
+        onToggleTheme={() => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))}
+        currency={rateInputs.currency}
+        onChangeCurrency={handleCurrencyChange}
+        onOpenProModal={() => setProModalOpen(true)}
+        onOpenShortcuts={() => setShortcutsOpen(true)}
+        onNavigate={navigate}
+      />
+
+      <main className="mx-auto max-w-7xl space-y-8 px-4 py-8 sm:px-6 sm:py-10">
+        {isLegal ? (
+          <LegalPage
+            type={pathname === '/privacy' ? 'privacy' : 'terms'}
+            onBack={() => navigate('/')}
+          />
+        ) : (
+          <>
+            {/* Hero */}
+            <section className="no-print space-y-3 text-center sm:text-left">
+              <span className="inline-flex items-center rounded-full bg-indigo-50 px-3 py-1 text-xs font-semibold text-indigo-700 ring-1 ring-inset ring-indigo-600/15 dark:bg-indigo-500/10 dark:text-indigo-300 dark:ring-indigo-400/20">
+                {currentPage.eyebrow}
+              </span>
+              <h1 className="max-w-3xl text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl dark:text-white">
+                {currentPage.h1}
+              </h1>
+              <p className="max-w-2xl text-sm leading-relaxed text-slate-600 sm:text-base dark:text-slate-300">
+                {currentPage.subtitle}
+              </p>
+              <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
+                Benchmark: {currentPage.benchmarkNote}
+              </p>
+            </section>
+
+            {/* Primary Mode Tabs */}
+            <nav
+              aria-label="Calculator modes"
+              className="no-print inline-flex w-full flex-wrap gap-1.5 rounded-2xl border border-slate-200 bg-white p-1.5 shadow-sm sm:w-auto dark:border-slate-800 dark:bg-slate-900"
+            >
+              {[
+                { id: 'rate' as const, label: 'Hourly & Day Rate', icon: Calculator, key: '1' },
+                { id: 'quote' as const, label: 'Project Quote Builder', icon: FileText, key: '2' },
+                { id: 'retainer' as const, label: 'Retainer Planner', icon: Repeat, key: '3' },
+              ].map((tab) => {
+                const Icon = tab.icon;
+                const active = activeTab === tab.id;
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    onClick={() => setActiveTab(tab.id)}
+                    className={`inline-flex flex-1 items-center justify-center gap-2 rounded-xl px-4 py-2 text-xs font-bold transition sm:flex-none sm:text-sm ${
+                      active
+                        ? 'bg-indigo-600 text-white shadow-sm'
+                        : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white'
+                    }`}
+                  >
+                    <Icon className="h-4 w-4" />
+                    <span>{tab.label}</span>
+                  </button>
+                );
+              })}
+            </nav>
+
+            {/* Active Calculator Workspace */}
+            <section>
+              {activeTab === 'rate' && (
+                <RateCalculator
+                  inputs={rateInputs}
+                  results={rateResults}
+                  onChange={(patch) => setRateInputs((prev) => ({ ...prev, ...patch }))}
+                  onApplyRateToQuote={(hourly) => {
+                    setQuoteInputs((prev) => ({ ...prev, defaultHourlyRate: hourly }));
+                    setActiveTab('quote');
+                    showToast(`Applied ${hourly}/hr to Project Quote Builder`);
+                  }}
+                  onApplyRateToRetainer={(hourly) => {
+                    setRetainerInputs((prev) => ({ ...prev, hourlyRate: hourly }));
+                    setActiveTab('retainer');
+                    showToast(`Applied ${hourly}/hr to Retainer Planner`);
+                  }}
+                  onSaveSnapshot={handleSaveSnapshot}
+                  onCopyShareLink={handleCopyShareLink}
+                />
+              )}
+              {activeTab === 'quote' && (
+                <QuoteBuilder
+                  inputs={quoteInputs}
+                  results={quoteResults}
+                  currency={rateInputs.currency}
+                  onChange={(patch) => setQuoteInputs((prev) => ({ ...prev, ...patch }))}
+                  onSaveSnapshot={handleSaveSnapshot}
+                  onOpenProModal={() => setProModalOpen(true)}
+                />
+              )}
+              {activeTab === 'retainer' && (
+                <RetainerPlanner
+                  inputs={retainerInputs}
+                  results={retainerResults}
+                  currency={rateInputs.currency}
+                  onChange={(patch) => setRetainerInputs((prev) => ({ ...prev, ...patch }))}
+                  onSaveSnapshot={handleSaveSnapshot}
+                />
+              )}
+            </section>
+
+            {/* Local History + Backup */}
+            <HistoryPanel
+              history={history}
+              onRestore={handleRestoreSnapshot}
+              onDelete={handleDeleteSnapshot}
+              onExportJson={handleExportJson}
+              onImportJson={handleImportJson}
+            />
+
+            {/* Monetization: Pro Kit + Contextual Affiliate Stack */}
+            <MonetizationSection onOpenProModal={() => setProModalOpen(true)} />
+
+            {/* SEO Internal Links & FAQs */}
+            <SeoContentSection currentPage={currentPage} onNavigate={navigate} />
+          </>
+        )}
+      </main>
+
+      <footer className="no-print mt-12 border-t border-slate-200 bg-white/60 dark:border-slate-800 dark:bg-slate-950">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 py-6 text-xs text-slate-500 sm:flex-row sm:px-6 dark:text-slate-400">
+          <p>
+            © {new Date().getFullYear()} {SITE_CONFIG.name}. Free, privacy-first freelance pricing
+            tools. No data leaves your browser.
+          </p>
+          <div className="flex items-center gap-4 font-medium">
+            <a
+              href="/privacy"
+              onClick={(e) => {
+                e.preventDefault();
+                navigate('/privacy');
+              }}
+              className="hover:text-indigo-600 dark:hover:text-indigo-400"
+            >
+              Privacy Policy
+            </a>
+            <a
+              href="/terms"
+              onClick={(e) => {
+                e.preventDefault();
+                navigate('/terms');
+              }}
+              className="hover:text-indigo-600 dark:hover:text-indigo-400"
+            >
+              Terms
+            </a>
+            <button
+              type="button"
+              onClick={() => setProModalOpen(true)}
+              className="font-semibold text-indigo-600 hover:underline dark:text-indigo-400"
+            >
+              Pro Kit
+            </button>
+          </div>
+        </div>
+      </footer>
+
+      <ProKitModal open={proModalOpen} onClose={() => setProModalOpen(false)} />
+
+      {/* Keyboard shortcuts modal */}
+      {shortcutsOpen && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-sm"
+          role="dialog"
+          aria-modal="true"
+          onClick={() => setShortcutsOpen(false)}
+        >
+          <div
+            className="w-full max-w-sm rounded-2xl border border-slate-200 bg-white p-5 shadow-2xl dark:border-slate-800 dark:bg-slate-900"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between">
+              <h2 className="text-sm font-bold text-slate-900 dark:text-white">
+                Keyboard Shortcuts
+              </h2>
+              <button
+                type="button"
+                onClick={() => setShortcutsOpen(false)}
+                aria-label="Close shortcuts"
+                className="rounded p-1 text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+            <ul className="mt-3 space-y-2 text-xs text-slate-600 dark:text-slate-300">
+              {[
+                ['1', 'Switch to Hourly & Day Rate Calculator'],
+                ['2', 'Switch to Project Quote Builder'],
+                ['3', 'Switch to Retainer Planner'],
+                ['T', 'Toggle Dark / Light theme'],
+                ['?', 'Show / hide shortcuts'],
+                ['Esc', 'Close modals'],
+              ].map(([key, desc]) => (
+                <li key={key} className="flex items-center justify-between gap-3">
+                  <span>{desc}</span>
+                  <kbd className="rounded border border-slate-200 bg-slate-50 px-2 py-0.5 font-mono text-[11px] font-semibold text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">
+                    {key}
+                  </kbd>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      )}
+
+      {/* Toast */}
+      {toast && (
+        <div
+          role="status"
+          className="no-print fixed bottom-5 left-1/2 z-50 flex -translate-x-1/2 items-center gap-2 rounded-full bg-slate-900 px-4 py-2 text-xs font-semibold text-white shadow-lg dark:bg-white dark:text-slate-900"
+        >
+          <Check className="h-3.5 w-3.5 text-emerald-400 dark:text-emerald-600" />
+          <span>{toast}</span>
+        </div>
+      )}
+    </div>
+  );
+}
+
+export default App;

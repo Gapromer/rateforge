@@ -1,0 +1,367 @@
+import type { CalculatorTab, QuoteInputs, RateInputs, RetainerInputs } from '../lib/calculator';
+
+export interface SeoFaq {
+  question: string;
+  answer: string;
+}
+
+export interface SeoPageConfig {
+  slug: string; // e.g. '/' or '/calculators/web-developer-rate'
+  title: string;
+  metaDescription: string;
+  h1: string;
+  eyebrow: string;
+  subtitle: string;
+  defaultTab: CalculatorTab;
+  benchmarkNote: string;
+  ratePreset: Partial<RateInputs>;
+  quotePreset?: Partial<QuoteInputs>;
+  retainerPreset?: Partial<RetainerInputs>;
+  faqs: SeoFaq[];
+  ctaLabel: string;
+}
+
+export const DEFAULT_RATE_INPUTS: RateInputs = {
+  currency: 'USD',
+  targetTakeHome: 85000,
+  taxRatePercent: 28,
+  annualExpenses: 9600,
+  workingWeeksPerYear: 46,
+  hoursPerWeek: 40,
+  billableRatioPercent: 65,
+  profitBufferPercent: 15,
+};
+
+export const DEFAULT_QUOTE_INPUTS: QuoteInputs = {
+  clientName: 'Northwind Studio',
+  projectTitle: 'Website Redesign & Conversion Sprint',
+  items: [
+    { id: 'item-1', title: 'Discovery, audit & architecture', hours: 8, rateOverride: null },
+    { id: 'item-2', title: 'UI/UX design & responsive prototypes', hours: 20, rateOverride: null },
+    { id: 'item-3', title: 'Frontend build, SEO & QA launch', hours: 28, rateOverride: null },
+  ],
+  defaultHourlyRate: 120,
+  complexityBufferPercent: 20,
+  rushMultiplier: 1,
+  discountPercent: 0,
+  depositPercent: 50,
+  validDays: 30,
+};
+
+export const DEFAULT_RETAINER_INPUTS: RetainerInputs = {
+  hourlyRate: 120,
+  monthlyHours: 20,
+  commitmentMonths: 6,
+  discountPercent: 5,
+  slaPremiumPercent: 15,
+  rolloverCapPercent: 25,
+};
+
+export const SEO_PAGES: SeoPageConfig[] = [
+  {
+    slug: '/',
+    title: 'RateForge — Freelance Rate, Project Quote & Retainer Calculator',
+    metaDescription:
+      'Calculate your true sustainable freelance hourly rate, day rate, fixed-price project quote, and monthly retainer. Free, private, instant — no signup required.',
+    h1: 'Stop undercharging. Price every freelance project with confidence.',
+    eyebrow: 'Free · 100% Private · Zero Signup',
+    subtitle:
+      'Turn your target take-home income into sustainable hourly, day, fixed-project, and retainer rates — accounting for taxes, non-billable time, expenses, and scope risk.',
+    defaultTab: 'rate',
+    benchmarkNote:
+      'Most independent professionals only bill 55%–70% of their working hours. The rest goes to sales, admin, invoicing, and learning.',
+    ratePreset: DEFAULT_RATE_INPUTS,
+    faqs: [
+      {
+        question: 'How do I calculate my freelance hourly rate from a target salary?',
+        answer:
+          'Divide your desired net income by (1 − your effective tax rate), add annual business expenses, divide by your realistic billable hours per year (typically 1,000–1,300 hours, not 2,080), then add a 10%–25% profit and risk buffer.',
+      },
+      {
+        question: 'Why shouldn’t I divide my target salary by 2,080 hours?',
+        answer:
+          '2,080 assumes zero vacation, zero sick days, zero holidays, and 100% billable time. Freelancers spend substantial unpaid time on marketing, proposals, emails, and bookkeeping—usually leaving 55%–70% billable utilization.',
+      },
+      {
+        question: 'Should I charge hourly, fixed-price, or a monthly retainer?',
+        answer:
+          'Use hourly rates for undefined discovery or advisory work, fixed-price project quotes when deliverables are clear (with a 15%–25% complexity buffer), and monthly retainers for ongoing optimization, maintenance, or content.',
+      },
+    ],
+    ctaLabel: 'Calculate my rate',
+  },
+  {
+    slug: '/calculators/web-developer-rate',
+    title: 'Freelance Web Developer Rate Calculator (2026) | RateForge',
+    metaDescription:
+      'Find your ideal freelance web developer hourly and day rate for frontend, full-stack, React, and Shopify work. Includes taxes, utilization, and project quote presets.',
+    h1: 'Freelance Web Developer Rate Calculator',
+    eyebrow: 'Role Preset · Software & Web Dev',
+    subtitle:
+      'Pre-loaded with typical full-stack & frontend developer targets, tool expenses, and billable utilization so you can quote sprints and builds profitably.',
+    defaultTab: 'rate',
+    benchmarkNote:
+      'Typical experienced US/EU freelance web developers charge $95–$175/hr ($760–$1,400/day) depending on stack specialization and business impact.',
+    ratePreset: {
+      targetTakeHome: 110000,
+      taxRatePercent: 30,
+      annualExpenses: 12000,
+      workingWeeksPerYear: 46,
+      hoursPerWeek: 40,
+      billableRatioPercent: 65,
+      profitBufferPercent: 20,
+    },
+    quotePreset: {
+      projectTitle: 'Custom Web App / Marketing Site Build',
+      defaultHourlyRate: 145,
+      items: [
+        { id: 'dev-1', title: 'Technical spec & architecture', hours: 10 },
+        { id: 'dev-2', title: 'Frontend UI & component system', hours: 32 },
+        { id: 'dev-3', title: 'API integration, testing & deployment', hours: 24 },
+      ],
+    },
+    faqs: [
+      {
+        question: 'What is a realistic day rate for a freelance web developer?',
+        answer:
+          'Mid-level independent developers commonly bill $600–$950/day, while senior React, Next.js, TypeScript, or backend specialists often command $1,000–$1,600+/day.',
+      },
+      {
+        question: 'How much buffer should I add to a fixed-price development quote?',
+        answer:
+          'Add at least 20%–30% for integration surprises, browser edge cases, stakeholder revisions, and deployment QA.',
+      },
+    ],
+    ctaLabel: 'Customize dev rate',
+  },
+  {
+    slug: '/calculators/ux-designer-rate',
+    title: 'Freelance UX/UI Designer Rate Calculator | RateForge',
+    metaDescription:
+      'Calculate your freelance UX, UI, and product design hourly rate, day rate, and design sprint quote with taxes, Figma/tool costs, and revision buffers.',
+    h1: 'Freelance UX & UI Designer Rate Calculator',
+    eyebrow: 'Role Preset · Product & Visual Design',
+    subtitle:
+      'Model sustainable pricing for UX research, wireframes, design systems, and high-converting web interfaces without absorbing endless unpaid revisions.',
+    defaultTab: 'rate',
+    benchmarkNote:
+      'Independent UX/UI and product designers frequently bill $85–$160/hr, shifting to fixed-price sprint fees for SaaS onboarding and redesigns.',
+    ratePreset: {
+      targetTakeHome: 95000,
+      taxRatePercent: 28,
+      annualExpenses: 8500,
+      workingWeeksPerYear: 46,
+      hoursPerWeek: 38,
+      billableRatioPercent: 62,
+      profitBufferPercent: 18,
+    },
+    quotePreset: {
+      projectTitle: 'SaaS Product UX Audit & Design System',
+      defaultHourlyRate: 130,
+      items: [
+        { id: 'ux-1', title: 'User flows & heuristic audit', hours: 10 },
+        { id: 'ux-2', title: 'High-fidelity Figma screens & prototype', hours: 26 },
+        { id: 'ux-3', title: 'Design tokens & developer handoff', hours: 14 },
+      ],
+    },
+    faqs: [
+      {
+        question: 'How do freelance UX designers handle revision rounds?',
+        answer:
+          'Include 2 structured revision rounds inside your fixed-price quote and spell out your hourly change-order rate for additional scope.',
+      },
+      {
+        question: 'Should designers charge more for Figma design systems?',
+        answer:
+          'Yes. Design systems create compounding engineering speed for clients, making them ideal for value-based fixed pricing rather than pure hours.',
+      },
+    ],
+    ctaLabel: 'Customize design rate',
+  },
+  {
+    slug: '/calculators/copywriter-rate',
+    title: 'Freelance Copywriter Rate Calculator | RateForge',
+    metaDescription:
+      'Set profitable freelance copywriting rates for landing pages, email sequences, SEO articles, and brand messaging retainers.',
+    h1: 'Freelance Copywriter Rate Calculator',
+    eyebrow: 'Role Preset · Copy & Content Strategy',
+    subtitle:
+      'Escape low per-word pricing. Anchor your freelance copywriting fees to business outcomes, research time, and sustainable annual income.',
+    defaultTab: 'rate',
+    benchmarkNote:
+      'Conversion copywriters and B2B SaaS writers routinely earn $80–$150/hr effective rates by quoting flat fees per landing page or funnel.',
+    ratePreset: {
+      targetTakeHome: 75000,
+      taxRatePercent: 26,
+      annualExpenses: 5500,
+      workingWeeksPerYear: 46,
+      hoursPerWeek: 35,
+      billableRatioPercent: 60,
+      profitBufferPercent: 18,
+    },
+    quotePreset: {
+      projectTitle: 'Landing Page & Launch Email Sequence',
+      defaultHourlyRate: 115,
+      items: [
+        { id: 'copy-1', title: 'Voice-of-customer research & outline', hours: 8 },
+        { id: 'copy-2', title: 'Homepage + pricing page copy', hours: 12 },
+        { id: 'copy-3', title: '5-part onboarding email sequence', hours: 10 },
+      ],
+    },
+    faqs: [
+      {
+        question: 'Should freelance copywriters charge per word or per project?',
+        answer:
+          'Per-project or retainer pricing almost always outperforms per-word pricing because faster, sharper writing should be rewarded—not penalized.',
+      },
+    ],
+    ctaLabel: 'Customize copywriter rate',
+  },
+  {
+    slug: '/calculators/video-editor-rate',
+    title: 'Freelance Video Editor Rate Calculator | RateForge',
+    metaDescription:
+      'Calculate freelance video editing day rates, YouTube package pricing, and monthly content retainer fees accounting for hardware and software overhead.',
+    h1: 'Freelance Video Editor Rate Calculator',
+    eyebrow: 'Role Preset · Video & Motion',
+    subtitle:
+      'Factor in high-end hardware upgrades, storage, stock music/assets, and export/revision cycles before pricing YouTube or brand video packages.',
+    defaultTab: 'rate',
+    benchmarkNote:
+      'Video editors typically carry higher annual overhead ($10k–$18k/yr for GPUs, NAS storage, plugins, and NLE licenses).',
+    ratePreset: {
+      targetTakeHome: 78000,
+      taxRatePercent: 26,
+      annualExpenses: 14500,
+      workingWeeksPerYear: 46,
+      hoursPerWeek: 40,
+      billableRatioPercent: 65,
+      profitBufferPercent: 15,
+    },
+    faqs: [
+      {
+        question: 'Why are retainers popular for freelance video editors?',
+        answer:
+          'YouTube creators and marketing teams need predictable weekly output. A monthly retainer smooths your cash flow and reduces client acquisition time.',
+      },
+    ],
+    ctaLabel: 'Customize editor rate',
+  },
+  {
+    slug: '/calculators/marketing-consultant-rate',
+    title: 'Marketing Consultant Rate & Retainer Calculator | RateForge',
+    metaDescription:
+      'Price freelance growth marketing, paid ads, SEO, and fractional CMO retainers with clear SLA premiums and annual contract projections.',
+    h1: 'Marketing Consultant & Fractional Rate Calculator',
+    eyebrow: 'Role Preset · Growth, SEO & Paid Media',
+    subtitle:
+      'Build profitable monthly advisory and execution retainers for SEO, paid acquisition, and lifecycle marketing clients.',
+    defaultTab: 'retainer',
+    benchmarkNote:
+      'Specialized growth and SEO consultants frequently pair a base monthly retainer ($2,500–$8,000+) with quarterly commitment terms.',
+    ratePreset: {
+      targetTakeHome: 120000,
+      taxRatePercent: 30,
+      annualExpenses: 14000,
+      workingWeeksPerYear: 46,
+      hoursPerWeek: 38,
+      billableRatioPercent: 60,
+      profitBufferPercent: 22,
+    },
+    retainerPreset: {
+      hourlyRate: 165,
+      monthlyHours: 24,
+      commitmentMonths: 6,
+      discountPercent: 5,
+      slaPremiumPercent: 20,
+      rolloverCapPercent: 15,
+    },
+    faqs: [
+      {
+        question: 'What SLA premium should I charge for Slack/same-day access?',
+        answer:
+          'Many consultants add a 15%–30% responsiveness premium whenever clients expect priority Slack channels, rapid turnarounds, or weekly executive calls.',
+      },
+    ],
+    ctaLabel: 'Model retainer fee',
+  },
+  {
+    slug: '/calculators/project-quote',
+    title: 'Freelance Project Quote Calculator & Printable Estimate | RateForge',
+    metaDescription:
+      'Build fixed-price freelance project quotes with line items, complexity risk buffers, rush multipliers, deposit schedules, and printable PDF export.',
+    h1: 'Fixed-Price Project Quote Calculator',
+    eyebrow: 'Quote Builder · Scope, Risk & Deposits',
+    subtitle:
+      'Itemize deliverables, apply a scope-creep buffer and rush fee, preview your 50/50 deposit split, and export a clean client-ready quote in seconds.',
+    defaultTab: 'quote',
+    benchmarkNote:
+      'Never send a fixed quote without a 15%–30% risk buffer and a 30%–50% upfront deposit before work begins.',
+    ratePreset: DEFAULT_RATE_INPUTS,
+    faqs: [
+      {
+        question: 'How big should my upfront freelance deposit be?',
+        answer:
+          '50% upfront and 50% on completion (or 40/30/30 on milestones) is the standard for protecting cash flow and confirming client commitment.',
+      },
+    ],
+    ctaLabel: 'Build a project quote',
+  },
+  {
+    slug: '/calculators/retainer-pricing',
+    title: 'Freelance Retainer Pricing Calculator | RateForge',
+    metaDescription:
+      'Calculate monthly freelance retainer fees, rollover hour caps, commitment discounts, SLA premiums, and annualized recurring revenue.',
+    h1: 'Freelance Monthly Retainer Calculator',
+    eyebrow: 'Recurring Revenue · Predictable Cash Flow',
+    subtitle:
+      'Convert unpredictable one-off projects into high-margin monthly retainers with clear rollover limits and commitment value.',
+    defaultTab: 'retainer',
+    benchmarkNote:
+      'Cap unused rollover hours at 0%–25% with a strict "use-it-or-lose-it" expiry after 30 days to avoid sudden overload months.',
+    ratePreset: DEFAULT_RATE_INPUTS,
+    faqs: [
+      {
+        question: 'Should unused retainer hours roll over indefinitely?',
+        answer:
+          'No. Capping rollover at 0%–25% for a single extra month preserves your calendar capacity and prevents surprise bottlenecks.',
+      },
+    ],
+    ctaLabel: 'Design my retainer',
+  },
+  {
+    slug: '/calculators/day-rate-converter',
+    title: 'Hourly to Day Rate & Annual Income Converter | RateForge',
+    metaDescription:
+      'Instantly convert freelance hourly rates to 8-hour day rates, weekly sprints, monthly revenue, and real net take-home pay after taxes.',
+    h1: 'Freelance Hourly to Day Rate Converter',
+    eyebrow: 'Rate Converter · Hourly, Day & Monthly',
+    subtitle:
+      'See exactly how your hourly rate translates into day rates, monthly billing targets, and real post-tax take-home income.',
+    defaultTab: 'rate',
+    benchmarkNote:
+      'A standard agency/consultant day rate equals 8 billable hours—though many senior contractors bundle planning and communication inside a flat day fee.',
+    ratePreset: {
+      targetTakeHome: 90000,
+      taxRatePercent: 27,
+      annualExpenses: 8000,
+      workingWeeksPerYear: 46,
+      hoursPerWeek: 40,
+      billableRatioPercent: 68,
+      profitBufferPercent: 15,
+    },
+    faqs: [
+      {
+        question: 'How do you convert an hourly rate to a day rate?',
+        answer:
+          'Multiply your sustainable hourly rate by 8 hours for a standard full day (or 7 hours for deep-focus days). Many consultants round to the nearest $50 or $100.',
+      },
+    ],
+    ctaLabel: 'Convert my rate',
+  },
+];
+
+export function findSeoPageByPath(pathname: string): SeoPageConfig {
+  const normalized = pathname === '/' ? '/' : pathname.replace(/\/+$/, '');
+  return SEO_PAGES.find((p) => p.slug === normalized) ?? SEO_PAGES[0];
+}
