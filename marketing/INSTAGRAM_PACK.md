@@ -83,3 +83,27 @@ Link in bio → rateforge-theta.vercel.app
 
 #freelance #freelancer #pricingstrategy #proposal #webdesign #webdevelopment #uxdesign #solopreneur #clientwork #agency
 ```
+
+---
+
+## D. Reel #3 (Pillola Scope Creep — con Voce Neurale + Sottotitoli!)
+File pronto: `marketing/instagram/rateforge-scopecreep-reel.mp4` (`1080×1920`, `30 fps`, `32,7 s`, voce `en-US-GuyNeural`, musica ambient ducked automaticamente).
+
+### Caption Reel #3 (EN)
+```text
+"Hey, can you just add one quick change?"
+
+That single sentence quietly gives away thousands every year.
+
+Do the math on a $6,000 / 48-hour project ($125/hr):
+• Add 18 unpaid hours of "quick tweaks" → 66 hrs total
+• Your real rate crashes to $91/hr (−27% pay cut)
+• Across 10 projects/yr = $22,500 leaked for free
+
+The fix: send a polite 1-click change-order email ("happy to add it — or we can queue it for Phase 2!").
+
+Calculate your own leak free:
+Link in bio → rateforge-theta.vercel.app/tools/scope-creep-calculator/
+
+#freelance #freelancetips #scopecreep #pricing #webdev #uxdesign #solopreneur #clientmanagement #remotework
+```
