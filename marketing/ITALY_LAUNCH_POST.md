@@ -19,7 +19,7 @@ Ho costruito una pagina gratuita dedicata al **Regime Forfettario**, 100% client
 - Ottieni subito fatturato lordo necessario, tariffa oraria/giornaliera consigliata e avviso soglia €85.000
 - Incluso calcolatore rapido **IVA & ritenuta d'acconto** (anche inverso: da netto desiderato a lordo in fattura)
 
-Provalo qui: https://rateforge.ts6rp4bchc.workers.dev/it/
+Provalo qui: https://rateforge-theta.vercel.app/it/
 
 Qual è stata la tua sorpresa più grande quando hai aperto la Partita IVA?
 
@@ -30,7 +30,7 @@ Qual è stata la tua sorpresa più grande quando hai aperto la Partita IVA?
 **Titolo:** Ho creato un calcolatore gratuito e privacy-first per tariffa oraria/giornaliera freelance in Regime Forfettario (niente signup, gira tutto nel browser)
 
 **Body:**
-Ho aggiunto una sezione in italiano alla mia web app gratuita di pricing freelance: https://rateforge.ts6rp4bchc.workers.dev/it/
+Ho aggiunto una sezione in italiano alla mia web app gratuita di pricing freelance: https://rateforge-theta.vercel.app/it/
 
 Calcola rapidamente:
 - Fatturato lordo necessario per raggiungere il netto desiderato (con aliquota 5%/15%, coefficiente di redditività e % INPS editabili)

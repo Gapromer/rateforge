@@ -14,11 +14,11 @@ I just read your guide on `[ARTICLE TITLE]` — really clear breakdown of `[SPEC
 
 I built a lightweight, 100% free freelance rate calculator (no signup, no ads, runs entirely client-side) and made an embeddable widget version specifically for resource pages like yours. Readers can adjust target net income, taxes, and billable utilization right inside your article:
 
-Preview: https://rateforge.ts6rp4bchc.workers.dev/embed/
+Preview: https://rateforge-theta.vercel.app/embed/
 
 If it's useful for your readers, here's the drop-in snippet:
 ```html
-<iframe src="https://rateforge.ts6rp4bchc.workers.dev/embed/" width="100%" height="490" style="border:0;border-radius:16px;max-width:460px;" title="RateForge Freelance Rate Calculator" loading="lazy"></iframe>
+<iframe src="https://rateforge-theta.vercel.app/embed/" width="100%" height="490" style="border:0;border-radius:16px;max-width:460px;" title="RateForge Freelance Rate Calculator" loading="lazy"></iframe>
 ```
 
 Either way, thanks for putting out practical content for freelancers!
@@ -34,7 +34,7 @@ Best,
 
 Hey `[NAME]`,
 
-Quick free tool tip if you curate resources for freelancers: I launched **RateForge** (https://rateforge.ts6rp4bchc.workers.dev/), a free, zero-signup pricing suite that turns target take-home pay into sustainable hourly, day, project-quote, and retainer rates — with VAT/withholding math and 12+ role presets (web dev, UX, copy, AI consultants, Shopify, video, etc.).
+Quick free tool tip if you curate resources for freelancers: I launched **RateForge** (https://rateforge-theta.vercel.app/), a free, zero-signup pricing suite that turns target take-home pay into sustainable hourly, day, project-quote, and retainer rates — with VAT/withholding math and 12+ role presets (web dev, UX, copy, AI consultants, Shopify, video, etc.).
 
 Totally free and privacy-first (no email gate, nothing leaves the browser). Happy to answer any questions if you feature it!
 

@@ -1,6 +1,6 @@
 # RateForge — Freelance Rate, Project Quote & Retainer Calculator Suite
 
-Live app: **https://rateforge.ts6rp4bchc.workers.dev/**
+Live app: **https://rateforge-theta.vercel.app/**
 
 Free, 100% client-side, privacy-first pricing suite built for freelancers, independent consultants, and boutique studios. Zero signup, zero backend, €0 hosting cost.
 

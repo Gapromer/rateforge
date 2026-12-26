@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file.
 
+## [5.0.2] — 2026-12-26
+### Changed
+- Migrated primary canonical URL to **`https://rateforge-theta.vercel.app/`** (Reddit accepts `vercel.app` while blacklisting `workers.dev`). Updated `vercel.json` (`trailingSlash: true`, security headers, `/embed/` `frame-ancestors *`), `og-image.png`, `llms.txt`, `security.txt`, `README.md`, and all `/marketing/` assets.
+
+## [5.0.1] — 2026-12-26
+### Fixed
+- Restored `md:col-span-6` on `ClientCapacityCard` and harmonized hairline `divide-[var(--rule)]` borders across all cards and tables.
+
 ## [5.0.0] — 2026-12-26 ("Swiss Ledger" Anti-Slop Redesign)
 ### Changed
 - **Complete visual overhaul** synthesizing principles from **Meta Astryx** (root CSS tokens & concentric radii), **Hallmark** (anti-slop audit, zero indigo/violet gradients), **21st.dev** (precision hairline range sliders, clean segmented controls & underline tabs), **Hairline** (custom pointer-reactive isometric SVG drafting figure), and **Unslop** (editorial typography, spacing & disciplined single-accent color).

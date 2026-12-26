@@ -97,7 +97,7 @@ for lbl, val, color in rows:
     ry += 38
 
 # Bottom bar
-draw.text((64, H - 64), "rateforge.ts6rp4bchc.workers.dev", font=f_eyebrow, fill="#b5b1a5")
+draw.text((64, H - 64), "rateforge-theta.vercel.app", font=f_eyebrow, fill="#b5b1a5")
 right_meta = "33 SEO ROUTES  ·  EN / IT  ·  PDF / CSV / MD"
 draw.text((W - 64 - text_w(right_meta, f_eyebrow), H - 64), right_meta, font=f_eyebrow, fill="#827e73")
 

@@ -19,4 +19,4 @@ Use these 5 plain-English clauses in your next retainer email or agreement so re
 
 ---
 Need the full editable **Monthly Retainer Agreement**, **Project Proposal & SOW**, **3-Tier Anchor Pricing Matrix CSV**, and **12 Client Negotiation Scripts**?  
-Upgrade anytime inside **RateForge**: https://rateforge.ts6rp4bchc.workers.dev/
+Upgrade anytime inside **RateForge**: https://rateforge-theta.vercel.app/

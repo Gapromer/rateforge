@@ -13,4 +13,4 @@ Would love feedback from fellow solo founders and freelancers:
 1. Which freelance pricing edge case frustrates you most (VAT/sales tax, day vs half-day rates, equity+cash)?
 2. Would you rather buy a $19 one-time template kit or pay nothing and use partner links?
 
-Link: https://rateforge.ts6rp4bchc.workers.dev
+Link: https://rateforge-theta.vercel.app

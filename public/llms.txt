@@ -2,37 +2,37 @@
 
 > Free, 100% client-side, privacy-first pricing suite for freelancers, consultants, and boutique studios. No signup, no paywall, no data leaves the browser.
 
-Live URL: https://rateforge.ts6rp4bchc.workers.dev/
+Live URL: https://rateforge-theta.vercel.app/
 
 ## Core Interactive Tools
-- [Hourly & Day Rate Calculator](https://rateforge.ts6rp4bchc.workers.dev/): Calculates sustainable hourly, 8-hour day, weekly, monthly, and annual gross targets accounting for effective taxes, business expenses, vacation weeks, realistic billable utilization (55–70%), and profit/risk buffer. Includes tax-region presets, Salary vs. Freelance 2,080-hour reality check, and VAT/withholding invoice calculator.
-- [Fixed-Price Project Quote Builder](https://rateforge.ts6rp4bchc.workers.dev/calculators/project-quote/): Itemized deliverables, complexity risk buffer, rush multipliers (1.25× / 1.5×), 3-tier anchor options (Essential / Recommended / Signature), deposit splits, one-click client proposal email copy, and PDF/Markdown/CSV export.
-- [Monthly Retainer Planner](https://rateforge.ts6rp4bchc.workers.dev/calculators/retainer-pricing/): Models recurring hours, term commitment discounts, priority SLA premiums, rollover caps, and annualized contract value.
-- [Free Freelance Invoice Generator (PDF)](https://rateforge.ts6rp4bchc.workers.dev/tools/invoice-generator/)
-- [Value-Based Pricing & ROI Fee Calculator](https://rateforge.ts6rp4bchc.workers.dev/tools/value-pricing-calculator/)
-- [Scope Creep Cost Calculator](https://rateforge.ts6rp4bchc.workers.dev/tools/scope-creep-calculator/)
-- [Overdue Invoice Late Fee Calculator](https://rateforge.ts6rp4bchc.workers.dev/tools/late-fee-calculator/)
-- [Freelance vs. Full-Time Salary Calculator](https://rateforge.ts6rp4bchc.workers.dev/tools/freelance-vs-fulltime/)
-- [Embeddable Calculator Widget](https://rateforge.ts6rp4bchc.workers.dev/embed/): Lightweight iframe-ready freelance rate calculator for blogs, newsletters, and resource pages.
+- [Hourly & Day Rate Calculator](https://rateforge-theta.vercel.app/): Calculates sustainable hourly, 8-hour day, weekly, monthly, and annual gross targets accounting for effective taxes, business expenses, vacation weeks, realistic billable utilization (55–70%), and profit/risk buffer. Includes tax-region presets, Salary vs. Freelance 2,080-hour reality check, and VAT/withholding invoice calculator.
+- [Fixed-Price Project Quote Builder](https://rateforge-theta.vercel.app/calculators/project-quote/): Itemized deliverables, complexity risk buffer, rush multipliers (1.25× / 1.5×), 3-tier anchor options (Essential / Recommended / Signature), deposit splits, one-click client proposal email copy, and PDF/Markdown/CSV export.
+- [Monthly Retainer Planner](https://rateforge-theta.vercel.app/calculators/retainer-pricing/): Models recurring hours, term commitment discounts, priority SLA premiums, rollover caps, and annualized contract value.
+- [Free Freelance Invoice Generator (PDF)](https://rateforge-theta.vercel.app/tools/invoice-generator/)
+- [Value-Based Pricing & ROI Fee Calculator](https://rateforge-theta.vercel.app/tools/value-pricing-calculator/)
+- [Scope Creep Cost Calculator](https://rateforge-theta.vercel.app/tools/scope-creep-calculator/)
+- [Overdue Invoice Late Fee Calculator](https://rateforge-theta.vercel.app/tools/late-fee-calculator/)
+- [Freelance vs. Full-Time Salary Calculator](https://rateforge-theta.vercel.app/tools/freelance-vs-fulltime/)
+- [Embeddable Calculator Widget](https://rateforge-theta.vercel.app/embed/): Lightweight iframe-ready freelance rate calculator for blogs, newsletters, and resource pages.
 
 ## Role-Specific Rate Calculators
-- [Web Developer Rate Calculator](https://rateforge.ts6rp4bchc.workers.dev/calculators/web-developer-rate/)
-- [Shopify Developer Rate Calculator](https://rateforge.ts6rp4bchc.workers.dev/calculators/shopify-developer-rate/)
-- [AI & Automation Consultant Rate Calculator](https://rateforge.ts6rp4bchc.workers.dev/calculators/ai-consultant-rate/)
-- [UX/UI Designer Rate Calculator](https://rateforge.ts6rp4bchc.workers.dev/calculators/ux-designer-rate/)
-- [Graphic Designer Rate Calculator](https://rateforge.ts6rp4bchc.workers.dev/calculators/graphic-designer-rate/)
-- [Copywriter Rate Calculator](https://rateforge.ts6rp4bchc.workers.dev/calculators/copywriter-rate/)
-- [Video Editor Rate Calculator](https://rateforge.ts6rp4bchc.workers.dev/calculators/video-editor-rate/)
-- [Photographer Rate Calculator](https://rateforge.ts6rp4bchc.workers.dev/calculators/photographer-rate/)
-- [Data Analyst & BI Consultant Rate Calculator](https://rateforge.ts6rp4bchc.workers.dev/calculators/data-analyst-rate/)
-- [SEO Consultant Rate Calculator](https://rateforge.ts6rp4bchc.workers.dev/calculators/seo-consultant-rate/)
-- [Social Media Manager Rate Calculator](https://rateforge.ts6rp4bchc.workers.dev/calculators/social-media-manager-rate/)
-- [Marketing Consultant Rate Calculator](https://rateforge.ts6rp4bchc.workers.dev/calculators/marketing-consultant-rate/)
-- [Virtual Assistant Rate Calculator](https://rateforge.ts6rp4bchc.workers.dev/calculators/virtual-assistant-rate/)
-- [Hourly to Day Rate Converter](https://rateforge.ts6rp4bchc.workers.dev/calculators/day-rate-converter/)
+- [Web Developer Rate Calculator](https://rateforge-theta.vercel.app/calculators/web-developer-rate/)
+- [Shopify Developer Rate Calculator](https://rateforge-theta.vercel.app/calculators/shopify-developer-rate/)
+- [AI & Automation Consultant Rate Calculator](https://rateforge-theta.vercel.app/calculators/ai-consultant-rate/)
+- [UX/UI Designer Rate Calculator](https://rateforge-theta.vercel.app/calculators/ux-designer-rate/)
+- [Graphic Designer Rate Calculator](https://rateforge-theta.vercel.app/calculators/graphic-designer-rate/)
+- [Copywriter Rate Calculator](https://rateforge-theta.vercel.app/calculators/copywriter-rate/)
+- [Video Editor Rate Calculator](https://rateforge-theta.vercel.app/calculators/video-editor-rate/)
+- [Photographer Rate Calculator](https://rateforge-theta.vercel.app/calculators/photographer-rate/)
+- [Data Analyst & BI Consultant Rate Calculator](https://rateforge-theta.vercel.app/calculators/data-analyst-rate/)
+- [SEO Consultant Rate Calculator](https://rateforge-theta.vercel.app/calculators/seo-consultant-rate/)
+- [Social Media Manager Rate Calculator](https://rateforge-theta.vercel.app/calculators/social-media-manager-rate/)
+- [Marketing Consultant Rate Calculator](https://rateforge-theta.vercel.app/calculators/marketing-consultant-rate/)
+- [Virtual Assistant Rate Calculator](https://rateforge-theta.vercel.app/calculators/virtual-assistant-rate/)
+- [Hourly to Day Rate Converter](https://rateforge-theta.vercel.app/calculators/day-rate-converter/)
 
 ## Guides & Free Resources
-- [How to Calculate Your Freelance Rate (2026 Guide)](https://rateforge.ts6rp4bchc.workers.dev/guides/how-to-calculate-freelance-rate/)
-- [Free Quote Checklist (.md)](https://rateforge.ts6rp4bchc.workers.dev/downloads/rateforge-free-quote-checklist.md)
-- [Free Retainer Clause Cheat Sheet (.md)](https://rateforge.ts6rp4bchc.workers.dev/downloads/rateforge-retainer-clause-cheatsheet.md)
-- [Calcolatore Partita IVA Forfettaria (IT)](https://rateforge.ts6rp4bchc.workers.dev/it/)
+- [How to Calculate Your Freelance Rate (2026 Guide)](https://rateforge-theta.vercel.app/guides/how-to-calculate-freelance-rate/)
+- [Free Quote Checklist (.md)](https://rateforge-theta.vercel.app/downloads/rateforge-free-quote-checklist.md)
+- [Free Retainer Clause Cheat Sheet (.md)](https://rateforge-theta.vercel.app/downloads/rateforge-retainer-clause-cheatsheet.md)
+- [Calcolatore Partita IVA Forfettaria (IT)](https://rateforge-theta.vercel.app/it/)
