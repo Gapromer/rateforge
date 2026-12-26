@@ -66,7 +66,7 @@ export const SeoContentSection: React.FC<SeoContentSectionProps> = ({
       <div className="max-w-3xl space-y-3">
         <p className="rf-eyebrow">Questions</p>
         <div
-          className="divide-y border-y"
+          className="divide-y divide-[var(--rule)] border-y"
           style={{ borderColor: 'var(--rule)' }}
         >
           {currentPage.faqs.map((faq) => (

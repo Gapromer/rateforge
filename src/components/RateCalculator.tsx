@@ -308,7 +308,7 @@ export const RateCalculator: React.FC<RateCalculatorProps> = ({
 
           {/* 3-Tier Hairline Ledger Strip */}
           <div
-            className="grid border-t sm:grid-cols-3 sm:divide-x"
+            className="grid border-t divide-y divide-[var(--rule)] sm:grid-cols-3 sm:divide-x sm:divide-y-0"
             style={{ borderColor: 'var(--rule)', backgroundColor: 'var(--surface-subtle)' }}
           >
             {[

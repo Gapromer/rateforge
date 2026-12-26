@@ -99,8 +99,7 @@ export const ClientCapacityCard: React.FC<ClientCapacityCardProps> = ({
         </div>
 
         <div
-          className="rf-well rf-mono grid grid-cols-3 divide-x p-3.5 text-center"
-          style={{ borderColor: 'var(--rule)' }}
+          className="rf-well rf-mono grid grid-cols-3 divide-x divide-[var(--rule)] p-3.5 text-center md:col-span-6"
         >
           <div className="px-2">
             <div className="text-[10px] uppercase text-[var(--ink-muted)]">Projects</div>
@@ -111,14 +110,14 @@ export const ClientCapacityCard: React.FC<ClientCapacityCardProps> = ({
               {metrics.proposalsPerMonth} quotes/mo
             </div>
           </div>
-          <div className="px-2" style={{ borderColor: 'var(--rule)' }}>
+          <div className="px-2">
             <div className="text-[10px] uppercase text-[var(--ink-muted)]">Retainers</div>
             <div className="mt-1 text-lg font-bold" style={{ color: 'var(--signal)' }}>
               {metrics.retainersNeeded}
             </div>
             <div className="text-[10px] text-[var(--ink-muted)]">active concurrent</div>
           </div>
-          <div className="px-2" style={{ borderColor: 'var(--rule)' }}>
+          <div className="px-2">
             <div className="text-[10px] uppercase text-[var(--ink-muted)]">Balanced</div>
             <div className="mt-1 text-base font-bold text-[var(--ink)]">
               {metrics.hybridRetainers}R + {metrics.hybridProjects}P

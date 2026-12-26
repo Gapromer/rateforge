@@ -28,7 +28,7 @@ export const FreeToolsBar: React.FC<FreeToolsBarProps> = ({ onNavigate }) => {
       </div>
 
       <div
-        className="divide-y rounded-[12px] border"
+        className="divide-y divide-[var(--rule)] rounded-[12px] border"
         style={{ borderColor: 'var(--rule)', backgroundColor: 'var(--surface)' }}
       >
         {TOOLS.map((tool) => (

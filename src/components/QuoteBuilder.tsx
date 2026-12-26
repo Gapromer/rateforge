@@ -131,7 +131,7 @@ export const QuoteBuilder: React.FC<QuoteBuilderProps> = ({
           </div>
         </div>
 
-        <div className="divide-y rounded-[9px] border" style={{ borderColor: 'var(--rule)' }}>
+        <div className="divide-y divide-[var(--rule)] rounded-[9px] border" style={{ borderColor: 'var(--rule)' }}>
           {inputs.items.map((item) => (
             <div
               key={item.id}

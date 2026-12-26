@@ -131,7 +131,7 @@ export const InvoiceGeneratorPage: React.FC<InvoiceGeneratorPageProps> = ({
 
       <div className="grid gap-6 lg:grid-cols-12">
         {/* Editor */}
-        <div className="no-print space-y-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm lg:col-span-5 dark:border-slate-800 dark:bg-slate-900">
+        <div className="no-print space-y-4 rf-panel p-5 lg:col-span-5">
           <h2 className="text-sm font-bold text-[var(--ink)]">Invoice Details</h2>
           <div className="grid grid-cols-3 gap-2">
             <div>

@@ -103,7 +103,7 @@ Best,
       </section>
 
       <div className="grid gap-6 lg:grid-cols-12">
-        <div className="space-y-4 rounded-2xl border border-slate-200 rf-panel p-6 lg:col-span-5 dark:border-slate-800 dark:bg-slate-900">
+        <div className="space-y-4 rf-panel p-6 lg:col-span-5">
           <div className="grid grid-cols-2 gap-3">
             <div>
               <label htmlFor="lf-amt" className="mb-1 block text-xs font-medium text-slate-500">

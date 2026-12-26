@@ -55,7 +55,7 @@ export const ValuePricingPage: React.FC<ValuePricingPageProps> = ({
       </section>
 
       <div className="grid gap-6 lg:grid-cols-12">
-        <div className="space-y-5 rounded-2xl border border-slate-200 rf-panel p-6 lg:col-span-5 dark:border-slate-800 dark:bg-slate-900">
+        <div className="space-y-5 rf-panel p-6 lg:col-span-5">
           <div>
             <label htmlFor="vp-impact" className="flex justify-between text-sm font-medium">
               <span>Est. Client 1st-Year Impact</span>

@@ -53,7 +53,7 @@ export const ScenarioCompare: React.FC<ScenarioCompareProps> = ({ history }) => 
               ))}
             </tr>
           </thead>
-          <tbody className="rf-mono divide-y" style={{ borderColor: 'var(--rule)' }}>
+          <tbody className="rf-mono divide-y divide-[var(--rule)]">
             <tr>
               <td className="px-5 py-2.5 font-sans text-[var(--ink-secondary)]">Recommended / hr</td>
               {computed.map(({ snap, res }, idx) => {

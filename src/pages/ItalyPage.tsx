@@ -96,7 +96,7 @@ Data: ${new Date().toLocaleDateString('it-IT')}
       </section>
 
       <div className="grid gap-6 lg:grid-cols-12">
-        <div className="space-y-4 rounded-2xl border border-slate-200 rf-panel p-5 sm:p-6 lg:col-span-5 dark:border-slate-800 dark:bg-slate-900">
+        <div className="space-y-4 rf-panel p-5 sm:p-6 lg:col-span-5">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2 font-bold text-[var(--ink)]">
               <Calculator className="h-4 w-4 text-[var(--signal)] dark:text-[var(--signal)]" />

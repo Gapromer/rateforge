@@ -51,7 +51,7 @@ export const RoleBenchmarksTable: React.FC<RoleBenchmarksTableProps> = ({ onNavi
               <th className="px-4 py-2.5 text-right font-medium">Preset</th>
             </tr>
           </thead>
-          <tbody className="divide-y" style={{ borderColor: 'var(--rule)' }}>
+          <tbody className="divide-y divide-[var(--rule)]">
             {BENCHMARKS.map((row) => (
               <tr
                 key={row.slug}
