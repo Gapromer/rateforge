@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file.
 
+## [3.1.0] — 2026-12-26
+### Added
+- **Free Rate-Increase Email Generator** (`src/components/RateIncreaseEmailCard.tsx`) with Warm/Loyalty/Executive tone modes, automatic `% raise` badge, and natural upsell to the 12 negotiation scripts in the Pro Kit.
+- **2026 Freelance Rate Benchmarks Table** (`src/components/RoleBenchmarksTable.tsx`) covering all 13 disciplines with direct preset links for SEO and user orientation.
+
 ## [3.0.0] — 2026-12-26
 ### Added
 - **PWA Offline Support:** `public/manifest.webmanifest` (installable web app + quick shortcuts) and `public/sw.js` service worker registered in production.

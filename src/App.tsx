@@ -8,6 +8,8 @@ import { InvoiceTaxCard } from './components/InvoiceTaxCard';
 import { ScenarioCompare } from './components/ScenarioCompare';
 import { EmbedCalculator } from './components/EmbedCalculator';
 import { EmbedSnippetCard } from './components/EmbedSnippetCard';
+import { RateIncreaseEmailCard } from './components/RateIncreaseEmailCard';
+import { RoleBenchmarksTable } from './components/RoleBenchmarksTable';
 import { MonetizationSection, ProKitModal } from './components/MonetizationSection';
 import { HistoryPanel } from './components/HistoryPanel';
 import { SeoContentSection } from './components/SeoContentSection';
@@ -473,8 +475,18 @@ export function App() {
               onImportJson={handleImportJson}
             />
 
+            {/* Free Rate-Increase Email Generator */}
+            <RateIncreaseEmailCard
+              currency={rateInputs.currency}
+              defaultCurrentRate={Math.round(rateResults.tiers.baseline.hourly)}
+              onOpenProModal={() => setProModalOpen(true)}
+            />
+
             {/* Monetization: Pro Kit + Contextual Affiliate Stack */}
             <MonetizationSection onOpenProModal={() => setProModalOpen(true)} />
+
+            {/* 2026 Freelance Rate Benchmarks Table */}
+            <RoleBenchmarksTable onNavigate={navigate} />
 
             {/* SEO Internal Links & FAQs */}
             <SeoContentSection currentPage={currentPage} onNavigate={navigate} />
