@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+## [4.2.0] — 2026-12-26
+### Fixed
+- **Embed Iframe Header Fix:** Detached `X-Frame-Options: SAMEORIGIN` on `/embed/*` in `public/_headers` (`! X-Frame-Options`) so external blogs & newsletters can embed the free widget cleanly without browser blocking.
+### Added
+- **Overdue Invoice Late Fee Calculator (`/tools/late-fee-calculator/`)** with pro-rated interest + 3 reminder email tones (*Gentle / Firm / Final*).
+- **Freelance vs. Full-Time Salary Calculator (`/tools/freelance-vs-fulltime/`)** comparing W-2 salary + bonus + benefits vs. independent freelance net take-home (**33 total prerendered SEO routes**).
+
 ## [4.1.0] — 2026-12-26
 ### Added
 - **Client Capacity & Sales Pipeline Planner** (`src/components/ClientCapacityCard.tsx`) showing exact projects/yr, concurrent retainers needed, hybrid mix, and monthly proposal volume.

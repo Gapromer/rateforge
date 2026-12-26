@@ -231,6 +231,36 @@ async function main() {
       ],
     },
     {
+      slug: '/tools/late-fee-calculator',
+      title: `Overdue Invoice Late Fee Calculator & Reminder Email | ${siteData.name}`,
+      h1: 'Overdue Invoice Late Fee Calculator',
+      description:
+        'Calculate pro-rated late payment interest and copy a gentle, firm, or final overdue invoice reminder email.',
+      priority: '0.9',
+      faqs: [
+        {
+          question: 'What is a standard monthly late payment fee for freelancers?',
+          answer:
+            'Many freelance agreements specify 1%–1.5% monthly interest on overdue balances (where legally permitted), plus work pause after 14 days overdue.',
+        },
+      ],
+    },
+    {
+      slug: '/tools/freelance-vs-fulltime',
+      title: `Freelance vs. Full-Time Salary Calculator | ${siteData.name}`,
+      h1: 'Freelance vs. Full-Time Salary Calculator',
+      description:
+        'Compare a salaried full-time offer (bonus + benefits) against an independent freelance hourly rate after taxes and expenses.',
+      priority: '0.9',
+      faqs: [
+        {
+          question: 'How much higher should a freelance rate be than a salaried hourly rate?',
+          answer:
+            'Often 1.5×–2.5× higher once you account for self-employment taxes, business expenses, unpaid PTO, and non-billable sales/admin time.',
+        },
+      ],
+    },
+    {
       slug: '/it',
       title: `Calcolatore Tariffa Oraria Freelance & Partita IVA Forfettaria | ${siteData.name}`,
       h1: 'Calcolatore Tariffa Oraria Freelance & Partita IVA Forfettaria',

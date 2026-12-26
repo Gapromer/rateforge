@@ -57,6 +57,16 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
         title: 'Scope Creep Cost Calculator',
         eyebrow: 'Tool · Margin Leak & Change-Order Email',
       },
+      {
+        slug: '/tools/late-fee-calculator/',
+        title: 'Overdue Invoice Late Fee Calculator',
+        eyebrow: 'Tool · Late Interest & Reminder Emails',
+      },
+      {
+        slug: '/tools/freelance-vs-fulltime/',
+        title: 'Freelance vs. Full-Time Salary Calculator',
+        eyebrow: 'Tool · Side-by-Side Career Comparison',
+      },
     ];
     const q = query.trim().toLowerCase();
     if (!q) return all;

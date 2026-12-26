@@ -37,6 +37,12 @@ const ValuePricingPage = lazy(() =>
 const ScopeCreepPage = lazy(() =>
   import('./pages/ScopeCreepPage').then((m) => ({ default: m.ScopeCreepPage }))
 );
+const LateFeePage = lazy(() =>
+  import('./pages/LateFeePage').then((m) => ({ default: m.LateFeePage }))
+);
+const FreelanceVsFulltimePage = lazy(() =>
+  import('./pages/FreelanceVsFulltimePage').then((m) => ({ default: m.FreelanceVsFulltimePage }))
+);
 
 import {
   DEFAULT_QUOTE_INPUTS,
@@ -81,6 +87,8 @@ const SPECIAL_ROUTES = new Set([
   '/tools/invoice-generator',
   '/tools/value-pricing-calculator',
   '/tools/scope-creep-calculator',
+  '/tools/late-fee-calculator',
+  '/tools/freelance-vs-fulltime',
   ...GUIDE_SLUGS,
 ]);
 
@@ -228,6 +236,18 @@ export function App() {
         `Scope Creep Cost Calculator & Change-Order Email | ${SITE_CONFIG.name}`,
         'Calculate how unpaid extra hours reduce your effective hourly rate and copy a polite change-order email.',
         toCanonical('/tools/scope-creep-calculator')
+      );
+    } else if (pathname === '/tools/late-fee-calculator') {
+      updateHeadMeta(
+        `Overdue Invoice Late Fee Calculator & Reminder Email | ${SITE_CONFIG.name}`,
+        'Compute pro-rated late payment interest and generate a gentle, firm, or final overdue invoice reminder email.',
+        toCanonical('/tools/late-fee-calculator')
+      );
+    } else if (pathname === '/tools/freelance-vs-fulltime') {
+      updateHeadMeta(
+        `Freelance vs. Full-Time Salary Calculator | ${SITE_CONFIG.name}`,
+        'Compare a salaried full-time offer (bonus + benefits) against an independent freelance rate after taxes and expenses.',
+        toCanonical('/tools/freelance-vs-fulltime')
       );
     } else if (pathname === '/it') {
       updateHeadMeta(
@@ -397,6 +417,8 @@ export function App() {
   const isInvoice = pathname === '/tools/invoice-generator';
   const isValuePricing = pathname === '/tools/value-pricing-calculator';
   const isScopeCreep = pathname === '/tools/scope-creep-calculator';
+  const isLateFee = pathname === '/tools/late-fee-calculator';
+  const isVsFulltime = pathname === '/tools/freelance-vs-fulltime';
 
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
@@ -455,6 +477,21 @@ export function App() {
               currency={rateInputs.currency}
               onNavigate={navigate}
               onOpenProModal={() => setProModalOpen(true)}
+            />
+          </Suspense>
+        ) : isLateFee ? (
+          <Suspense fallback={<PageLoader />}>
+            <LateFeePage
+              currency={rateInputs.currency}
+              onNavigate={navigate}
+              onOpenProModal={() => setProModalOpen(true)}
+            />
+          </Suspense>
+        ) : isVsFulltime ? (
+          <Suspense fallback={<PageLoader />}>
+            <FreelanceVsFulltimePage
+              currency={rateInputs.currency}
+              onNavigate={navigate}
             />
           </Suspense>
         ) : isGuide ? (

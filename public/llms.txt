@@ -11,6 +11,8 @@ Live URL: https://rateforge.ts6rp4bchc.workers.dev/
 - [Free Freelance Invoice Generator (PDF)](https://rateforge.ts6rp4bchc.workers.dev/tools/invoice-generator/)
 - [Value-Based Pricing & ROI Fee Calculator](https://rateforge.ts6rp4bchc.workers.dev/tools/value-pricing-calculator/)
 - [Scope Creep Cost Calculator](https://rateforge.ts6rp4bchc.workers.dev/tools/scope-creep-calculator/)
+- [Overdue Invoice Late Fee Calculator](https://rateforge.ts6rp4bchc.workers.dev/tools/late-fee-calculator/)
+- [Freelance vs. Full-Time Salary Calculator](https://rateforge.ts6rp4bchc.workers.dev/tools/freelance-vs-fulltime/)
 - [Embeddable Calculator Widget](https://rateforge.ts6rp4bchc.workers.dev/embed/): Lightweight iframe-ready freelance rate calculator for blogs, newsletters, and resource pages.
 
 ## Role-Specific Rate Calculators
