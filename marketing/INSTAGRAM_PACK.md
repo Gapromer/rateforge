@@ -1,0 +1,63 @@
+# Instagram Launch Pack — RateForge (Reel + Carousel)
+
+## A. Carosello Pronto (5 Slide 1080×1350 — già generate!)
+Carica in ordine da `/Users/tonyditria/Desktop/zero-budget-startup/marketing/instagram/`:
+1. `01_hook.png`
+2. `02_real_hours.png`
+3. `03_real_rate.png`
+4. `04_quote_rules.png`
+5. `05_cta.png`
+
+### Caption Carosello (EN — più reach globale!)
+```text
+Most freelancers undercharge by 30–50% without even realizing it.
+
+The trap: dividing your desired salary by 2,080 hours.
+The truth: after vacation, unpaid sales, proposals & admin, you usually only bill ~1,200 hours/year.
+
+Swipe through the real $85,000 math → then calculate your own rate in 60 seconds (free, zero signup, runs 100% in your browser):
+
+Link in bio: rateforge-theta.vercel.app
+
+#freelance #freelancer #freelancetips #pricingstrategy #solopreneur #webdeveloper #uxdesigner #copywriter #indiehackers #remotework
+```
+
+---
+
+## B. Reel / TikTok / Shorts (18–22 secondi — registra lo schermo vero!)
+**Perché funziona meglio di un video AI:** registrare 15 secondi reali mentre muovi gli slider su `https://rateforge-theta.vercel.app/` ferma subito lo scroll e sembra 100% autentico!
+
+**Come farlo gratis in 3 minuti (CapCut o app Instagram):**
+1. Apri `https://rateforge-theta.vercel.app/` sul telefono (o desktop in formato verticale) in **Dark Mode**.
+2. Avvia la registrazione schermo (15–20 sec):
+   - **0–3s (HOOK — testo grande in alto):** *"If you divide your salary by 2,080, you're losing $40k/year."*
+   - **3–9s (Slider live):** Trascina *Target Take-Home* a `$85,000`, mostra *Effective Tax* `28%`, *Billable Utilization* `65%` → il numero grande sale a **`$125/hr`**.  
+     Testo: *"After taxes + unpaid admin, you only bill ~1,196 hrs/year."*
+   - **9–15s (Valore extra):** Clicca tab **`02 Project Quote`** → toggle **`3-Tier Anchor`**.  
+     Testo: *"3-tier quotes + watermark-free PDF invoices — free, no signup."*
+   - **15–20s (CTA):** Mostra l'URL o la schermata iniziale.  
+     Testo: *"Link in bio → RateForge"*
+3. Scegli una musica strumentale minimal di tendenza (volume basso ~15%) e pubblica con la caption qui sotto:
+
+### Caption Reel
+```text
+I built a free, zero-signup calculator so freelancers stop dividing their salary by 2,080 hours.
+
+Covers:
+• Hourly & daily rates (with taxes + billable utilization)
+• 3-tier project quotes & PDF export
+• Watermark-free Invoice Generator
+• Scope creep & late fee tools
+
+Try it free — link in bio (rateforge-theta.vercel.app).
+
+What's the biggest pricing mistake you made in year 1? 👇
+
+#freelancing #freelancerlife #pricing #webdev #design #solopreneur #sideproject
+```
+
+---
+
+### Bio Instagram consigliata (1 click)
+- **Link:** `https://rateforge-theta.vercel.app/`
+- **Bio:** `Free pricing toolkit for freelancers · Rates, Quotes, PDF Invoices & Retainers · 100% private, zero signup`
