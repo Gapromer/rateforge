@@ -16,6 +16,7 @@ import { SeoContentSection } from './components/SeoContentSection';
 import { CommandPaletteModal } from './components/CommandPaletteModal';
 import { LegalPage } from './pages/LegalPage';
 import { GuidePage, type GuideSlug } from './pages/GuidePage';
+import { ItalyPage } from './pages/ItalyPage';
 import {
   DEFAULT_QUOTE_INPUTS,
   DEFAULT_RATE_INPUTS,
@@ -147,6 +148,7 @@ export function App() {
         next !== '/privacy' &&
         next !== '/terms' &&
         next !== '/embed' &&
+        next !== '/it' &&
         !GUIDE_SLUGS.includes(next as GuideSlug)
       ) {
         const page = findSeoPageByPath(next);
@@ -176,6 +178,12 @@ export function App() {
         `Embeddable Freelance Rate Calculator Widget | ${SITE_CONFIG.name}`,
         'Lightweight iframe-ready freelance rate calculator widget.',
         toCanonical('/embed')
+      );
+    } else if (pathname === '/it') {
+      updateHeadMeta(
+        `Calcolatore Tariffa Oraria Freelance & Partita IVA Forfettaria | ${SITE_CONFIG.name}`,
+        'Calcola quanto fatturare in Regime Forfettario tra INPS, imposta sostitutiva (5% o 15%), spese, ore non fatturabili e IVA.',
+        toCanonical('/it')
       );
     } else if (GUIDE_SLUGS.includes(pathname as GuideSlug)) {
       const titles: Record<GuideSlug, [string, string]> = {
@@ -246,6 +254,7 @@ export function App() {
       nextNorm !== '/privacy' &&
       nextNorm !== '/terms' &&
       nextNorm !== '/embed' &&
+      nextNorm !== '/it' &&
       !GUIDE_SLUGS.includes(nextNorm as GuideSlug)
     ) {
       const page = findSeoPageByPath(nextNorm);
@@ -337,6 +346,7 @@ export function App() {
 
   const isLegal = pathname === '/privacy' || pathname === '/terms';
   const isGuide = GUIDE_SLUGS.includes(pathname as GuideSlug);
+  const isItaly = pathname === '/it';
 
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
@@ -356,6 +366,11 @@ export function App() {
           <LegalPage
             type={pathname === '/privacy' ? 'privacy' : 'terms'}
             onBack={() => navigate('/')}
+          />
+        ) : isItaly ? (
+          <ItalyPage
+            onNavigate={navigate}
+            onOpenProModal={() => setProModalOpen(true)}
           />
         ) : isGuide ? (
           <GuidePage
@@ -513,6 +528,16 @@ export function App() {
               className="hover:text-indigo-600 dark:hover:text-indigo-400"
             >
               Pricing Guide
+            </a>
+            <a
+              href="/it/"
+              onClick={(e) => {
+                e.preventDefault();
+                navigate('/it/');
+              }}
+              className="hover:text-indigo-600 dark:hover:text-indigo-400"
+            >
+              Italiano (Forfettario)
             </a>
             <a
               href="/embed/"

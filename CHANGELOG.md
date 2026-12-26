@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [3.2.0] — 2026-12-26
+### Added
+- **Dedicated Italian Forfettario Calculator (`/it/`):** Full interactive calculator for Italy's Regime Forfettario (5%/15%, coefficiente di redditività, INPS, soglia €85.000 alert, VAT/withholding invoice calculator) to capture high-intent Italian SEO traffic without diluting the English main site.
+- **Second Free Lead Magnet:** `public/downloads/rateforge-retainer-clause-cheatsheet.md` linked from the pricing guides and `llms.txt`.
+- **24 Total Prerendered SEO Routes** verified with zero duplicate titles and valid `@graph` JSON-LD.
+
 ## [3.1.0] — 2026-12-26
 ### Added
 - **Free Rate-Increase Email Generator** (`src/components/RateIncreaseEmailCard.tsx`) with Warm/Loyalty/Executive tone modes, automatic `% raise` badge, and natural upsell to the 12 negotiation scripts in the Pro Kit.

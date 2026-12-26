@@ -186,6 +186,21 @@ async function main() {
       ],
     },
     {
+      slug: '/it',
+      title: `Calcolatore Tariffa Oraria Freelance & Partita IVA Forfettaria | ${siteData.name}`,
+      h1: 'Calcolatore Tariffa Oraria Freelance & Partita IVA Forfettaria',
+      description:
+        'Calcola quanto fatturare in Regime Forfettario tra INPS, imposta sostitutiva (5% o 15%), spese, ore non fatturabili e IVA.',
+      priority: '0.9',
+      faqs: [
+        {
+          question: 'Qual è la soglia del Regime Forfettario?',
+          answer:
+            'La soglia annua di ricavi o compensi per il Regime Forfettario è pari a €85.000.',
+        },
+      ],
+    },
+    {
       slug: '/embed',
       title: `Embeddable Freelance Rate Calculator Widget | ${siteData.name}`,
       h1: 'RateForge Embeddable Calculator Widget',

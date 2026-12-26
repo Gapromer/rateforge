@@ -37,6 +37,11 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
         title: 'Guide: How to Price Monthly Retainers',
         eyebrow: 'Recurring Revenue · Rollover & SLA',
       },
+      {
+        slug: '/it/',
+        title: 'Calcolatore Partita IVA Forfettaria (IT)',
+        eyebrow: 'Italia · INPS, 5%/15%, Soglia €85k',
+      },
     ];
     const q = query.trim().toLowerCase();
     if (!q) return all;

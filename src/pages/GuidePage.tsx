@@ -268,14 +268,24 @@ export const GuidePage: React.FC<GuidePageProps> = ({ slug, onNavigate, onOpenPr
       </section>
 
       <div className="flex flex-wrap items-center justify-between gap-4 border-t border-slate-200 pt-6 dark:border-slate-800">
-        <a
-          href="/downloads/rateforge-free-quote-checklist.md"
-          download
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 hover:text-indigo-600 dark:text-slate-300 dark:hover:text-indigo-400"
-        >
-          Download free quote checklist (.md)
-          <ArrowRight className="h-3.5 w-3.5" />
-        </a>
+        <div className="flex flex-wrap items-center gap-4">
+          <a
+            href="/downloads/rateforge-free-quote-checklist.md"
+            download
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 hover:text-indigo-600 dark:text-slate-300 dark:hover:text-indigo-400"
+          >
+            Free quote checklist (.md)
+            <ArrowRight className="h-3.5 w-3.5" />
+          </a>
+          <a
+            href="/downloads/rateforge-retainer-clause-cheatsheet.md"
+            download
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 hover:text-indigo-600 dark:text-slate-300 dark:hover:text-indigo-400"
+          >
+            Free retainer clauses (.md)
+            <ArrowRight className="h-3.5 w-3.5" />
+          </a>
+        </div>
         <button
           type="button"
           onClick={onOpenProModal}

@@ -29,3 +29,5 @@ Live URL: https://rateforge.ts6rp4bchc.workers.dev/
 ## Guides & Free Resources
 - [How to Calculate Your Freelance Rate (2026 Guide)](https://rateforge.ts6rp4bchc.workers.dev/guides/how-to-calculate-freelance-rate/)
 - [Free Quote Checklist (.md)](https://rateforge.ts6rp4bchc.workers.dev/downloads/rateforge-free-quote-checklist.md)
+- [Free Retainer Clause Cheat Sheet (.md)](https://rateforge.ts6rp4bchc.workers.dev/downloads/rateforge-retainer-clause-cheatsheet.md)
+- [Calcolatore Partita IVA Forfettaria (IT)](https://rateforge.ts6rp4bchc.workers.dev/it/)
