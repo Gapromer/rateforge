@@ -65,7 +65,7 @@ What's the biggest pricing mistake you made in year 1? 👇
 ---
 
 ## C. Reel #2 (Con Voce Neurale + Sottotitoli — già renderizzato!)
-File pronto: `marketing/instagram/rateforge-3tier-reel.mp4` (`1080×1920`, `30 fps`, `34,4 s`, voce `en-US-GuyNeural`, musica ambient ducked automaticamente).
+File pronto: `marketing/instagram/rateforge-3tier-reel.mp4` (`1080×1920`, `30 fps`, `34,7 s`, voce default `en-US-AndrewNeural`, musica ambient ducked automaticamente).
 
 ### Caption Reel #2 (EN)
 ```text
@@ -87,7 +87,7 @@ Link in bio → rateforge-theta.vercel.app
 ---
 
 ## D. Reel #3 (Pillola Scope Creep — con Voce Neurale + Sottotitoli!)
-File pronto: `marketing/instagram/rateforge-scopecreep-reel.mp4` (`1080×1920`, `30 fps`, `32,7 s`, voce `en-US-GuyNeural`, musica ambient ducked automaticamente).
+File pronto: `marketing/instagram/rateforge-scopecreep-reel.mp4` (`1080×1920`, `30 fps`, `29,3 s`, voce default `en-US-AndrewNeural`, musica ambient ducked automaticamente).
 
 ### Caption Reel #3 (EN)
 ```text

@@ -9,7 +9,7 @@ import AppKit
 let W = 1080
 let H = 1920
 let FPS: Int32 = 30
-let DURATION: Double = 34.4
+let DURATION: Double = 34.73
 let TOTAL_FRAMES = Int(DURATION * Double(FPS))
 
 let projectRoot = CommandLine.arguments.count > 1
@@ -235,17 +235,17 @@ func drawMonogramR(_ ctx: CGContext, cx: CGFloat, cy: CGFloat, height: CGFloat, 
 
 // Live synced subtitle pill inside IG safe zone
 let captions: [(Double, Double, String)] = [
-    (0.18, 2.05, "Sending one flat quote?"),
-    (2.05, 5.82, "It becomes a yes-or-no negotiation."),
-    (6.18, 8.65, "Give clients three clear choices:"),
-    (8.65, 10.86, "Essential · Recommended · Signature"),
-    (11.22, 14.95, "On a $6,000 project: Essential = $5,100."),
-    (14.95, 18.25, "Signature anchors high at $8,100."),
-    (18.25, 20.66, "Most clients pick the middle option."),
-    (21.02, 23.85, "Lock in 50% upfront + a risk buffer."),
-    (23.85, 26.28, "Copy your proposal email in one click."),
-    (26.68, 30.25, "Build your 3-tier quote free at RateForge."),
-    (30.25, 33.70, "No signup · Zero watermarks · Link in bio."),
+    (0.18, 1.90, "Sending one flat quote?"),
+    (1.90, 5.25, "It becomes a yes-or-no negotiation."),
+    (5.50, 8.70, "Give clients three clear choices:"),
+    (8.70, 11.82, "Essential · Recommended · Signature"),
+    (12.06, 15.85, "On a $6,000 project: Essential = $5,100."),
+    (15.85, 19.25, "Signature anchors high at $8,100."),
+    (19.25, 21.75, "Most clients pick the middle option."),
+    (22.00, 25.05, "Lock in 50% upfront + a risk buffer."),
+    (25.05, 27.64, "Copy your proposal email in one click."),
+    (27.90, 30.85, "Build your 3-tier quote free at RateForge."),
+    (30.85, 33.80, "No signup · Zero watermarks · Link in bio."),
 ]
 
 func drawCaption(_ ctx: CGContext, t: Double) {
@@ -332,9 +332,9 @@ func drawChrome(_ ctx: CGContext, t: Double, sceneIdx: Int) {
     drawText(ctx, rt, x: rightX - 36, y: botY - 56, font: fMono22, color: sceneIdx == 5 ? cGreen : cDim, align: .right, alpha: headerAlpha)
 }
 
-// MARK: - Scene 1: The Flat Quote Trap (0.0 – 6.0s)
+// MARK: - Scene 1: The Flat Quote Trap (0.0 – 5.35s)
 func drawScene1(_ ctx: CGContext, t: Double) {
-    let sAlpha = sceneWindow(t, 0.0, 6.05, fadeIn: 0.18, fadeOut: 0.28)
+    let sAlpha = sceneWindow(t, 0.0, 5.40, fadeIn: 0.18, fadeOut: 0.28)
     if sAlpha <= 0.01 { return }
 
     let eP = easeOutCubic(prog(t, 0.12, 0.50))
@@ -357,8 +357,8 @@ func drawScene1(_ ctx: CGContext, t: Double) {
     drawText(ctx, "$6,000", x: 132, y: cy + 105, font: fMono86, color: cInk, alpha: CGFloat(cP * sAlpha))
     drawText(ctx, "One scope. One price. Zero alternatives.", x: 132, y: cy + 225, font: fSans30, color: cMuted, alpha: CGFloat(cP * sAlpha))
 
-    // Binary Yes / No tension bar pops in synced to vo1 line 2 (~2.05s)
-    let splitP = easeOutBack(prog(t, 2.15, 2.65))
+    // Binary Yes / No tension bar pops in synced to vo1 line 2 (~1.90s)
+    let splitP = easeOutBack(prog(t, 1.95, 2.45))
     if splitP > 0.01 {
         let by: CGFloat = 1245
         fillRoundRect(ctx, CGRect(x: 84, y: by, width: 440, height: 145), radius: 20, fill: cEmBg, stroke: cGreen, lineWidth: 2, alpha: CGFloat(clamp(splitP) * sAlpha))
@@ -377,24 +377,24 @@ func drawScene1(_ ctx: CGContext, t: Double) {
     }
 }
 
-// MARK: - Scene 2: The 3-Tier Flip (6.0 – 11.05s)
+// MARK: - Scene 2: The 3-Tier Flip (5.35 – 11.90s)
 func drawScene2(_ ctx: CGContext, t: Double) {
-    let sAlpha = sceneWindow(t, 5.95, 11.10, fadeIn: 0.28, fadeOut: 0.28)
+    let sAlpha = sceneWindow(t, 5.30, 11.95, fadeIn: 0.28, fadeOut: 0.28)
     if sAlpha <= 0.01 { return }
 
-    let eP = easeOutCubic(prog(t, 6.08, 6.45))
+    let eP = easeOutCubic(prog(t, 5.45, 5.82))
     drawText(ctx, "THE ANCHOR FRAMEWORK", x: 84, y: 315 + CGFloat((1 - eP) * 18), font: fMono24, color: cGreen, alpha: CGFloat(eP * sAlpha), letterSpacing: 2.2)
 
-    let l1 = easeOutQuart(prog(t, 6.18, 6.68))
-    let l2 = easeOutQuart(prog(t, 6.32, 6.82))
+    let l1 = easeOutQuart(prog(t, 5.55, 6.05))
+    let l2 = easeOutQuart(prog(t, 5.70, 6.20))
     drawText(ctx, "Give every client", x: 84, y: 382 + CGFloat((1 - l1) * 32), font: fSerif, color: cInk, alpha: CGFloat(l1 * sAlpha))
     drawText(ctx, "three clear choices.", x: 84, y: 484 + CGFloat((1 - l2) * 32), font: fSerifIt, color: cGreen, alpha: CGFloat(l2 * sAlpha))
 
-    // Exact cues matching vo2: "Essential" (~8.45), "Recommended" (~9.15), "Signature" (~9.85)
+    // Exact cues matching vo2: "Essential" (~8.55), "Recommended" (~9.45), "Signature" (~10.45)
     let tiers: [(String, String, String, String, Double, CGColor, CGColor)] = [
-        ("01", "Essential", "Lean Scope · 0.85×", "Core deliverables, standard timeline, 1 revision.", 7.95, cMuted, cRuleHi),
-        ("02", "Recommended", "Most Popular · 1.00×", "Full scope, QA testing, docs & 2 revision rounds.", 8.70, cGreen, cGreen),
-        ("03", "Signature", "Anchor High · 1.35×", "Priority SLA, workshop & 30-day support.", 9.45, cAmber, cAmber),
+        ("01", "Essential", "Lean Scope · 0.85×", "Core deliverables, standard timeline, 1 revision.", 8.20, cMuted, cRuleHi),
+        ("02", "Recommended", "Most Popular · 1.00×", "Full scope, QA testing, docs & 2 revision rounds.", 9.15, cGreen, cGreen),
+        ("03", "Signature", "Anchor High · 1.35×", "Priority SLA, workshop & 30-day support.", 10.10, cAmber, cAmber),
     ]
 
     var ty: CGFloat = 670
@@ -414,26 +414,22 @@ func drawScene2(_ ctx: CGContext, t: Double) {
     }
 }
 
-// MARK: - Scene 3: Exact $6,000 Anchor Math (11.05 – 20.85s)
+// MARK: - Scene 3: Exact $6,000 Anchor Math (11.90 – 21.85s)
 func drawScene3(_ ctx: CGContext, t: Double) {
-    let sAlpha = sceneWindow(t, 11.00, 20.90, fadeIn: 0.28, fadeOut: 0.28)
+    let sAlpha = sceneWindow(t, 11.86, 21.90, fadeIn: 0.28, fadeOut: 0.28)
     if sAlpha <= 0.01 { return }
 
-    let eP = easeOutCubic(prog(t, 11.15, 11.55))
+    let eP = easeOutCubic(prog(t, 12.00, 12.40))
     drawText(ctx, "BASE PROJECT  ·  $6,000", x: 84, y: 295 + CGFloat((1 - eP) * 18), font: fMono24, color: cGreen, alpha: CGFloat(eP * sAlpha), letterSpacing: 2.2)
 
-    let l1 = easeOutQuart(prog(t, 11.25, 11.75))
-    let l2 = easeOutQuart(prog(t, 11.40, 11.90))
+    let l1 = easeOutQuart(prog(t, 12.10, 12.60))
+    let l2 = easeOutQuart(prog(t, 12.25, 12.75))
     drawText(ctx, "Watch how the", x: 84, y: 358 + CGFloat((1 - l1) * 30), font: fSerif, color: cInk, alpha: CGFloat(l1 * sAlpha))
     drawText(ctx, "anchor shifts value.", x: 84, y: 458 + CGFloat((1 - l2) * 30), font: fSerifIt, color: cGreen, alpha: CGFloat(l2 * sAlpha))
 
-    // Voice highlights:
-    // Essential ($5,100) highlighted 12.9 -> 15.1
-    // Signature ($8,100) highlighted 15.3 -> 18.2
-    // Recommended ($6,000) spotlight 18.2 -> 20.8
-    let hiEss = prog(t, 12.9, 13.3) * (1.0 - prog(t, 15.0, 15.5))
-    let hiSig = prog(t, 15.2, 15.6) * (1.0 - prog(t, 18.0, 18.4))
-    let hiRec = easeOutCubic(prog(t, 18.1, 18.6))
+    let hiEss = prog(t, 13.7, 14.1) * (1.0 - prog(t, 15.8, 16.3))
+    let hiSig = prog(t, 16.1, 16.5) * (1.0 - prog(t, 19.0, 19.4))
+    let hiRec = easeOutCubic(prog(t, 19.1, 19.6))
 
     struct Row {
         let name: String
@@ -455,7 +451,7 @@ func drawScene3(_ ctx: CGContext, t: Double) {
 
     var ry: CGFloat = 620
     for (idx, r) in rows.enumerated() {
-        let enter = easeOutQuart(prog(t, 11.6 + Double(idx) * 0.22, 12.1 + Double(idx) * 0.22))
+        let enter = easeOutQuart(prog(t, 12.4 + Double(idx) * 0.22, 12.9 + Double(idx) * 0.22))
         let offY = CGFloat((1 - enter) * 32)
         let isRecPop = (idx == 1 && hiRec > 0.1)
         let isSigPop = (idx == 2 && hiSig > 0.1)
@@ -486,7 +482,7 @@ func drawScene3(_ ctx: CGContext, t: Double) {
         // Proportional visual anchor bar
         let barW: CGFloat = 820
         fillRoundRect(ctx, CGRect(x: 132, y: ry + offY + 162, width: barW, height: 10), radius: 5, fill: cCardAlt, alpha: CGFloat(enter * sAlpha) * dimOthers)
-        let fillAnim = easeOutCubic(prog(t, 12.0 + Double(idx) * 0.25, 13.0 + Double(idx) * 0.25))
+        let fillAnim = easeOutCubic(prog(t, 12.8 + Double(idx) * 0.25, 13.8 + Double(idx) * 0.25))
         fillRoundRect(ctx, CGRect(x: 132, y: ry + offY + 162, width: barW * r.barFrac * CGFloat(fillAnim), height: 10), radius: 5, fill: r.accent, alpha: CGFloat(enter * sAlpha) * dimOthers)
 
         drawText(ctx, r.sub, x: 132, y: ry + offY + 190, font: fSans26, color: cMuted, alpha: CGFloat(enter * sAlpha) * dimOthers)
@@ -494,29 +490,29 @@ func drawScene3(_ ctx: CGContext, t: Double) {
     }
 
     // Bottom insight badge pops in as vo3 finishes
-    let iP = easeOutBack(prog(t, 18.4, 18.95))
+    let iP = easeOutBack(prog(t, 19.3, 19.85))
     if iP > 0.01 {
         drawText(ctx, "Clients compare options — not your rate vs. $0.", x: 540, y: 1478, font: fMono22, color: cGreen, align: .center, alpha: CGFloat(clamp(iP) * sAlpha))
     }
 }
 
-// MARK: - Scene 4: Safeguards & Export (20.85 – 26.50s)
+// MARK: - Scene 4: Safeguards & Export (21.85 – 27.75s)
 func drawScene4(_ ctx: CGContext, t: Double) {
-    let sAlpha = sceneWindow(t, 20.80, 26.55, fadeIn: 0.28, fadeOut: 0.28)
+    let sAlpha = sceneWindow(t, 21.80, 27.80, fadeIn: 0.28, fadeOut: 0.28)
     if sAlpha <= 0.01 { return }
 
-    let eP = easeOutCubic(prog(t, 20.92, 21.30))
+    let eP = easeOutCubic(prog(t, 21.92, 22.30))
     drawText(ctx, "BUILT-IN PROTECTION", x: 84, y: 315 + CGFloat((1 - eP) * 18), font: fMono24, color: cAmber, alpha: CGFloat(eP * sAlpha), letterSpacing: 2.2)
 
-    let l1 = easeOutQuart(prog(t, 21.02, 21.52))
-    let l2 = easeOutQuart(prog(t, 21.16, 21.66))
+    let l1 = easeOutQuart(prog(t, 22.02, 22.52))
+    let l2 = easeOutQuart(prog(t, 22.16, 22.66))
     drawText(ctx, "Send it with", x: 84, y: 382 + CGFloat((1 - l1) * 32), font: fSerif, color: cInk, alpha: CGFloat(l1 * sAlpha))
     drawText(ctx, "zero guesswork.", x: 84, y: 484 + CGFloat((1 - l2) * 32), font: fSerifIt, color: cGreen, alpha: CGFloat(l2 * sAlpha))
 
     let cards: [(String, String, String, Double, CGColor)] = [
-        ("50%", "Upfront Deposit", "Collect $3,000 before opening a single file.", 21.45, cGreen),
-        ("+15%", "Complexity Buffer", "Protects margin when revisions expand.", 22.75, cAmber),
-        ("1-CLK", "Proposal Email", "Copy formatted 3-tier pitch or print PDF.", 24.00, cInk),
+        ("50%", "Upfront Deposit", "Collect $3,000 before opening a single file.", 22.40, cGreen),
+        ("+15%", "Complexity Buffer", "Protects margin when revisions expand.", 23.75, cAmber),
+        ("1-CLK", "Proposal Email", "Copy formatted 3-tier pitch or print PDF.", 25.05, cInk),
     ]
 
     var cy: CGFloat = 670
@@ -533,12 +529,12 @@ func drawScene4(_ ctx: CGContext, t: Double) {
     }
 }
 
-// MARK: - Scene 5: Outro / CTA (26.50 – 34.40s)
+// MARK: - Scene 5: Outro / CTA (27.75 – 34.73s)
 func drawScene5(_ ctx: CGContext, t: Double) {
-    let sAlpha = sceneWindow(t, 26.45, 34.45, fadeIn: 0.32, fadeOut: 0.1)
+    let sAlpha = sceneWindow(t, 27.70, 34.78, fadeIn: 0.32, fadeOut: 0.1)
     if sAlpha <= 0.01 { return }
 
-    let ringP = easeOutCubic(prog(t, 26.55, 27.35))
+    let ringP = easeOutCubic(prog(t, 27.80, 28.60))
     let rOuter: CGFloat = 172
     let rInner: CGFloat = 154
     let mcx: CGFloat = 540
@@ -548,26 +544,26 @@ func drawScene5(_ ctx: CGContext, t: Double) {
     strokeCircle(ctx, cx: mcx, cy: mcy, r: rOuter, color: cRuleHi, width: 2.5, startAngle: -.pi / 2, endAngle: endA, alpha: CGFloat(sAlpha))
     strokeCircle(ctx, cx: mcx, cy: mcy, r: rInner, color: cRule, width: 1.5, startAngle: -.pi / 2, endAngle: endA, alpha: CGFloat(sAlpha))
 
-    let tickA = CGFloat(easeOutCubic(prog(t, 27.0, 27.45)) * sAlpha)
+    let tickA = CGFloat(easeOutCubic(prog(t, 28.25, 28.70)) * sAlpha)
     drawLine(ctx, CGPoint(x: mcx, y: mcy - rOuter - 10), CGPoint(x: mcx, y: mcy - rInner + 6), color: cDim, width: 2, alpha: tickA)
     drawLine(ctx, CGPoint(x: mcx, y: mcy + rInner - 6), CGPoint(x: mcx, y: mcy + rOuter + 10), color: cDim, width: 2, alpha: tickA)
     drawLine(ctx, CGPoint(x: mcx - rOuter - 10, y: mcy), CGPoint(x: mcx - rInner + 6, y: mcy), color: cDim, width: 2, alpha: tickA)
     drawLine(ctx, CGPoint(x: mcx + rInner - 6, y: mcy), CGPoint(x: mcx + rOuter + 10, y: mcy), color: cDim, width: 2, alpha: tickA)
 
-    let logoP = easeOutBack(prog(t, 26.65, 27.25))
-    let dotPulse = 1.0 + 0.10 * sin(max(0, t - 27.3) * 4.5)
+    let logoP = easeOutBack(prog(t, 27.90, 28.50))
+    let dotPulse = 1.0 + 0.10 * sin(max(0, t - 28.6) * 4.5)
     drawMonogramR(ctx, cx: mcx, cy: mcy, height: 158 * CGFloat(0.88 + 0.12 * logoP), ink: cInk, accent: cGreen, alpha: CGFloat(clamp(logoP) * sAlpha), dotScale: CGFloat(dotPulse))
 
-    let h1 = easeOutQuart(prog(t, 27.0, 27.5))
-    let h2 = easeOutQuart(prog(t, 27.15, 27.65))
+    let h1 = easeOutQuart(prog(t, 28.25, 28.75))
+    let h2 = easeOutQuart(prog(t, 28.40, 28.90))
     drawText(ctx, "RATEFORGE", x: 540, y: 810 + CGFloat((1 - h1) * 18), font: fMono28, color: cMuted, align: .center, alpha: CGFloat(h1 * sAlpha), letterSpacing: 6.0)
     drawText(ctx, "Build your 3-tier", x: 540, y: 890 + CGFloat((1 - h1) * 30), font: fSerifLg, color: cInk, align: .center, alpha: CGFloat(h1 * sAlpha))
     drawText(ctx, "quote free today.", x: 540, y: 1002 + CGFloat((1 - h2) * 30), font: fSerifLgIt, color: cGreen, align: .center, alpha: CGFloat(h2 * sAlpha))
 
-    let trP = easeOutCubic(prog(t, 27.5, 28.0))
+    let trP = easeOutCubic(prog(t, 28.75, 29.25))
     drawText(ctx, "FREE  ·  ZERO SIGNUP  ·  ZERO WATERMARKS", x: 540, y: 1170, font: fMono22, color: cDim, align: .center, alpha: CGFloat(trP * sAlpha), letterSpacing: 1.5)
 
-    let btnP = easeOutBack(prog(t, 27.7, 28.25))
+    let btnP = easeOutBack(prog(t, 28.95, 29.50))
     let bw: CGFloat = 860
     let bh: CGFloat = 128
     let bx: CGFloat = 540 - bw / 2
@@ -575,8 +571,7 @@ func drawScene5(_ ctx: CGContext, t: Double) {
     fillRoundRect(ctx, CGRect(x: bx, y: by, width: bw, height: bh), radius: 22, fill: cInk, alpha: CGFloat(clamp(btnP) * sAlpha))
     drawText(ctx, "rateforge-theta.vercel.app", x: 540, y: by + 40, font: fMono38, color: cBg, align: .center, alpha: CGFloat(clamp(btnP) * sAlpha))
 
-    // Sweep shimmer twice gently
-    for startSh in [28.6, 31.4] {
+    for startSh in [29.8, 32.4] {
         let shP = prog(t, startSh, startSh + 0.72)
         if shP > 0 && shP < 1 {
             ctx.saveGState()
@@ -596,7 +591,7 @@ func drawScene5(_ ctx: CGContext, t: Double) {
         }
     }
 
-    let fP = easeOutCubic(prog(t, 28.2, 28.7))
+    let fP = easeOutCubic(prog(t, 29.4, 29.9))
     drawText(ctx, "TAP LINK IN BIO TO TRY IT FREE  →", x: 540, y: 1455, font: fMono24, color: cGreen, align: .center, alpha: CGFloat(fP * sAlpha), letterSpacing: 1.5)
 }
 
@@ -659,7 +654,7 @@ func renderVideo() throws {
                 ctx.scaleBy(x: 1, y: -1)
 
                 let t = Double(frameIdx) / Double(FPS)
-                let sceneIdx: Int = t < 6.0 ? 1 : t < 11.05 ? 2 : t < 20.85 ? 3 : t < 26.50 ? 4 : 5
+                let sceneIdx: Int = t < 5.35 ? 1 : t < 11.90 ? 2 : t < 21.85 ? 3 : t < 27.75 ? 4 : 5
 
                 drawChrome(ctx, t: t, sceneIdx: sceneIdx)
                 drawScene1(ctx, t: t)

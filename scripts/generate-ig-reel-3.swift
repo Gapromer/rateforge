@@ -9,7 +9,7 @@ import AppKit
 let W = 1080
 let H = 1920
 let FPS: Int32 = 30
-let DURATION: Double = 32.71
+let DURATION: Double = 29.28
 let TOTAL_FRAMES = Int(DURATION * Double(FPS))
 
 let projectRoot = CommandLine.arguments.count > 1
@@ -164,17 +164,17 @@ func drawMonogramR(_ ctx: CGContext, cx: CGFloat, cy: CGFloat, height: CGFloat, 
 
 // Synced live captions
 let captions: [(Double, Double, String)] = [
-    (0.18, 2.55, "\"Can you add one quick change?\""),
-    (2.55, 5.75, "That single line costs freelancers thousands."),
-    (6.00, 9.25, "$6,000 project · 48 quoted hours."),
-    (9.25, 11.70, "Your target rate: $125 / hour."),
-    (11.94, 14.90, "Add 18 unpaid hours of quick tweaks."),
-    (14.90, 17.50, "Your real rate drops to $91 / hour."),
-    (17.50, 19.90, "That's a 27% pay cut."),
-    (20.15, 22.35, "Across 10 projects a year..."),
-    (22.35, 24.95, "You just gave away $22,500 for free."),
-    (25.18, 28.15, "Send a polite change-order email instead."),
-    (28.15, 31.85, "Free calculator at RateForge · Link in bio."),
+    (0.18, 2.25, "\"Can you add one quick change?\""),
+    (2.25, 5.08, "That single line costs freelancers thousands."),
+    (5.33, 8.20, "$6,000 project · 48 quoted hours."),
+    (8.20, 10.48, "Your target rate: $125 / hour."),
+    (10.72, 13.45, "Add 18 unpaid hours of quick tweaks."),
+    (13.45, 15.65, "Your real rate drops to $91 / hour."),
+    (15.65, 17.55, "That's a 27% pay cut."),
+    (17.80, 19.75, "Across 10 projects a year..."),
+    (19.75, 22.75, "You just gave away $22,500 for free."),
+    (23.00, 25.55, "Send a polite change-order email instead."),
+    (25.55, 28.35, "Free calculator at RateForge · Link in bio."),
 ]
 
 func drawCaption(_ ctx: CGContext, t: Double) {
@@ -243,9 +243,9 @@ func drawChrome(_ ctx: CGContext, t: Double, sceneIdx: Int) {
     drawText(ctx, sceneIdx == 5 ? "LINK IN BIO  →" : "SCOPE CREEP MATH", x: rightX - 36, y: botY - 56, font: fMono22, color: sceneIdx == 5 ? cGreen : cDim, align: .right, alpha: ha)
 }
 
-// MARK: - Scene 1: Client Message Hook (0.0 – 5.88s)
+// MARK: - Scene 1: Client Message Hook (0.0 – 5.20s)
 func drawScene1(_ ctx: CGContext, t: Double) {
-    let sa = sceneWindow(t, 0.0, 5.90, fi: 0.16, fo: 0.25)
+    let sa = sceneWindow(t, 0.0, 5.22, fi: 0.16, fo: 0.25)
     if sa <= 0.01 { return }
 
     let ep = easeOutCubic(prog(t, 0.12, 0.45))
@@ -259,34 +259,34 @@ func drawScene1(_ ctx: CGContext, t: Double) {
     drawText(ctx, "\"Hey, can you just add", x: 132, y: by + 98, font: fSerif, color: cInk, alpha: CGFloat(clamp(bp) * sa))
     drawText(ctx, "one quick change?\"", x: 132, y: by + 184, font: fSerifIt, color: cAmber, alpha: CGFloat(clamp(bp) * sa))
 
-    // Warning reveal synced to vo1 sentence 2 (~2.55s)
-    let wp = easeOutQuart(prog(t, 2.50, 3.05))
+    // Warning reveal synced to vo1 sentence 2 (~2.25s)
+    let wp = easeOutQuart(prog(t, 2.20, 2.75))
     drawLine(ctx, CGPoint(x: 84, y: 840), CGPoint(x: 84 + CGFloat(912 * wp), y: 840), color: cRed, width: 3, alpha: CGFloat(sa))
     drawText(ctx, "That one sentence", x: 84, y: 900 + CGFloat((1 - wp) * 30), font: fSerifLg, color: cInk, alpha: CGFloat(wp * sa))
     drawText(ctx, "silently eats thousands", x: 84, y: 1008 + CGFloat((1 - wp) * 30), font: fSerifLgIt, color: cRed, alpha: CGFloat(wp * sa))
     drawText(ctx, "out of your year.", x: 84, y: 1116 + CGFloat((1 - wp) * 30), font: fSerifLg, color: cInk, alpha: CGFloat(wp * sa))
 
-    let tp = easeOutBack(prog(t, 3.25, 3.70))
+    let tp = easeOutBack(prog(t, 2.95, 3.40))
     if tp > 0.01 {
         fillRoundRect(ctx, CGRect(x: 84, y: 1295, width: 410, height: 74), radius: 14, fill: cRedBg, stroke: cRed, lineWidth: 2, alpha: CGFloat(clamp(tp) * sa))
         drawText(ctx, "THE REAL MATH  →", x: 289, y: 1318, font: fMono24, color: cRed, align: .center, alpha: CGFloat(clamp(tp) * sa), letterSpacing: 1.5)
     }
 }
 
-// MARK: - Scene 2: Original Quote (5.88 – 11.82s)
+// MARK: - Scene 2: Original Quote (5.20 – 10.55s)
 func drawScene2(_ ctx: CGContext, t: Double) {
-    let sa = sceneWindow(t, 5.82, 11.85, fi: 0.26, fo: 0.26)
+    let sa = sceneWindow(t, 5.15, 10.58, fi: 0.26, fo: 0.26)
     if sa <= 0.01 { return }
 
-    let ep = easeOutCubic(prog(t, 5.95, 6.32))
+    let ep = easeOutCubic(prog(t, 5.28, 5.65))
     drawText(ctx, "THE ORIGINAL DEAL", x: 84, y: 335 + CGFloat((1 - ep) * 18), font: fMono24, color: cGreen, alpha: CGFloat(ep * sa), letterSpacing: 2.2)
 
-    let l1 = easeOutQuart(prog(t, 6.08, 6.55))
-    let l2 = easeOutQuart(prog(t, 6.22, 6.72))
+    let l1 = easeOutQuart(prog(t, 5.40, 5.88))
+    let l2 = easeOutQuart(prog(t, 5.55, 6.05))
     drawText(ctx, "Signed & scoped", x: 84, y: 405 + CGFloat((1 - l1) * 32), font: fSerif, color: cInk, alpha: CGFloat(l1 * sa))
     drawText(ctx, "on day one.", x: 84, y: 505 + CGFloat((1 - l2) * 32), font: fSerifIt, color: cGreen, alpha: CGFloat(l2 * sa))
 
-    let cp = easeOutQuart(prog(t, 6.55, 7.15))
+    let cp = easeOutQuart(prog(t, 5.88, 6.45))
     fillRoundRect(ctx, CGRect(x: 84, y: 690, width: 912, height: 220), radius: 22, fill: cCard, stroke: cRuleHi, lineWidth: 2, alpha: CGFloat(cp * sa))
     drawText(ctx, "PROJECT FEE", x: 132, y: 730, font: fMono22, color: cDim, alpha: CGFloat(cp * sa), letterSpacing: 1.4)
     drawText(ctx, "$6,000", x: 132, y: 778, font: fMono52, color: cInk, alpha: CGFloat(cp * sa))
@@ -294,8 +294,7 @@ func drawScene2(_ ctx: CGContext, t: Double) {
     drawText(ctx, "QUOTED EFFORT", x: 588, y: 730, font: fMono22, color: cDim, alpha: CGFloat(cp * sa), letterSpacing: 1.4)
     drawText(ctx, "48 hrs", x: 588, y: 778, font: fMono52, color: cAmber, alpha: CGFloat(cp * sa))
 
-    // Hero target rate pops in on "one-twenty-five an hour" (~9.1s)
-    let rp = easeOutBack(prog(t, 8.85, 9.40))
+    let rp = easeOutBack(prog(t, 7.95, 8.50))
     if rp > 0.01 {
         fillRoundRect(ctx, CGRect(x: 84, y: 975, width: 912, height: 280), radius: 24, fill: cEmBg, stroke: cGreen, lineWidth: 3, alpha: CGFloat(clamp(rp) * sa))
         drawText(ctx, "TARGET EFFECTIVE RATE", x: 132, y: 1020, font: fMono22, color: cGreen, alpha: CGFloat(clamp(rp) * sa), letterSpacing: 1.6)
@@ -307,21 +306,21 @@ func drawScene2(_ ctx: CGContext, t: Double) {
     }
 }
 
-// MARK: - Scene 3: Unpaid Hours Collapse (11.82 – 20.02s)
+// MARK: - Scene 3: Unpaid Hours Collapse (10.55 – 17.65s)
 func drawScene3(_ ctx: CGContext, t: Double) {
-    let sa = sceneWindow(t, 11.76, 20.05, fi: 0.25, fo: 0.26)
+    let sa = sceneWindow(t, 10.50, 17.68, fi: 0.25, fo: 0.26)
     if sa <= 0.01 { return }
 
-    let ep = easeOutCubic(prog(t, 11.90, 12.30))
+    let ep = easeOutCubic(prog(t, 10.65, 11.02))
     drawText(ctx, "+18 UNPAID HOURS ADDED", x: 84, y: 315 + CGFloat((1 - ep) * 18), font: fMono24, color: cRed, alpha: CGFloat(ep * sa), letterSpacing: 2.0)
 
-    let l1 = easeOutQuart(prog(t, 12.02, 12.50))
-    let l2 = easeOutQuart(prog(t, 12.16, 12.64))
+    let l1 = easeOutQuart(prog(t, 10.75, 11.22))
+    let l2 = easeOutQuart(prog(t, 10.90, 11.38))
     drawText(ctx, "Watch your rate", x: 84, y: 382 + CGFloat((1 - l1) * 30), font: fSerif, color: cInk, alpha: CGFloat(l1 * sa))
     drawText(ctx, "shrink in real time.", x: 84, y: 482 + CGFloat((1 - l2) * 30), font: fSerifIt, color: cRed, alpha: CGFloat(l2 * sa))
 
     // Animated extra hours 0 -> 18
-    let creepP = easeInOutCubic(prog(t, 12.35, 14.85))
+    let creepP = easeInOutCubic(prog(t, 11.05, 13.45))
     let extra = creepP * 18.0
     let totalH = 48.0 + extra
     let effRate = 6000.0 / totalH
@@ -366,29 +365,28 @@ func drawScene3(_ ctx: CGContext, t: Double) {
     drawText(ctx, "UNPAID VALUE ON THIS PROJECT", x: 132, y: 1114, font: fMono20, color: cMuted, alpha: CGFloat(sa))
     drawText(ctx, "−$\(fmtInt(lost))", x: 948, y: 1110, font: fMono28, color: cRed, align: .right, alpha: CGFloat(sa))
 
-    let hP = easeOutBack(prog(t, 17.5, 18.0))
+    let hP = easeOutBack(prog(t, 15.6, 16.1))
     if hP > 0.01 {
         drawText(ctx, "You worked 38% longer for the exact same paycheck.", x: 540, y: 1235, font: fSans28, color: cMuted, align: .center, alpha: CGFloat(clamp(hP) * sa))
     }
 }
 
-// MARK: - Scene 4: Annual Leak Counter (20.02 – 25.05s)
+// MARK: - Scene 4: Annual Leak Counter (17.65 – 22.85s)
 func drawScene4(_ ctx: CGContext, t: Double) {
-    let sa = sceneWindow(t, 19.96, 25.08, fi: 0.25, fo: 0.25)
+    let sa = sceneWindow(t, 17.60, 22.88, fi: 0.25, fo: 0.25)
     if sa <= 0.01 { return }
 
-    let ep = easeOutCubic(prog(t, 20.10, 20.48))
+    let ep = easeOutCubic(prog(t, 17.75, 18.12))
     drawText(ctx, "10 PROJECTS PER YEAR", x: 84, y: 345 + CGFloat((1 - ep) * 18), font: fMono24, color: cRed, alpha: CGFloat(ep * sa), letterSpacing: 2.2)
 
-    let l1 = easeOutQuart(prog(t, 20.22, 20.72))
-    let l2 = easeOutQuart(prog(t, 20.36, 20.86))
+    let l1 = easeOutQuart(prog(t, 17.85, 18.35))
+    let l2 = easeOutQuart(prog(t, 18.00, 18.50))
     drawText(ctx, "Small leaks add up", x: 84, y: 415 + CGFloat((1 - l1) * 32), font: fSerif, color: cInk, alpha: CGFloat(l1 * sa))
     drawText(ctx, "fast over a year.", x: 84, y: 515 + CGFloat((1 - l2) * 32), font: fSerifIt, color: cRed, alpha: CGFloat(l2 * sa))
 
-    // 10 red project leak cells lighting up sequentially
     let cellW: CGFloat = 80, gap: CGFloat = 12, startX: CGFloat = 84
     let gy: CGFloat = 680
-    let countP = easeOutCubic(prog(t, 20.6, 22.8))
+    let countP = easeOutCubic(prog(t, 18.2, 20.5))
     let activeCells = Int(floor(countP * 10.0))
     for i in 0..<10 {
         let on = i < activeCells
@@ -407,44 +405,40 @@ func drawScene4(_ ctx: CGContext, t: Double) {
     drawText(ctx, "−$\(fmtInt(annual))", x: 540, y: 992, font: fMono92, color: cInk, align: .center, alpha: CGFloat(sa))
     drawText(ctx, "10 projects × $2,250 leaked each year", x: 540, y: 1124, font: fSans28, color: cMuted, align: .center, alpha: CGFloat(sa))
 
-    let hP = easeOutCubic(prog(t, 22.8, 23.3))
+    let hP = easeOutCubic(prog(t, 20.5, 21.0))
     drawText(ctx, "You don't need more clients — just tighter scope.", x: 540, y: 1280, font: fMono22, color: cAmber, align: .center, alpha: CGFloat(hP * sa))
 }
 
-// MARK: - Scene 5: Polite Change-Order Fix + CTA (25.05 – 32.71s)
+// MARK: - Scene 5: Polite Change-Order Fix + CTA (22.85 – 29.28s)
 func drawScene5(_ ctx: CGContext, t: Double) {
-    let sa = sceneWindow(t, 25.00, 32.75, fi: 0.30, fo: 0.1)
+    let sa = sceneWindow(t, 22.80, 29.33, fi: 0.30, fo: 0.1)
     if sa <= 0.01 { return }
 
-    // Top half: circular drafting mark + RateForge brand
-    let ringP = easeOutCubic(prog(t, 25.10, 25.90))
+    let ringP = easeOutCubic(prog(t, 22.90, 23.70))
     let mcx: CGFloat = 540, mcy: CGFloat = 465, rOuter: CGFloat = 132, rInner: CGFloat = 117
     let endA = -.pi / 2 + CGFloat(ringP * .pi * 2)
     strokeCircle(ctx, cx: mcx, cy: mcy, r: rOuter, color: cRuleHi, width: 2.2, startAngle: -.pi / 2, endAngle: endA, alpha: CGFloat(sa))
     strokeCircle(ctx, cx: mcx, cy: mcy, r: rInner, color: cRule, width: 1.4, startAngle: -.pi / 2, endAngle: endA, alpha: CGFloat(sa))
-    let lp = easeOutBack(prog(t, 25.2, 25.8))
-    let pulse = 1.0 + 0.10 * sin(max(0, t - 26.0) * 4.5)
+    let lp = easeOutBack(prog(t, 23.0, 23.6))
+    let pulse = 1.0 + 0.10 * sin(max(0, t - 23.8) * 4.5)
     drawMonogramR(ctx, cx: mcx, cy: mcy, height: 122 * CGFloat(0.88 + 0.12 * lp), ink: cInk, accent: cGreen, alpha: CGFloat(clamp(lp) * sa), dotScale: CGFloat(pulse))
 
-    // Headline + compact email snippet preview
-    let h1 = easeOutQuart(prog(t, 25.35, 25.85))
+    let h1 = easeOutQuart(prog(t, 23.15, 23.65))
     drawText(ctx, "Stop eating", x: 540, y: 650 + CGFloat((1 - h1) * 24), font: fSerifLg, color: cInk, align: .center, alpha: CGFloat(h1 * sa))
     drawText(ctx, "extra scope.", x: 540, y: 755 + CGFloat((1 - h1) * 24), font: fSerifLgIt, color: cGreen, align: .center, alpha: CGFloat(h1 * sa))
 
-    // Mini change-order preview box
-    let ep = easeOutQuart(prog(t, 25.65, 26.20))
+    let ep = easeOutQuart(prog(t, 23.45, 24.00))
     fillRoundRect(ctx, CGRect(x: 84, y: 905, width: 912, height: 220), radius: 22, fill: cCard, stroke: cRuleHi, lineWidth: 2, alpha: CGFloat(ep * sa))
     drawText(ctx, "1-CLICK CHANGE-ORDER EMAIL", x: 132, y: 942, font: fMono20, color: cGreen, alpha: CGFloat(ep * sa), letterSpacing: 1.5)
     drawText(ctx, "\"Happy to add this! Outside original scope (+18h):", x: 132, y: 994, font: fSans26, color: cInk, alpha: CGFloat(ep * sa))
     drawText(ctx, "Change-order fee: $2,250 — reply 'approved' or Phase 2.\"", x: 132, y: 1042, font: fSans26, color: cMuted, alpha: CGFloat(ep * sa))
 
-    // CTA Button with shimmer
-    let bp = easeOutBack(prog(t, 26.15, 26.70))
+    let bp = easeOutBack(prog(t, 23.95, 24.50))
     let bw: CGFloat = 860, bh: CGFloat = 128, bx: CGFloat = 540 - bw / 2, by: CGFloat = 1195
     fillRoundRect(ctx, CGRect(x: bx, y: by, width: bw, height: bh), radius: 22, fill: cInk, alpha: CGFloat(clamp(bp) * sa))
     drawText(ctx, "rateforge-theta.vercel.app", x: 540, y: by + 40, font: fMono38, color: cBg, align: .center, alpha: CGFloat(clamp(bp) * sa))
 
-    for shS in [27.2, 29.8] {
+    for shS in [24.8, 27.2] {
         let sp = prog(t, shS, shS + 0.72)
         if sp > 0 && sp < 1 {
             ctx.saveGState()
@@ -460,7 +454,7 @@ func drawScene5(_ ctx: CGContext, t: Double) {
         }
     }
 
-    let fp = easeOutCubic(prog(t, 26.6, 27.1))
+    let fp = easeOutCubic(prog(t, 24.4, 24.9))
     drawText(ctx, "/tools/scope-creep-calculator/  ·  FREE", x: 540, y: 1368, font: fMono22, color: cDim, align: .center, alpha: CGFloat(fp * sa))
     drawText(ctx, "TAP LINK IN BIO  →", x: 540, y: 1438, font: fMono24, color: cGreen, align: .center, alpha: CGFloat(fp * sa), letterSpacing: 1.5)
 }
@@ -506,7 +500,7 @@ func renderVideo() throws {
             ctx.translateBy(x: 0, y: CGFloat(H))
             ctx.scaleBy(x: 1, y: -1)
             let t = Double(i) / Double(FPS)
-            let idx = t < 5.88 ? 1 : t < 11.82 ? 2 : t < 20.02 ? 3 : t < 25.05 ? 4 : 5
+            let idx = t < 5.20 ? 1 : t < 10.55 ? 2 : t < 17.65 ? 3 : t < 22.85 ? 4 : 5
             drawChrome(ctx, t: t, sceneIdx: idx)
             drawScene1(ctx, t: t)
             drawScene2(ctx, t: t)

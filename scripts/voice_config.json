@@ -1,0 +1,17 @@
+{
+  "default_voice": "en-US-AndrewNeural",
+  "fallback_voice": "en-US-BrianNeural",
+  "rate": "+5%",
+  "style_notes": "Warm, confident, authentic founder/podcast narrator (Conversation profile). Reliable low-latency endpoint. Selected over GuyNeural after multi-voice audition.",
+  "alternates": {
+    "male_punchy": "en-US-BrianNeural",
+    "female_expressive": "en-US-AvaNeural",
+    "female_clear": "en-US-EmmaNeural"
+  },
+  "audio_master": {
+    "sample_rate": 48000,
+    "voice_peak": 0.88,
+    "ducking_amount": 0.62,
+    "master_peak_limit": 0.95
+  }
+}
