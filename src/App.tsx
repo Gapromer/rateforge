@@ -4,12 +4,16 @@ import { Header } from './components/Header';
 import { RateCalculator } from './components/RateCalculator';
 import { QuoteBuilder } from './components/QuoteBuilder';
 import { RetainerPlanner } from './components/RetainerPlanner';
+import { InvoiceTaxCard } from './components/InvoiceTaxCard';
+import { ScenarioCompare } from './components/ScenarioCompare';
+import { EmbedCalculator } from './components/EmbedCalculator';
+import { EmbedSnippetCard } from './components/EmbedSnippetCard';
 import { MonetizationSection, ProKitModal } from './components/MonetizationSection';
 import { HistoryPanel } from './components/HistoryPanel';
 import { SeoContentSection } from './components/SeoContentSection';
 import { CommandPaletteModal } from './components/CommandPaletteModal';
 import { LegalPage } from './pages/LegalPage';
-import { GuidePage } from './pages/GuidePage';
+import { GuidePage, type GuideSlug } from './pages/GuidePage';
 import {
   DEFAULT_QUOTE_INPUTS,
   DEFAULT_RATE_INPUTS,
@@ -39,7 +43,21 @@ import {
 import { buildShareUrl, readShareParams } from './lib/shareUrl';
 import { downloadTextFile } from './lib/exporters';
 
-const GUIDE_PATH = '/guides/how-to-calculate-freelance-rate';
+const GUIDE_SLUGS: GuideSlug[] = [
+  '/guides/how-to-calculate-freelance-rate',
+  '/guides/freelance-project-quote-guide',
+  '/guides/freelance-retainer-guide',
+];
+
+function normalizePath(raw: string): string {
+  if (!raw || raw === '/') return '/';
+  return raw.replace(/\/+$/, '');
+}
+
+function toCanonical(slug: string): string {
+  const norm = normalizePath(slug);
+  return norm === '/' ? `${SITE_CONFIG.siteUrl}/` : `${SITE_CONFIG.siteUrl}${norm}/`;
+}
 
 function updateHeadMeta(title: string, description: string, canonicalUrl: string) {
   document.title = title;
@@ -57,20 +75,23 @@ function updateHeadMeta(title: string, description: string, canonicalUrl: string
 
 export function App() {
   const [pathname, setPathname] = useState<string>(() =>
-    typeof window !== 'undefined' ? window.location.pathname : '/'
+    typeof window !== 'undefined' ? normalizePath(window.location.pathname) : '/'
   );
   const [theme, setTheme] = useState<'dark' | 'light'>(() => loadTheme());
   const [activeTab, setActiveTab] = useState<CalculatorTab>(() => {
     const shared = readShareParams();
     if (shared.tab) return shared.tab;
-    return findSeoPageByPath(typeof window !== 'undefined' ? window.location.pathname : '/')
-      .defaultTab;
+    return findSeoPageByPath(
+      typeof window !== 'undefined' ? normalizePath(window.location.pathname) : '/'
+    ).defaultTab;
   });
 
   const currentPage = useMemo(() => findSeoPageByPath(pathname), [pathname]);
 
   const [rateInputs, setRateInputs] = useState<RateInputs>(() => {
-    const page = findSeoPageByPath(typeof window !== 'undefined' ? window.location.pathname : '/');
+    const page = findSeoPageByPath(
+      typeof window !== 'undefined' ? normalizePath(window.location.pathname) : '/'
+    );
     const shared = readShareParams();
     return {
       ...DEFAULT_RATE_INPUTS,
@@ -80,7 +101,9 @@ export function App() {
   });
 
   const [quoteInputs, setQuoteInputs] = useState<QuoteInputs>(() => {
-    const page = findSeoPageByPath(typeof window !== 'undefined' ? window.location.pathname : '/');
+    const page = findSeoPageByPath(
+      typeof window !== 'undefined' ? normalizePath(window.location.pathname) : '/'
+    );
     return {
       ...DEFAULT_QUOTE_INPUTS,
       ...(page.quotePreset ?? {}),
@@ -88,7 +111,9 @@ export function App() {
   });
 
   const [retainerInputs, setRetainerInputs] = useState<RetainerInputs>(() => {
-    const page = findSeoPageByPath(typeof window !== 'undefined' ? window.location.pathname : '/');
+    const page = findSeoPageByPath(
+      typeof window !== 'undefined' ? normalizePath(window.location.pathname) : '/'
+    );
     return {
       ...DEFAULT_RETAINER_INPUTS,
       ...(page.retainerPreset ?? {}),
@@ -114,9 +139,14 @@ export function App() {
 
   useEffect(() => {
     const onPopState = () => {
-      const next = window.location.pathname;
+      const next = normalizePath(window.location.pathname);
       setPathname(next);
-      if (next !== '/privacy' && next !== '/terms' && next !== GUIDE_PATH) {
+      if (
+        next !== '/privacy' &&
+        next !== '/terms' &&
+        next !== '/embed' &&
+        !GUIDE_SLUGS.includes(next as GuideSlug)
+      ) {
         const page = findSeoPageByPath(next);
         setActiveTab(page.defaultTab);
         setRateInputs((prev) => ({ ...prev, ...page.ratePreset }));
@@ -131,23 +161,43 @@ export function App() {
       updateHeadMeta(
         `Privacy Policy | ${SITE_CONFIG.name}`,
         `Privacy policy for ${SITE_CONFIG.name}. 100% client-side calculations with no server storage.`,
-        `${SITE_CONFIG.siteUrl}/privacy`
+        toCanonical('/privacy')
       );
     } else if (pathname === '/terms') {
       updateHeadMeta(
         `Terms of Service | ${SITE_CONFIG.name}`,
         `Terms of service for ${SITE_CONFIG.name}.`,
-        `${SITE_CONFIG.siteUrl}/terms`
+        toCanonical('/terms')
       );
-    } else if (pathname === GUIDE_PATH) {
+    } else if (pathname === '/embed') {
       updateHeadMeta(
-        `How to Calculate Your Freelance Rate (2026 Guide) | ${SITE_CONFIG.name}`,
-        'Step-by-step freelance rate formula, worked $85,000 example, utilization math, and fixed-price quote rules.',
-        `${SITE_CONFIG.siteUrl}${GUIDE_PATH}`
+        `Embeddable Freelance Rate Calculator Widget | ${SITE_CONFIG.name}`,
+        'Lightweight iframe-ready freelance rate calculator widget.',
+        toCanonical('/embed')
       );
+    } else if (GUIDE_SLUGS.includes(pathname as GuideSlug)) {
+      const titles: Record<GuideSlug, [string, string]> = {
+        '/guides/how-to-calculate-freelance-rate': [
+          `How to Calculate Your Freelance Rate (2026 Guide) | ${SITE_CONFIG.name}`,
+          'Step-by-step freelance rate formula, worked $85,000 example, utilization math, and fixed-price quote rules.',
+        ],
+        '/guides/freelance-project-quote-guide': [
+          `How to Price Fixed-Fee Freelance Projects | ${SITE_CONFIG.name}`,
+          'Risk buffers, rush multipliers, revision limits, change orders, and 3-tier anchor pricing for fixed-price quotes.',
+        ],
+        '/guides/freelance-retainer-guide': [
+          `How to Price Monthly Freelance Retainers | ${SITE_CONFIG.name}`,
+          'How to structure predictable monthly freelance retainers with SLA premiums, rollover caps, and commitment terms.',
+        ],
+      };
+      const [t, d] = titles[pathname as GuideSlug];
+      updateHeadMeta(t, d, toCanonical(pathname));
     } else {
-      const url = `${SITE_CONFIG.siteUrl}${currentPage.slug === '/' ? '/' : currentPage.slug}`;
-      updateHeadMeta(currentPage.title, currentPage.metaDescription, url);
+      updateHeadMeta(
+        currentPage.title,
+        currentPage.metaDescription,
+        toCanonical(currentPage.slug)
+      );
     }
   }, [pathname, currentPage]);
 
@@ -183,13 +233,20 @@ export function App() {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, []);
 
-  const navigate = (nextPath: string) => {
-    if (nextPath !== window.location.pathname) {
-      window.history.pushState({}, '', nextPath);
+  const navigate = (nextRaw: string) => {
+    const nextNorm = normalizePath(nextRaw);
+    const displayPath = nextNorm === '/' ? '/' : `${nextNorm}/`;
+    if (displayPath !== window.location.pathname) {
+      window.history.pushState({}, '', displayPath);
     }
-    setPathname(nextPath);
-    if (nextPath !== '/privacy' && nextPath !== '/terms' && nextPath !== GUIDE_PATH) {
-      const page = findSeoPageByPath(nextPath);
+    setPathname(nextNorm);
+    if (
+      nextNorm !== '/privacy' &&
+      nextNorm !== '/terms' &&
+      nextNorm !== '/embed' &&
+      !GUIDE_SLUGS.includes(nextNorm as GuideSlug)
+    ) {
+      const page = findSeoPageByPath(nextNorm);
       setActiveTab(page.defaultTab);
       setRateInputs((prev) => ({
         ...DEFAULT_RATE_INPUTS,
@@ -209,6 +266,10 @@ export function App() {
   const rateResults = useMemo(() => calculateFreelanceRates(rateInputs), [rateInputs]);
   const quoteResults = useMemo(() => calculateProjectQuote(quoteInputs), [quoteInputs]);
   const retainerResults = useMemo(() => calculateRetainer(retainerInputs), [retainerInputs]);
+
+  if (pathname === '/embed') {
+    return <EmbedCalculator />;
+  }
 
   const handleCurrencyChange = (currency: CurrencyCode) => {
     setRateInputs((prev) => ({ ...prev, currency }));
@@ -273,7 +334,7 @@ export function App() {
   };
 
   const isLegal = pathname === '/privacy' || pathname === '/terms';
-  const isGuide = pathname === GUIDE_PATH;
+  const isGuide = GUIDE_SLUGS.includes(pathname as GuideSlug);
 
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
@@ -295,7 +356,11 @@ export function App() {
             onBack={() => navigate('/')}
           />
         ) : isGuide ? (
-          <GuidePage onNavigate={navigate} onOpenProModal={() => setProModalOpen(true)} />
+          <GuidePage
+            slug={pathname as GuideSlug}
+            onNavigate={navigate}
+            onOpenProModal={() => setProModalOpen(true)}
+          />
         ) : (
           <>
             {/* Hero */}
@@ -390,6 +455,15 @@ export function App() {
               )}
             </section>
 
+            {/* Quick VAT / Sales Tax & Withholding Invoice Tool */}
+            <InvoiceTaxCard
+              currency={rateInputs.currency}
+              defaultAmount={Math.round(rateResults.tiers.recommended.day)}
+            />
+
+            {/* Side-by-Side Scenario Comparison (shows automatically with 2+ saved rate snapshots) */}
+            <ScenarioCompare history={history} />
+
             {/* Local History + Backup */}
             <HistoryPanel
               history={history}
@@ -404,6 +478,9 @@ export function App() {
 
             {/* SEO Internal Links & FAQs */}
             <SeoContentSection currentPage={currentPage} onNavigate={navigate} />
+
+            {/* Free Embeddable Widget for Backlink Generation */}
+            <EmbedSnippetCard />
           </>
         )}
       </main>
@@ -416,14 +493,24 @@ export function App() {
           </p>
           <div className="flex flex-wrap items-center justify-center gap-4 font-medium">
             <a
-              href={GUIDE_PATH}
+              href="/guides/how-to-calculate-freelance-rate/"
               onClick={(e) => {
                 e.preventDefault();
-                navigate(GUIDE_PATH);
+                navigate('/guides/how-to-calculate-freelance-rate/');
               }}
               className="hover:text-indigo-600 dark:hover:text-indigo-400"
             >
               Pricing Guide
+            </a>
+            <a
+              href="/embed/"
+              onClick={(e) => {
+                e.preventDefault();
+                window.open('/embed/', '_blank', 'noopener');
+              }}
+              className="hover:text-indigo-600 dark:hover:text-indigo-400"
+            >
+              Embed Widget
             </a>
             <a
               href="/downloads/rateforge-free-quote-checklist.md"
@@ -433,20 +520,20 @@ export function App() {
               Free Checklist
             </a>
             <a
-              href="/privacy"
+              href="/privacy/"
               onClick={(e) => {
                 e.preventDefault();
-                navigate('/privacy');
+                navigate('/privacy/');
               }}
               className="hover:text-indigo-600 dark:hover:text-indigo-400"
             >
               Privacy Policy
             </a>
             <a
-              href="/terms"
+              href="/terms/"
               onClick={(e) => {
                 e.preventDefault();
-                navigate('/terms');
+                navigate('/terms/');
               }}
               className="hover:text-indigo-600 dark:hover:text-indigo-400"
             >

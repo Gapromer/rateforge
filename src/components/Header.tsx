@@ -48,10 +48,10 @@ export const Header: React.FC<HeaderProps> = ({
           </a>
 
           <a
-            href="/guides/how-to-calculate-freelance-rate"
+            href="/guides/how-to-calculate-freelance-rate/"
             onClick={(e) => {
               e.preventDefault();
-              onNavigate('/guides/how-to-calculate-freelance-rate');
+              onNavigate('/guides/how-to-calculate-freelance-rate/');
             }}
             className="hidden items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-600 transition hover:bg-slate-100 hover:text-indigo-600 md:inline-flex dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-indigo-400"
           >

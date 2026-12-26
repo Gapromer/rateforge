@@ -2,6 +2,17 @@
 
 All notable changes to this project will be documented in this file.
 
+## [3.0.0] — 2026-12-26
+### Added
+- **PWA Offline Support:** `public/manifest.webmanifest` (installable web app + quick shortcuts) and `public/sw.js` service worker registered in production.
+- **Embeddable Backlink Widget:** Clean iframe-ready `/embed/` route (`src/components/EmbedCalculator.tsx`) plus copy-paste snippet card (`src/components/EmbedSnippetCard.tsx`) with dofollow attribution link.
+- **Invoice VAT / Sales Tax & Withholding Calculator:** Forward (`Fee → Invoice Total`) and reverse (`Target Net → Gross Fee`) calculator (`src/components/InvoiceTaxCard.tsx`, `src/lib/invoiceMath.ts`).
+- **Side-by-Side Scenario Comparison:** Automatically compares up to 3 saved rate snapshots (`src/components/ScenarioCompare.tsx`).
+- **Expanded Programmatic SEO (23 routes):** Added 4 new role calculators (`AI Consultant`, `SEO Consultant`, `Shopify Developer`, `Social Media Manager`) and 2 new pricing guides (`Fixed-Price Quotes`, `Monthly Retainers`).
+- **AI Search Optimization:** Added `public/llms.txt` cataloging all calculators, guides, and free resources.
+- **Trailing-Slash Consistency:** Aligned all internal links, canonicals, and router updates with Cloudflare trailing slashes to avoid `307` redirects.
+- **Outreach Assets & Tests:** Added `marketing/EMBED_OUTREACH_EMAILS.md` and `src/lib/invoiceMath.test.ts` (`11/11` total tests passing).
+
 ## [2.0.2] — 2026-12-26
 ### Changed
 - Connected live Stripe Payment Link (`https://buy.stripe.com/5kQ14g2HS9LccGjfHF7AI00`) in `src/config/monetization.ts` for Day-1 monetization.

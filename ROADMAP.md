@@ -35,6 +35,16 @@
 - [x] Custom 1200×630 OpenGraph preview card (`public/og-image.png`), visually verified
 - [x] Full marketing kit (`LAUNCH_PLAYBOOK.md`, `INDIE_HACKERS_POST.md`, `SEO_BACKLINK_PLAN.md`)
 
+## Phase 6: v3.0 Growth, Retention & Backlink Engine (Complete)
+- [x] PWA offline-first support (`public/manifest.webmanifest` + `public/sw.js`)
+- [x] Embeddable calculator widget (`/embed/`) + HTML snippet copy card for backlink generation
+- [x] Invoice VAT / Sales Tax & Withholding calculator (forward + reverse gross-up)
+- [x] Side-by-side Scenario Comparison matrix (up to 3 saved snapshots)
+- [x] Expanded programmatic SEO to **23 prerendered routes** (+4 vertical calculators, +2 pricing guides, +`/embed/`)
+- [x] Added `public/llms.txt` for AI search / answer-engine discoverability
+- [x] Backlink outreach email pack (`marketing/EMBED_OUTREACH_EMAILS.md`)
+- [x] Trailing-slash alignment across internal links, canonicals, and `sitemap.xml`
+
 ## Remaining Human-Only Actions (See `HUMAN_TODO.md`)
 - [ ] Push to GitHub & connect hosting (1 minute)
 - [ ] Update live domain in `src/config/siteData.json`

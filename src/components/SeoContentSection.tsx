@@ -29,10 +29,10 @@ export const SeoContentSection: React.FC<SeoContentSectionProps> = ({
             return (
               <a
                 key={page.slug}
-                href={page.slug}
+                href={`${page.slug}/`}
                 onClick={(e) => {
                   e.preventDefault();
-                  onNavigate(page.slug);
+                  onNavigate(`${page.slug}/`);
                 }}
                 className={`group flex flex-col justify-between rounded-2xl border p-4 transition ${
                   active
@@ -66,10 +66,10 @@ export const SeoContentSection: React.FC<SeoContentSectionProps> = ({
             </p>
           </div>
           <a
-            href="/guides/how-to-calculate-freelance-rate"
+            href="/guides/how-to-calculate-freelance-rate/"
             onClick={(e) => {
               e.preventDefault();
-              onNavigate('/guides/how-to-calculate-freelance-rate');
+              onNavigate('/guides/how-to-calculate-freelance-rate/');
             }}
             className="inline-flex items-center gap-1.5 rounded-xl bg-slate-900 px-4 py-2 text-xs font-semibold text-white transition hover:bg-indigo-600 dark:bg-indigo-600 dark:hover:bg-indigo-500"
           >

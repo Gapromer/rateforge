@@ -18,14 +18,24 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
   const items = useMemo(() => {
     const all = [
       ...SEO_PAGES.map((p) => ({
-        slug: p.slug,
+        slug: p.slug === '/' ? '/' : `${p.slug}/`,
         title: p.slug === '/' ? 'General Freelance Rate Calculator' : p.h1,
         eyebrow: p.eyebrow,
       })),
       {
-        slug: '/guides/how-to-calculate-freelance-rate',
+        slug: '/guides/how-to-calculate-freelance-rate/',
         title: 'Guide: How to Calculate Your Freelance Rate',
         eyebrow: 'Pillar Guide · Formula & Examples',
+      },
+      {
+        slug: '/guides/freelance-project-quote-guide/',
+        title: 'Guide: How to Price Fixed-Fee Projects',
+        eyebrow: 'Pricing Playbook · Buffers & Anchor Tiers',
+      },
+      {
+        slug: '/guides/freelance-retainer-guide/',
+        title: 'Guide: How to Price Monthly Retainers',
+        eyebrow: 'Recurring Revenue · Rollover & SLA',
       },
     ];
     const q = query.trim().toLowerCase();

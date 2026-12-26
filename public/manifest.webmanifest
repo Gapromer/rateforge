@@ -1,0 +1,31 @@
+{
+  "name": "RateForge — Freelance Rate, Quote & Retainer Calculator",
+  "short_name": "RateForge",
+  "description": "Free, privacy-first freelance hourly rate, day rate, fixed-price quote, and monthly retainer calculator suite.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#4f46e5",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Hourly & Day Rate",
+      "url": "/?tab=rate"
+    },
+    {
+      "name": "Project Quote Builder",
+      "url": "/?tab=quote"
+    },
+    {
+      "name": "Retainer Planner",
+      "url": "/?tab=retainer"
+    }
+  ]
+}

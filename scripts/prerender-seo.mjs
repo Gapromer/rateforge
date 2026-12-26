@@ -156,6 +156,45 @@ async function main() {
       ],
     },
     {
+      slug: '/guides/freelance-project-quote-guide',
+      title: `How to Price Fixed-Fee Freelance Projects | ${siteData.name}`,
+      h1: 'How to Price a Fixed-Fee Freelance Project (Without Losing Margin)',
+      description:
+        'Practical guide to risk buffers, rush multipliers, revision limits, change orders, and 3-tier anchor pricing for fixed-price quotes.',
+      priority: '0.9',
+      faqs: [
+        {
+          question: 'How big of a risk buffer should I add to a fixed-price quote?',
+          answer:
+            'Add 15%–30% on top of estimated hours × sustainable hourly rate to cover edge cases, revisions, and scope uncertainty.',
+        },
+      ],
+    },
+    {
+      slug: '/guides/freelance-retainer-guide',
+      title: `How to Price Monthly Freelance Retainers | ${siteData.name}`,
+      h1: 'How to Structure & Price Monthly Freelance Retainers',
+      description:
+        'Learn how to structure predictable monthly freelance retainers with SLA premiums, rollover caps, and minimum commitment terms.',
+      priority: '0.9',
+      faqs: [
+        {
+          question: 'What rollover cap works best for monthly retainers?',
+          answer:
+            'Cap unused rollover hours at 0%–25% for a single following month only to preserve calendar capacity.',
+        },
+      ],
+    },
+    {
+      slug: '/embed',
+      title: `Embeddable Freelance Rate Calculator Widget | ${siteData.name}`,
+      h1: 'RateForge Embeddable Calculator Widget',
+      description:
+        'Lightweight iframe-ready freelance rate calculator widget for blogs, newsletters, and resource pages.',
+      priority: '0.5',
+      faqs: [],
+    },
+    {
       slug: '/privacy',
       title: `Privacy Policy | ${siteData.name}`,
       h1: 'Privacy Policy',

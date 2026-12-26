@@ -1,0 +1,31 @@
+# RateForge — Free Freelance Rate, Project Quote & Retainer Calculator
+
+> Free, 100% client-side, privacy-first pricing suite for freelancers, consultants, and boutique studios. No signup, no paywall, no data leaves the browser.
+
+Live URL: https://rateforge.ts6rp4bchc.workers.dev/
+
+## Core Interactive Tools
+- [Hourly & Day Rate Calculator](https://rateforge.ts6rp4bchc.workers.dev/): Calculates sustainable hourly, 8-hour day, weekly, monthly, and annual gross targets accounting for effective taxes, business expenses, vacation weeks, realistic billable utilization (55–70%), and profit/risk buffer. Includes tax-region presets, Salary vs. Freelance 2,080-hour reality check, and VAT/withholding invoice calculator.
+- [Fixed-Price Project Quote Builder](https://rateforge.ts6rp4bchc.workers.dev/calculators/project-quote/): Itemized deliverables, complexity risk buffer, rush multipliers (1.25× / 1.5×), 3-tier anchor options (Essential / Recommended / Signature), deposit splits, one-click client proposal email copy, and PDF/Markdown/CSV export.
+- [Monthly Retainer Planner](https://rateforge.ts6rp4bchc.workers.dev/calculators/retainer-pricing/): Models recurring hours, term commitment discounts, priority SLA premiums, rollover caps, and annualized contract value.
+- [Embeddable Calculator Widget](https://rateforge.ts6rp4bchc.workers.dev/embed/): Lightweight iframe-ready freelance rate calculator for blogs, newsletters, and resource pages.
+
+## Role-Specific Rate Calculators
+- [Web Developer Rate Calculator](https://rateforge.ts6rp4bchc.workers.dev/calculators/web-developer-rate/)
+- [Shopify Developer Rate Calculator](https://rateforge.ts6rp4bchc.workers.dev/calculators/shopify-developer-rate/)
+- [AI & Automation Consultant Rate Calculator](https://rateforge.ts6rp4bchc.workers.dev/calculators/ai-consultant-rate/)
+- [UX/UI Designer Rate Calculator](https://rateforge.ts6rp4bchc.workers.dev/calculators/ux-designer-rate/)
+- [Graphic Designer Rate Calculator](https://rateforge.ts6rp4bchc.workers.dev/calculators/graphic-designer-rate/)
+- [Copywriter Rate Calculator](https://rateforge.ts6rp4bchc.workers.dev/calculators/copywriter-rate/)
+- [Video Editor Rate Calculator](https://rateforge.ts6rp4bchc.workers.dev/calculators/video-editor-rate/)
+- [Photographer Rate Calculator](https://rateforge.ts6rp4bchc.workers.dev/calculators/photographer-rate/)
+- [Data Analyst & BI Consultant Rate Calculator](https://rateforge.ts6rp4bchc.workers.dev/calculators/data-analyst-rate/)
+- [SEO Consultant Rate Calculator](https://rateforge.ts6rp4bchc.workers.dev/calculators/seo-consultant-rate/)
+- [Social Media Manager Rate Calculator](https://rateforge.ts6rp4bchc.workers.dev/calculators/social-media-manager-rate/)
+- [Marketing Consultant Rate Calculator](https://rateforge.ts6rp4bchc.workers.dev/calculators/marketing-consultant-rate/)
+- [Virtual Assistant Rate Calculator](https://rateforge.ts6rp4bchc.workers.dev/calculators/virtual-assistant-rate/)
+- [Hourly to Day Rate Converter](https://rateforge.ts6rp4bchc.workers.dev/calculators/day-rate-converter/)
+
+## Guides & Free Resources
+- [How to Calculate Your Freelance Rate (2026 Guide)](https://rateforge.ts6rp4bchc.workers.dev/guides/how-to-calculate-freelance-rate/)
+- [Free Quote Checklist (.md)](https://rateforge.ts6rp4bchc.workers.dev/downloads/rateforge-free-quote-checklist.md)

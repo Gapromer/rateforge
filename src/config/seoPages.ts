@@ -505,6 +505,160 @@ export const SEO_PAGES: SeoPageConfig[] = [
     ],
     ctaLabel: 'Convert my rate',
   },
+  {
+    slug: '/calculators/ai-consultant-rate',
+    title: 'Freelance AI & Automation Consultant Rate Calculator | RateForge',
+    metaDescription:
+      'Price AI workflow automation, LLM integration, RAG pipelines, and advisory retainers sustainably with our free consultant rate calculator.',
+    h1: 'AI & Automation Consultant Rate Calculator',
+    eyebrow: 'Role Preset · AI, LLMs & Automation',
+    subtitle:
+      'Capture the high ROI of custom AI agents, Make/n8n automations, and LLM integrations with sustainable consulting and retainer pricing.',
+    defaultTab: 'rate',
+    benchmarkNote:
+      'Independent AI & automation specialists routinely charge $125–$250+/hr or fixed-price automation sprints from $3,000–$15,000+.',
+    ratePreset: {
+      targetTakeHome: 135000,
+      taxRatePercent: 30,
+      annualExpenses: 14000,
+      workingWeeksPerYear: 46,
+      hoursPerWeek: 38,
+      billableRatioPercent: 60,
+      profitBufferPercent: 25,
+    },
+    quotePreset: {
+      projectTitle: 'AI Workflow Automation & RAG Prototype',
+      defaultHourlyRate: 185,
+      items: [
+        { id: 'ai-1', title: 'Process audit & data mapping', hours: 8 },
+        { id: 'ai-2', title: 'LLM pipeline, prompts & evals', hours: 22 },
+        { id: 'ai-3', title: 'Deployment, guardrails & team handoff', hours: 12 },
+      ],
+    },
+    faqs: [
+      {
+        question: 'Should AI consultants charge hourly or value-based fixed fees?',
+        answer:
+          'When an automation saves a client 20+ hours a week, fixed-price milestone packages paired with a monthly monitoring retainer drastically outperform pure hourly billing.',
+      },
+    ],
+    ctaLabel: 'Customize AI rate',
+  },
+  {
+    slug: '/calculators/seo-consultant-rate',
+    title: 'Freelance SEO Consultant Rate & Retainer Calculator | RateForge',
+    metaDescription:
+      'Calculate technical SEO audit fees, content strategy sprints, and monthly organic growth retainer pricing.',
+    h1: 'Freelance SEO Consultant Rate Calculator',
+    eyebrow: 'Role Preset · Technical & Content SEO',
+    subtitle:
+      'Account for Ahrefs/Screaming Frog subscriptions, research depth, and ongoing reporting when quoting SEO audits and monthly retainers.',
+    defaultTab: 'retainer',
+    benchmarkNote:
+      'Dedicated SEO tool stacks often run $3,000–$8,000/year; senior independent SEOs typically bill $100–$180/hr or $2,000–$6,000/mo retainers.',
+    ratePreset: {
+      targetTakeHome: 98000,
+      taxRatePercent: 28,
+      annualExpenses: 11000,
+      workingWeeksPerYear: 46,
+      hoursPerWeek: 38,
+      billableRatioPercent: 62,
+      profitBufferPercent: 20,
+    },
+    retainerPreset: {
+      hourlyRate: 145,
+      monthlyHours: 20,
+      commitmentMonths: 6,
+      discountPercent: 5,
+      slaPremiumPercent: 10,
+      rolloverCapPercent: 15,
+    },
+    faqs: [
+      {
+        question: 'Why do SEO retainers usually require a 6-month minimum?',
+        answer:
+          'Organic search compounding takes 3–6 months to show clear pipeline impact. Shorter commitments misalign expectations for both sides.',
+      },
+    ],
+    ctaLabel: 'Model SEO retainer',
+  },
+  {
+    slug: '/calculators/shopify-developer-rate',
+    title: 'Freelance Shopify Developer Rate Calculator | RateForge',
+    metaDescription:
+      'Calculate freelance Shopify Liquid, theme customization, headless commerce, and conversion sprint rates.',
+    h1: 'Freelance Shopify Developer Rate Calculator',
+    eyebrow: 'Role Preset · E-Commerce & Shopify',
+    subtitle:
+      'Price store setups, Liquid theme builds, app integrations, and CRO optimization sprints tied to real merchant revenue impact.',
+    defaultTab: 'quote',
+    benchmarkNote:
+      'Shopify developers commonly charge $85–$165/hr and $3,500–$18,000+ for custom storefront builds and migrations.',
+    ratePreset: {
+      targetTakeHome: 102000,
+      taxRatePercent: 28,
+      annualExpenses: 10500,
+      workingWeeksPerYear: 46,
+      hoursPerWeek: 40,
+      billableRatioPercent: 65,
+      profitBufferPercent: 20,
+    },
+    quotePreset: {
+      projectTitle: 'Shopify Theme Redesign & Speed Optimization',
+      defaultHourlyRate: 135,
+      items: [
+        { id: 'sh-1', title: 'Store audit, UX wireframes & conversion spec', hours: 8 },
+        { id: 'sh-2', title: 'Custom Liquid sections & app setup', hours: 28 },
+        { id: 'sh-3', title: 'Checkout QA, Core Web Vitals & launch', hours: 12 },
+      ],
+    },
+    faqs: [
+      {
+        question: 'Should I offer a monthly CRO retainer after a Shopify launch?',
+        answer:
+          'Yes—A/B testing, seasonal landing pages, and app maintenance make post-launch retainers very easy for merchants to justify.',
+      },
+    ],
+    ctaLabel: 'Price Shopify project',
+  },
+  {
+    slug: '/calculators/social-media-manager-rate',
+    title: 'Social Media Manager Rate & Package Calculator | RateForge',
+    metaDescription:
+      'Price freelance social media management retainers, content calendars, Reels/TikTok packages, and community management sustainably.',
+    h1: 'Social Media Manager Rate Calculator',
+    eyebrow: 'Role Preset · Social, Content & Community',
+    subtitle:
+      'Stop underpricing monthly content calendars. Factor in strategy, shooting/editing time, scheduling tools, and community replies.',
+    defaultTab: 'retainer',
+    benchmarkNote:
+      'Freelance social media managers typically sell fixed monthly retainers ($1,200–$4,500/mo per brand) rather than tracking individual posts.',
+    ratePreset: {
+      targetTakeHome: 64000,
+      taxRatePercent: 25,
+      annualExpenses: 6500,
+      workingWeeksPerYear: 46,
+      hoursPerWeek: 38,
+      billableRatioPercent: 62,
+      profitBufferPercent: 18,
+    },
+    retainerPreset: {
+      hourlyRate: 75,
+      monthlyHours: 24,
+      commitmentMonths: 3,
+      discountPercent: 5,
+      slaPremiumPercent: 15,
+      rolloverCapPercent: 10,
+    },
+    faqs: [
+      {
+        question: 'How should social media managers handle weekend comment moderation?',
+        answer:
+          'Treat weekend or same-hour response expectations as an explicit SLA add-on (+15%–30%) rather than silently absorbing unpaid hours.',
+      },
+    ],
+    ctaLabel: 'Model social retainer',
+  },
 ];
 
 export function findSeoPageByPath(pathname: string): SeoPageConfig {
