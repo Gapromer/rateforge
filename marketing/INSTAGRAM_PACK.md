@@ -61,3 +61,25 @@ What's the biggest pricing mistake you made in year 1? 👇
 ### Bio Instagram consigliata (1 click)
 - **Link:** `https://rateforge-theta.vercel.app/`
 - **Bio:** `Free pricing toolkit for freelancers · Rates, Quotes, PDF Invoices & Retainers · 100% private, zero signup`
+
+---
+
+## C. Reel #2 (Con Voce Neurale + Sottotitoli — già renderizzato!)
+File pronto: `marketing/instagram/rateforge-3tier-reel.mp4` (`1080×1920`, `30 fps`, `34,4 s`, voce `en-US-GuyNeural`, musica ambient ducked automaticamente).
+
+### Caption Reel #2 (EN)
+```text
+Sending one flat quote turns every project into a yes-or-no negotiation.
+
+Switch to 3-tier anchor options:
+• Essential (0.85×) — lean scope, 1 revision
+• Recommended (1.00×) — full scope + QA + 2 revisions
+• Signature (1.35×) — priority SLA + 30-day support
+
+When clients compare three scopes instead of your price vs. $0, most pick the middle option — and you keep your margin protected with a 50% upfront deposit + complexity buffer.
+
+Build yours free (no signup, zero watermarks):
+Link in bio → rateforge-theta.vercel.app
+
+#freelance #freelancer #pricingstrategy #proposal #webdesign #webdevelopment #uxdesign #solopreneur #clientwork #agency
+```
