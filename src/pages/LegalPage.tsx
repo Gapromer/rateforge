@@ -51,13 +51,22 @@ export const LegalPage: React.FC<LegalPageProps> = ({ type, onBack }) => {
             browser settings.
           </p>
           <h2 className="text-base font-bold text-[var(--ink)]">
-            3. Third-Party Links &amp; Digital Checkout
+            3. Privacy-First Analytics
+          </h2>
+          <p>
+            On our primary Vercel deployment we use cookie-free, aggregated{' '}
+            <strong>Vercel Web Analytics</strong> to count page views, referrers, and country-level
+            traffic without setting tracking cookies, fingerprinting users, or collecting any
+            calculator inputs.
+          </p>
+          <h2 className="text-base font-bold text-[var(--ink)]">
+            4. Third-Party Links &amp; Digital Checkout
           </h2>
           <p>
             Outbound partner links and digital product checkout links redirect to third-party
             providers (such as LemonSqueezy or Stripe) governed by their respective privacy policies.
           </p>
-          <h2 className="text-base font-bold text-[var(--ink)]">4. Contact</h2>
+          <h2 className="text-base font-bold text-[var(--ink)]">5. Contact</h2>
           <p>
             For privacy inquiries, contact <strong>{SITE_CONFIG.contactEmail}</strong> (Jurisdiction:{' '}
             {SITE_CONFIG.jurisdiction}).

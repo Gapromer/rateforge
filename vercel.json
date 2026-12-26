@@ -4,7 +4,7 @@
   "trailingSlash": true,
   "rewrites": [
     {
-      "source": "/((?!assets/|downloads/|\\.well-known/|favicon.svg|og-image.png|sitemap.xml|robots.txt|llms.txt|manifest.webmanifest|sw.js|google).*)",
+      "source": "/((?!_vercel/|assets/|downloads/|\\.well-known/|favicon.svg|og-image.png|sitemap.xml|robots.txt|llms.txt|manifest.webmanifest|sw.js|google).*)",
       "destination": "/index.html"
     }
   ],

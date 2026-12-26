@@ -33,8 +33,12 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
-  // Never cache verification or sitemap dynamically
-  if (url.pathname.endsWith('.xml') || url.pathname.startsWith('/google')) return;
+  // Never cache verification, sitemap, or analytics endpoints dynamically
+  if (
+    url.pathname.endsWith('.xml') ||
+    url.pathname.startsWith('/google') ||
+    url.pathname.startsWith('/_vercel/')
+  ) return;
 
   if (req.mode === 'navigate') {
     event.respondWith(
