@@ -52,6 +52,11 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
         title: 'Value-Based Pricing & ROI Fee Calculator',
         eyebrow: 'Tool · Outcome-Based 3-Tier Fees',
       },
+      {
+        slug: '/tools/scope-creep-calculator/',
+        title: 'Scope Creep Cost Calculator',
+        eyebrow: 'Tool · Margin Leak & Change-Order Email',
+      },
     ];
     const q = query.trim().toLowerCase();
     if (!q) return all;

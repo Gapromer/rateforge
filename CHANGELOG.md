@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file.
 
+## [4.1.0] — 2026-12-26
+### Added
+- **Client Capacity & Sales Pipeline Planner** (`src/components/ClientCapacityCard.tsx`) showing exact projects/yr, concurrent retainers needed, hybrid mix, and monthly proposal volume.
+- **Scope Creep Cost Calculator (`/tools/scope-creep-calculator/`):** Quantifies unpaid extra hours, effective hourly rate drop, annual revenue leak, and includes a one-click Change-Order Email copy tool (**31 total prerendered SEO routes**).
+
 ## [4.0.0] — 2026-12-26
 ### Added
 - **Free Freelance Invoice Generator (`/tools/invoice-generator/`):** Zero-watermark client-side invoice builder with VAT/withholding, CSV export, and A4/Letter PDF print layout.

@@ -216,6 +216,21 @@ async function main() {
       ],
     },
     {
+      slug: '/tools/scope-creep-calculator',
+      title: `Scope Creep Cost Calculator & Change-Order Email | ${siteData.name}`,
+      h1: 'Scope Creep Cost Calculator',
+      description:
+        'See how unpaid extra hours crush your effective hourly rate and copy a polite change-order email in one click.',
+      priority: '0.9',
+      faqs: [
+        {
+          question: 'How do you handle scope creep politely without losing the client?',
+          answer:
+            'Confirm enthusiasm for the extra item, state clearly that it sits outside the agreed Scope of Work, and present a simple written change order or Phase 2 option.',
+        },
+      ],
+    },
+    {
       slug: '/it',
       title: `Calcolatore Tariffa Oraria Freelance & Partita IVA Forfettaria | ${siteData.name}`,
       h1: 'Calcolatore Tariffa Oraria Freelance & Partita IVA Forfettaria',

@@ -6,6 +6,7 @@ import { QuoteBuilder } from './components/QuoteBuilder';
 import { RetainerPlanner } from './components/RetainerPlanner';
 import { InvoiceTaxCard } from './components/InvoiceTaxCard';
 import { ScenarioCompare } from './components/ScenarioCompare';
+import { ClientCapacityCard } from './components/ClientCapacityCard';
 import { EmbedSnippetCard } from './components/EmbedSnippetCard';
 import { RateIncreaseEmailCard } from './components/RateIncreaseEmailCard';
 import { RoleBenchmarksTable } from './components/RoleBenchmarksTable';
@@ -32,6 +33,9 @@ const InvoiceGeneratorPage = lazy(() =>
 );
 const ValuePricingPage = lazy(() =>
   import('./pages/ValuePricingPage').then((m) => ({ default: m.ValuePricingPage }))
+);
+const ScopeCreepPage = lazy(() =>
+  import('./pages/ScopeCreepPage').then((m) => ({ default: m.ScopeCreepPage }))
 );
 
 import {
@@ -76,6 +80,7 @@ const SPECIAL_ROUTES = new Set([
   '/it',
   '/tools/invoice-generator',
   '/tools/value-pricing-calculator',
+  '/tools/scope-creep-calculator',
   ...GUIDE_SLUGS,
 ]);
 
@@ -217,6 +222,12 @@ export function App() {
         `Value-Based Pricing & ROI Fee Calculator | ${SITE_CONFIG.name}`,
         'Price consulting and agency engagements as a percentage of risk-adjusted client ROI.',
         toCanonical('/tools/value-pricing-calculator')
+      );
+    } else if (pathname === '/tools/scope-creep-calculator') {
+      updateHeadMeta(
+        `Scope Creep Cost Calculator & Change-Order Email | ${SITE_CONFIG.name}`,
+        'Calculate how unpaid extra hours reduce your effective hourly rate and copy a polite change-order email.',
+        toCanonical('/tools/scope-creep-calculator')
       );
     } else if (pathname === '/it') {
       updateHeadMeta(
@@ -385,6 +396,7 @@ export function App() {
   const isItaly = pathname === '/it';
   const isInvoice = pathname === '/tools/invoice-generator';
   const isValuePricing = pathname === '/tools/value-pricing-calculator';
+  const isScopeCreep = pathname === '/tools/scope-creep-calculator';
 
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
@@ -432,6 +444,14 @@ export function App() {
         ) : isValuePricing ? (
           <Suspense fallback={<PageLoader />}>
             <ValuePricingPage
+              currency={rateInputs.currency}
+              onNavigate={navigate}
+              onOpenProModal={() => setProModalOpen(true)}
+            />
+          </Suspense>
+        ) : isScopeCreep ? (
+          <Suspense fallback={<PageLoader />}>
+            <ScopeCreepPage
               currency={rateInputs.currency}
               onNavigate={navigate}
               onOpenProModal={() => setProModalOpen(true)}
@@ -541,6 +561,13 @@ export function App() {
               defaultAmount={Math.round(rateResults.tiers.recommended.day)}
             />
 
+            <ClientCapacityCard
+              currency={rateInputs.currency}
+              annualGrossNeeded={rateResults.annualGrossNeeded}
+              defaultProjectFee={quoteResults.total}
+              defaultRetainerFee={retainerResults.monthlyFee}
+            />
+
             <ScenarioCompare history={history} />
 
             <HistoryPanel
@@ -594,6 +621,16 @@ export function App() {
               className="hover:text-indigo-600 dark:hover:text-indigo-400"
             >
               Value Pricing
+            </a>
+            <a
+              href="/tools/scope-creep-calculator/"
+              onClick={(e) => {
+                e.preventDefault();
+                navigate('/tools/scope-creep-calculator/');
+              }}
+              className="hover:text-indigo-600 dark:hover:text-indigo-400"
+            >
+              Scope Creep
             </a>
             <a
               href="/guides/how-to-calculate-freelance-rate/"
