@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [4.2.1] — 2026-12-26
+### Added
+- **Free Tools Hub (`src/components/FreeToolsBar.tsx`)** on the main workspace linking directly to Invoice Generator, Value-Based Pricing, Scope Creep, Late Fee, Freelance vs. Full-Time, and Italian Forfettario calculators.
+### Fixed
+- **Scoped `X-Frame-Options: SAMEORIGIN` away from `/embed/*`** in `public/_headers` so external sites can cleanly embed `/embed/` in an `<iframe>` without conflicting headers.
+
 ## [4.2.0] — 2026-12-26
 ### Fixed
 - **Embed Iframe Header Fix:** Detached `X-Frame-Options: SAMEORIGIN` on `/embed/*` in `public/_headers` (`! X-Frame-Options`) so external blogs & newsletters can embed the free widget cleanly without browser blocking.

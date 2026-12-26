@@ -7,6 +7,7 @@ import { RetainerPlanner } from './components/RetainerPlanner';
 import { InvoiceTaxCard } from './components/InvoiceTaxCard';
 import { ScenarioCompare } from './components/ScenarioCompare';
 import { ClientCapacityCard } from './components/ClientCapacityCard';
+import { FreeToolsBar } from './components/FreeToolsBar';
 import { EmbedSnippetCard } from './components/EmbedSnippetCard';
 import { RateIncreaseEmailCard } from './components/RateIncreaseEmailCard';
 import { RoleBenchmarksTable } from './components/RoleBenchmarksTable';
@@ -622,6 +623,8 @@ export function App() {
             />
 
             <MonetizationSection onOpenProModal={() => setProModalOpen(true)} />
+
+            <FreeToolsBar onNavigate={navigate} />
 
             <RoleBenchmarksTable onNavigate={navigate} />
 

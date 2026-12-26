@@ -17,7 +17,7 @@ Free, 100% client-side, privacy-first pricing suite built for freelancers, indep
 
 ## Architecture & SEO
 - **Stack:** Vite 6 + React 19 + TypeScript + Tailwind CSS v4 + Vitest
-- **Static SEO Prerenderer:** `scripts/prerender-seo.mjs` reads `src/config/siteData.json` and `src/config/seoPages.ts` to emit **31 static HTML routes** with unique `<title>`, meta descriptions, canonical trailing-slash URLs, OpenGraph PNG (`public/og-image.png`), `@graph` JSON-LD (`WebApplication`/`Article`, `FAQPage`, `BreadcrumbList`), `<noscript>` fallback, `sitemap.xml`, `robots.txt`, and `llms.txt`.
+- **Static SEO Prerenderer:** `scripts/prerender-seo.mjs` reads `src/config/siteData.json` and `src/config/seoPages.ts` to emit **33 static HTML routes** with unique `<title>`, meta descriptions, canonical trailing-slash URLs, OpenGraph PNG (`public/og-image.png`), `@graph` JSON-LD (`WebApplication`/`Article`, `FAQPage`, `BreadcrumbList`), `<noscript>` fallback, `sitemap.xml`, `robots.txt`, and `llms.txt`.
 - **Hosting:** Cloudflare Workers Static Assets (`wrangler.jsonc`), plus ready configs for GitHub Pages (`.github/workflows/deploy.yml`), Vercel (`vercel.json`), and Netlify (`netlify.toml`).
 
 ## Local Development & Verification

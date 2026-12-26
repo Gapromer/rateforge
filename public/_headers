@@ -1,11 +1,30 @@
 /*
   X-Content-Type-Options: nosniff
-  X-Frame-Options: SAMEORIGIN
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=()
 
+/
+  X-Frame-Options: SAMEORIGIN
+
+/calculators/*
+  X-Frame-Options: SAMEORIGIN
+
+/guides/*
+  X-Frame-Options: SAMEORIGIN
+
+/tools/*
+  X-Frame-Options: SAMEORIGIN
+
+/it/*
+  X-Frame-Options: SAMEORIGIN
+
+/privacy/*
+  X-Frame-Options: SAMEORIGIN
+
+/terms/*
+  X-Frame-Options: SAMEORIGIN
+
 /embed/*
-  ! X-Frame-Options
   Content-Security-Policy: frame-ancestors *;
 
 /assets/*
