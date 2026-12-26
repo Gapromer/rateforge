@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
 import { Calculator, FileText, Repeat, Check, X } from 'lucide-react';
 import { Header } from './components/Header';
 import { RateCalculator } from './components/RateCalculator';
@@ -6,7 +6,6 @@ import { QuoteBuilder } from './components/QuoteBuilder';
 import { RetainerPlanner } from './components/RetainerPlanner';
 import { InvoiceTaxCard } from './components/InvoiceTaxCard';
 import { ScenarioCompare } from './components/ScenarioCompare';
-import { EmbedCalculator } from './components/EmbedCalculator';
 import { EmbedSnippetCard } from './components/EmbedSnippetCard';
 import { RateIncreaseEmailCard } from './components/RateIncreaseEmailCard';
 import { RoleBenchmarksTable } from './components/RoleBenchmarksTable';
@@ -14,9 +13,27 @@ import { MonetizationSection, ProKitModal } from './components/MonetizationSecti
 import { HistoryPanel } from './components/HistoryPanel';
 import { SeoContentSection } from './components/SeoContentSection';
 import { CommandPaletteModal } from './components/CommandPaletteModal';
-import { LegalPage } from './pages/LegalPage';
-import { GuidePage, type GuideSlug } from './pages/GuidePage';
-import { ItalyPage } from './pages/ItalyPage';
+import type { GuideSlug } from './pages/GuidePage';
+
+const EmbedCalculator = lazy(() =>
+  import('./components/EmbedCalculator').then((m) => ({ default: m.EmbedCalculator }))
+);
+const LegalPage = lazy(() =>
+  import('./pages/LegalPage').then((m) => ({ default: m.LegalPage }))
+);
+const GuidePage = lazy(() =>
+  import('./pages/GuidePage').then((m) => ({ default: m.GuidePage }))
+);
+const ItalyPage = lazy(() =>
+  import('./pages/ItalyPage').then((m) => ({ default: m.ItalyPage }))
+);
+const InvoiceGeneratorPage = lazy(() =>
+  import('./pages/InvoiceGeneratorPage').then((m) => ({ default: m.InvoiceGeneratorPage }))
+);
+const ValuePricingPage = lazy(() =>
+  import('./pages/ValuePricingPage').then((m) => ({ default: m.ValuePricingPage }))
+);
+
 import {
   DEFAULT_QUOTE_INPUTS,
   DEFAULT_RATE_INPUTS,
@@ -52,6 +69,16 @@ const GUIDE_SLUGS: GuideSlug[] = [
   '/guides/freelance-retainer-guide',
 ];
 
+const SPECIAL_ROUTES = new Set([
+  '/privacy',
+  '/terms',
+  '/embed',
+  '/it',
+  '/tools/invoice-generator',
+  '/tools/value-pricing-calculator',
+  ...GUIDE_SLUGS,
+]);
+
 function normalizePath(raw: string): string {
   if (!raw || raw === '/') return '/';
   return raw.replace(/\/+$/, '');
@@ -75,6 +102,12 @@ function updateHeadMeta(title: string, description: string, canonicalUrl: string
   const canonical = document.querySelector('link[rel="canonical"]');
   if (canonical) canonical.setAttribute('href', canonicalUrl);
 }
+
+const PageLoader = () => (
+  <div className="flex min-h-[260px] items-center justify-center rounded-2xl border border-slate-200 bg-white text-sm font-medium text-slate-500 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400">
+    Loading…
+  </div>
+);
 
 export function App() {
   const [pathname, setPathname] = useState<string>(() =>
@@ -144,13 +177,7 @@ export function App() {
     const onPopState = () => {
       const next = normalizePath(window.location.pathname);
       setPathname(next);
-      if (
-        next !== '/privacy' &&
-        next !== '/terms' &&
-        next !== '/embed' &&
-        next !== '/it' &&
-        !GUIDE_SLUGS.includes(next as GuideSlug)
-      ) {
+      if (!SPECIAL_ROUTES.has(next)) {
         const page = findSeoPageByPath(next);
         setActiveTab(page.defaultTab);
         setRateInputs((prev) => ({ ...prev, ...page.ratePreset }));
@@ -178,6 +205,18 @@ export function App() {
         `Embeddable Freelance Rate Calculator Widget | ${SITE_CONFIG.name}`,
         'Lightweight iframe-ready freelance rate calculator widget.',
         toCanonical('/embed')
+      );
+    } else if (pathname === '/tools/invoice-generator') {
+      updateHeadMeta(
+        `Free Freelance Invoice Generator (PDF, Zero Watermark) | ${SITE_CONFIG.name}`,
+        'Create clean, watermark-free freelance invoices with VAT/sales tax, withholding tax, CSV export, and instant PDF printing.',
+        toCanonical('/tools/invoice-generator')
+      );
+    } else if (pathname === '/tools/value-pricing-calculator') {
+      updateHeadMeta(
+        `Value-Based Pricing & ROI Fee Calculator | ${SITE_CONFIG.name}`,
+        'Price consulting and agency engagements as a percentage of risk-adjusted client ROI.',
+        toCanonical('/tools/value-pricing-calculator')
       );
     } else if (pathname === '/it') {
       updateHeadMeta(
@@ -211,7 +250,6 @@ export function App() {
     }
   }, [pathname, currentPage]);
 
-  // Keyboard shortcuts: Cmd/Ctrl+K role presets, 1/2/3 tabs, T theme, ? help, Esc close
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
@@ -250,13 +288,7 @@ export function App() {
       window.history.pushState({}, '', displayPath);
     }
     setPathname(nextNorm);
-    if (
-      nextNorm !== '/privacy' &&
-      nextNorm !== '/terms' &&
-      nextNorm !== '/embed' &&
-      nextNorm !== '/it' &&
-      !GUIDE_SLUGS.includes(nextNorm as GuideSlug)
-    ) {
+    if (!SPECIAL_ROUTES.has(nextNorm)) {
       const page = findSeoPageByPath(nextNorm);
       setActiveTab(page.defaultTab);
       setRateInputs((prev) => ({
@@ -279,7 +311,11 @@ export function App() {
   const retainerResults = useMemo(() => calculateRetainer(retainerInputs), [retainerInputs]);
 
   if (pathname === '/embed') {
-    return <EmbedCalculator />;
+    return (
+      <Suspense fallback={<PageLoader />}>
+        <EmbedCalculator />
+      </Suspense>
+    );
   }
 
   const handleCurrencyChange = (currency: CurrencyCode) => {
@@ -347,9 +383,18 @@ export function App() {
   const isLegal = pathname === '/privacy' || pathname === '/terms';
   const isGuide = GUIDE_SLUGS.includes(pathname as GuideSlug);
   const isItaly = pathname === '/it';
+  const isInvoice = pathname === '/tools/invoice-generator';
+  const isValuePricing = pathname === '/tools/value-pricing-calculator';
 
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-lg focus:bg-indigo-600 focus:px-4 focus:py-2 focus:text-xs focus:font-bold focus:text-white"
+      >
+        Skip to main content
+      </a>
+
       <Header
         theme={theme}
         onToggleTheme={() => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))}
@@ -361,26 +406,47 @@ export function App() {
         onNavigate={navigate}
       />
 
-      <main className="mx-auto max-w-7xl space-y-8 px-4 py-8 sm:px-6 sm:py-10">
+      <main id="main-content" className="mx-auto max-w-7xl space-y-8 px-4 py-8 sm:px-6 sm:py-10">
         {isLegal ? (
-          <LegalPage
-            type={pathname === '/privacy' ? 'privacy' : 'terms'}
-            onBack={() => navigate('/')}
-          />
+          <Suspense fallback={<PageLoader />}>
+            <LegalPage
+              type={pathname === '/privacy' ? 'privacy' : 'terms'}
+              onBack={() => navigate('/')}
+            />
+          </Suspense>
         ) : isItaly ? (
-          <ItalyPage
-            onNavigate={navigate}
-            onOpenProModal={() => setProModalOpen(true)}
-          />
+          <Suspense fallback={<PageLoader />}>
+            <ItalyPage
+              onNavigate={navigate}
+              onOpenProModal={() => setProModalOpen(true)}
+            />
+          </Suspense>
+        ) : isInvoice ? (
+          <Suspense fallback={<PageLoader />}>
+            <InvoiceGeneratorPage
+              currency={rateInputs.currency}
+              onNavigate={navigate}
+              onOpenProModal={() => setProModalOpen(true)}
+            />
+          </Suspense>
+        ) : isValuePricing ? (
+          <Suspense fallback={<PageLoader />}>
+            <ValuePricingPage
+              currency={rateInputs.currency}
+              onNavigate={navigate}
+              onOpenProModal={() => setProModalOpen(true)}
+            />
+          </Suspense>
         ) : isGuide ? (
-          <GuidePage
-            slug={pathname as GuideSlug}
-            onNavigate={navigate}
-            onOpenProModal={() => setProModalOpen(true)}
-          />
+          <Suspense fallback={<PageLoader />}>
+            <GuidePage
+              slug={pathname as GuideSlug}
+              onNavigate={navigate}
+              onOpenProModal={() => setProModalOpen(true)}
+            />
+          </Suspense>
         ) : (
           <>
-            {/* Hero */}
             <section className="no-print space-y-3 text-center sm:text-left">
               <span className="inline-flex items-center rounded-full bg-indigo-50 px-3 py-1 text-xs font-semibold text-indigo-700 ring-1 ring-inset ring-indigo-600/15 dark:bg-indigo-500/10 dark:text-indigo-300 dark:ring-indigo-400/20">
                 {currentPage.eyebrow}
@@ -396,7 +462,6 @@ export function App() {
               </p>
             </section>
 
-            {/* Primary Mode Tabs */}
             <div
               role="tablist"
               aria-label="Calculator modes"
@@ -429,7 +494,6 @@ export function App() {
               })}
             </div>
 
-            {/* Active Calculator Workspace */}
             <section>
               {activeTab === 'rate' && (
                 <RateCalculator
@@ -472,16 +536,13 @@ export function App() {
               )}
             </section>
 
-            {/* Quick VAT / Sales Tax & Withholding Invoice Tool */}
             <InvoiceTaxCard
               currency={rateInputs.currency}
               defaultAmount={Math.round(rateResults.tiers.recommended.day)}
             />
 
-            {/* Side-by-Side Scenario Comparison (shows automatically with 2+ saved rate snapshots) */}
             <ScenarioCompare history={history} />
 
-            {/* Local History + Backup */}
             <HistoryPanel
               history={history}
               onRestore={handleRestoreSnapshot}
@@ -490,23 +551,18 @@ export function App() {
               onImportJson={handleImportJson}
             />
 
-            {/* Free Rate-Increase Email Generator */}
             <RateIncreaseEmailCard
               currency={rateInputs.currency}
               defaultCurrentRate={Math.round(rateResults.tiers.baseline.hourly)}
               onOpenProModal={() => setProModalOpen(true)}
             />
 
-            {/* Monetization: Pro Kit + Contextual Affiliate Stack */}
             <MonetizationSection onOpenProModal={() => setProModalOpen(true)} />
 
-            {/* 2026 Freelance Rate Benchmarks Table */}
             <RoleBenchmarksTable onNavigate={navigate} />
 
-            {/* SEO Internal Links & FAQs */}
             <SeoContentSection currentPage={currentPage} onNavigate={navigate} />
 
-            {/* Free Embeddable Widget for Backlink Generation */}
             <EmbedSnippetCard />
           </>
         )}
@@ -520,6 +576,26 @@ export function App() {
           </p>
           <div className="flex flex-wrap items-center justify-center gap-4 font-medium">
             <a
+              href="/tools/invoice-generator/"
+              onClick={(e) => {
+                e.preventDefault();
+                navigate('/tools/invoice-generator/');
+              }}
+              className="hover:text-indigo-600 dark:hover:text-indigo-400"
+            >
+              Invoice PDF
+            </a>
+            <a
+              href="/tools/value-pricing-calculator/"
+              onClick={(e) => {
+                e.preventDefault();
+                navigate('/tools/value-pricing-calculator/');
+              }}
+              className="hover:text-indigo-600 dark:hover:text-indigo-400"
+            >
+              Value Pricing
+            </a>
+            <a
               href="/guides/how-to-calculate-freelance-rate/"
               onClick={(e) => {
                 e.preventDefault();
@@ -527,7 +603,7 @@ export function App() {
               }}
               className="hover:text-indigo-600 dark:hover:text-indigo-400"
             >
-              Pricing Guide
+              Guide
             </a>
             <a
               href="/it/"
@@ -547,14 +623,7 @@ export function App() {
               }}
               className="hover:text-indigo-600 dark:hover:text-indigo-400"
             >
-              Embed Widget
-            </a>
-            <a
-              href="/downloads/rateforge-free-quote-checklist.md"
-              download
-              className="hover:text-indigo-600 dark:hover:text-indigo-400"
-            >
-              Free Checklist
+              Embed
             </a>
             <a
               href="/privacy/"
@@ -564,7 +633,7 @@ export function App() {
               }}
               className="hover:text-indigo-600 dark:hover:text-indigo-400"
             >
-              Privacy Policy
+              Privacy
             </a>
             <a
               href="/terms/"
@@ -594,7 +663,6 @@ export function App() {
         onNavigate={navigate}
       />
 
-      {/* Keyboard shortcuts modal */}
       {shortcutsOpen && (
         <div
           className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-sm"
@@ -641,7 +709,6 @@ export function App() {
         </div>
       )}
 
-      {/* Toast */}
       {toast && (
         <div
           role="status"

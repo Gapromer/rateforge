@@ -6,17 +6,21 @@ interface RoleBenchmarksTableProps {
 }
 
 const BENCHMARKS = [
+  { role: 'Fractional CFO / Finance Advisor', hourly: '$175–$350', day: '$1,400–$2,800', slug: '/calculators/fractional-cfo-rate/' },
   { role: 'AI & Automation Consultant', hourly: '$125–$250', day: '$1,000–$2,000', slug: '/calculators/ai-consultant-rate/' },
   { role: 'Marketing Consultant / Fractional', hourly: '$120–$210', day: '$960–$1,680', slug: '/calculators/marketing-consultant-rate/' },
   { role: 'Data Analyst / BI Consultant', hourly: '$95–$180', day: '$760–$1,440', slug: '/calculators/data-analyst-rate/' },
   { role: 'SEO Consultant', hourly: '$100–$180', day: '$800–$1,440', slug: '/calculators/seo-consultant-rate/' },
   { role: 'Web Developer (React / Full-Stack)', hourly: '$95–$175', day: '$760–$1,400', slug: '/calculators/web-developer-rate/' },
   { role: 'Shopify Developer', hourly: '$85–$165', day: '$680–$1,320', slug: '/calculators/shopify-developer-rate/' },
+  { role: 'Motion Designer / Animator', hourly: '$85–$165', day: '$680–$1,320', slug: '/calculators/motion-designer-rate/' },
   { role: 'UX / UI Product Designer', hourly: '$85–$160', day: '$680–$1,280', slug: '/calculators/ux-designer-rate/' },
   { role: 'Copywriter (B2B / Conversion)', hourly: '$80–$150', day: '$640–$1,200', slug: '/calculators/copywriter-rate/' },
   { role: 'Commercial Photographer', hourly: '$95–$175', day: '$760–$1,400', slug: '/calculators/photographer-rate/' },
+  { role: 'WordPress Developer', hourly: '$65–$135', day: '$520–$1,080', slug: '/calculators/wordpress-developer-rate/' },
   { role: 'Graphic Designer', hourly: '$65–$130', day: '$520–$1,040', slug: '/calculators/graphic-designer-rate/' },
   { role: 'Video Editor', hourly: '$65–$125', day: '$520–$1,000', slug: '/calculators/video-editor-rate/' },
+  { role: 'Podcast Editor / Producer', hourly: '$60–$110', day: '$480–$880', slug: '/calculators/podcast-editor-rate/' },
   { role: 'Social Media Manager', hourly: '$50–$110', day: '$400–$880', slug: '/calculators/social-media-manager-rate/' },
   { role: 'Virtual Assistant (Specialist)', hourly: '$35–$75', day: '$280–$600', slug: '/calculators/virtual-assistant-rate/' },
 ];

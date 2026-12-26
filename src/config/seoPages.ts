@@ -659,6 +659,151 @@ export const SEO_PAGES: SeoPageConfig[] = [
     ],
     ctaLabel: 'Model social retainer',
   },
+  {
+    slug: '/calculators/wordpress-developer-rate',
+    title: 'Freelance WordPress Developer Rate Calculator | RateForge',
+    metaDescription:
+      'Calculate freelance WordPress theme, WooCommerce, Elementor, and maintenance retainer rates sustainably.',
+    h1: 'Freelance WordPress Developer Rate Calculator',
+    eyebrow: 'Role Preset · WordPress & WooCommerce',
+    subtitle:
+      'Price custom themes, migrations, WooCommerce builds, and monthly care-plan retainers without undercharging for QA and plugin updates.',
+    defaultTab: 'quote',
+    benchmarkNote:
+      'Independent WordPress developers commonly bill $65–$135/hr plus $150–$600/mo care-plan retainers per site.',
+    ratePreset: {
+      targetTakeHome: 78000,
+      taxRatePercent: 27,
+      annualExpenses: 7500,
+      workingWeeksPerYear: 46,
+      hoursPerWeek: 40,
+      billableRatioPercent: 66,
+      profitBufferPercent: 18,
+    },
+    quotePreset: {
+      projectTitle: 'Custom WordPress Site & Care Plan',
+      defaultHourlyRate: 105,
+      items: [
+        { id: 'wp-1', title: 'Sitemap, wireframes & staging setup', hours: 8 },
+        { id: 'wp-2', title: 'Custom theme blocks & responsive QA', hours: 24 },
+        { id: 'wp-3', title: 'Speed optimization, SEO & launch', hours: 10 },
+      ],
+    },
+    faqs: [
+      {
+        question: 'Should WordPress developers sell monthly care plans?',
+        answer:
+          'Yes—bundling backups, security updates, and 1–2 small edits into a $150–$450/mo plan creates high-margin recurring revenue.',
+      },
+    ],
+    ctaLabel: 'Price WP build',
+  },
+  {
+    slug: '/calculators/motion-designer-rate',
+    title: 'Freelance Motion Designer & Animator Rate Calculator | RateForge',
+    metaDescription:
+      'Calculate 2D/3D motion graphics, After Effects, explainer video, and SaaS product animation day rates.',
+    h1: 'Freelance Motion Designer Rate Calculator',
+    eyebrow: 'Role Preset · Motion Graphics & 3D',
+    subtitle:
+      'Account for GPU rendering rigs, Cinema 4D/After Effects plugins, music licensing, and storyboard revisions before sending animation quotes.',
+    defaultTab: 'rate',
+    benchmarkNote:
+      'Senior motion designers often bill $85–$165/hr ($680–$1,320/day) and carry higher hardware/plugin costs ($12k–$20k/yr).',
+    ratePreset: {
+      targetTakeHome: 88000,
+      taxRatePercent: 28,
+      annualExpenses: 16000,
+      workingWeeksPerYear: 46,
+      hoursPerWeek: 40,
+      billableRatioPercent: 62,
+      profitBufferPercent: 18,
+    },
+    faqs: [
+      {
+        question: 'Why should motion designers cap storyboard and animation revisions?',
+        answer:
+          'Re-rendering animated scenes costs far more time than tweaking a static mockup. Approve script → storyboard → styleframes before final animation.',
+      },
+    ],
+    ctaLabel: 'Customize motion rate',
+  },
+  {
+    slug: '/calculators/podcast-editor-rate',
+    title: 'Freelance Podcast Editor Rate & Retainer Calculator | RateForge',
+    metaDescription:
+      'Price podcast audio/video editing, show notes, clips, and monthly episode production retainers sustainably.',
+    h1: 'Freelance Podcast Editor Rate Calculator',
+    eyebrow: 'Role Preset · Audio & Podcast Production',
+    subtitle:
+      'Turn per-episode editing into profitable monthly retainers covering audio cleanup, YouTube video sync, and short-form social clips.',
+    defaultTab: 'retainer',
+    benchmarkNote:
+      'Dedicated podcast producers commonly charge $1,200–$3,500/mo for 4 weekly audio+video episodes with clips.',
+    ratePreset: {
+      targetTakeHome: 66000,
+      taxRatePercent: 25,
+      annualExpenses: 9500,
+      workingWeeksPerYear: 46,
+      hoursPerWeek: 38,
+      billableRatioPercent: 66,
+      profitBufferPercent: 16,
+    },
+    retainerPreset: {
+      hourlyRate: 75,
+      monthlyHours: 24,
+      commitmentMonths: 6,
+      discountPercent: 5,
+      slaPremiumPercent: 10,
+      rolloverCapPercent: 10,
+    },
+    faqs: [
+      {
+        question: 'Should podcast editors charge per episode or monthly retainer?',
+        answer:
+          'Monthly retainers smooth your cash flow and keep hosts committed to a consistent release calendar.',
+      },
+    ],
+    ctaLabel: 'Model podcast retainer',
+  },
+  {
+    slug: '/calculators/fractional-cfo-rate',
+    title: 'Fractional CFO & Finance Consultant Rate Calculator | RateForge',
+    metaDescription:
+      'Calculate fractional CFO monthly retainers, board reporting advisory fees, and fundraising prep sprint pricing.',
+    h1: 'Fractional CFO Rate & Retainer Calculator',
+    eyebrow: 'Role Preset · Finance & Executive Advisory',
+    subtitle:
+      'Price strategic finance leadership, cash-flow forecasting, and investor modeling around executive impact instead of commodity bookkeeping hours.',
+    defaultTab: 'retainer',
+    benchmarkNote:
+      'Fractional CFOs commonly bill $175–$350/hr effective rates or $3,500–$12,000+/mo advisory retainers.',
+    ratePreset: {
+      targetTakeHome: 165000,
+      taxRatePercent: 32,
+      annualExpenses: 15000,
+      workingWeeksPerYear: 46,
+      hoursPerWeek: 36,
+      billableRatioPercent: 58,
+      profitBufferPercent: 25,
+    },
+    retainerPreset: {
+      hourlyRate: 225,
+      monthlyHours: 20,
+      commitmentMonths: 6,
+      discountPercent: 5,
+      slaPremiumPercent: 20,
+      rolloverCapPercent: 0,
+    },
+    faqs: [
+      {
+        question: 'Should fractional executives allow unused hours to roll over?',
+        answer:
+          'Generally no (0% rollover). Clients pay for guaranteed executive availability and strategic access, not a bank of junior labor hours.',
+      },
+    ],
+    ctaLabel: 'Model CFO retainer',
+  },
 ];
 
 export function findSeoPageByPath(pathname: string): SeoPageConfig {

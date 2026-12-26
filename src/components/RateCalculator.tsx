@@ -12,6 +12,7 @@ import {
 import { formatMoney, TAX_REGION_PRESETS } from '../config/site';
 import type { RateInputs, RateResults } from '../lib/calculator';
 import { downloadTextFile, generateRateSummaryMarkdown } from '../lib/exporters';
+import { UtilizationCurve } from './UtilizationCurve';
 
 interface RateCalculatorProps {
   inputs: RateInputs;
@@ -483,6 +484,8 @@ export const RateCalculator: React.FC<RateCalculatorProps> = ({
               <span>{Math.round(results.nonBillableHoursPerYear)}h sales, admin &amp; learning</span>
             </div>
           </div>
+
+          <UtilizationCurve inputs={inputs} />
 
           <div className="flex items-start gap-2 rounded-xl border border-slate-100 bg-slate-50 p-3 text-xs text-slate-600 dark:border-slate-800 dark:bg-slate-950/60 dark:text-slate-400">
             <Info className="mt-0.5 h-4 w-4 shrink-0 text-indigo-500" />

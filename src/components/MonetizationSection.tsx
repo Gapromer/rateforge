@@ -164,6 +164,17 @@ export const ProKitModal: React.FC<ProKitModalProps> = ({ open, onClose }) => {
           ))}
         </ul>
 
+        <details className="mt-4 rounded-xl border border-slate-200 bg-slate-50 p-3 text-xs dark:border-slate-800 dark:bg-slate-950/60">
+          <summary className="cursor-pointer font-semibold text-indigo-600 dark:text-indigo-400">
+            Preview sample excerpt inside the kit
+          </summary>
+          <p className="mt-2 italic leading-relaxed text-slate-600 dark:text-slate-300">
+            &ldquo;I can&apos;t discount the same scope by 30%, as that protects the quality and
+            turnaround I&apos;m committing to. What I can do is adjust the scope to fit your
+            budget — shipping Core Phase 1 now and moving Phase 2 items to a follow-up sprint.&rdquo;
+          </p>
+        </details>
+
         <div className="mt-6 flex flex-col gap-2.5 sm:flex-row">
           <a
             href={proKit.checkoutUrl}

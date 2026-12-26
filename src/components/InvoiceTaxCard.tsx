@@ -6,6 +6,7 @@ import { calculateInvoiceBreakdown } from '../lib/invoiceMath';
 interface InvoiceTaxCardProps {
   currency: CurrencyCode;
   defaultAmount?: number;
+  lang?: 'en' | 'it';
 }
 
 const VAT_PRESETS = [0, 5, 10, 20, 21, 22];
@@ -14,10 +15,12 @@ const WH_PRESETS = [0, 10, 15, 20];
 export const InvoiceTaxCard: React.FC<InvoiceTaxCardProps> = ({
   currency,
   defaultAmount = 2500,
+  lang = 'en',
 }) => {
+  const isIt = lang === 'it';
   const [mode, setMode] = useState<'forward' | 'reverse'>('forward');
   const [amount, setAmount] = useState<number>(defaultAmount);
-  const [vatPercent, setVatPercent] = useState<number>(22);
+  const [vatPercent, setVatPercent] = useState<number>(isIt ? 22 : 20);
   const [withholdingPercent, setWithholdingPercent] = useState<number>(0);
 
   const result = useMemo(
@@ -31,7 +34,9 @@ export const InvoiceTaxCard: React.FC<InvoiceTaxCardProps> = ({
         <div className="flex items-center gap-2">
           <Receipt className="h-4 w-4 text-indigo-600 dark:text-indigo-400" />
           <h2 className="text-sm font-bold text-slate-900 dark:text-white">
-            Invoice VAT / Sales Tax &amp; Withholding Calculator
+            {isIt
+              ? 'Calcolatore Fattura: IVA & Ritenuta d’Acconto'
+              : 'Invoice VAT / Sales Tax & Withholding Calculator'}
           </h2>
         </div>
 
@@ -45,7 +50,7 @@ export const InvoiceTaxCard: React.FC<InvoiceTaxCardProps> = ({
                 : 'text-slate-500 dark:text-slate-400'
             }`}
           >
-            Fee → Invoice Total
+            {isIt ? 'Imponibile → Totale' : 'Fee → Invoice Total'}
           </button>
           <button
             type="button"
@@ -56,7 +61,7 @@ export const InvoiceTaxCard: React.FC<InvoiceTaxCardProps> = ({
                 : 'text-slate-500 dark:text-slate-400'
             }`}
           >
-            Target Net → Gross Fee
+            {isIt ? 'Netto → Lordo' : 'Target Net → Gross Fee'}
           </button>
         </div>
       </div>
@@ -65,15 +70,19 @@ export const InvoiceTaxCard: React.FC<InvoiceTaxCardProps> = ({
         <div className="space-y-3 md:col-span-6">
           <div>
             <label
-              htmlFor="inv-amount"
+              htmlFor={`inv-amount-${lang}`}
               className="mb-1 block text-xs font-medium text-slate-500 dark:text-slate-400"
             >
               {mode === 'forward'
-                ? `Taxable Fee Before VAT (${currency})`
+                ? isIt
+                  ? `Compenso Imponibile prima di IVA (${currency})`
+                  : `Taxable Fee Before VAT (${currency})`
+                : isIt
+                ? `Compenso Netto desiderato post-ritenuta (${currency})`
                 : `Desired Fee After Withholding (${currency})`}
             </label>
             <input
-              id="inv-amount"
+              id={`inv-amount-${lang}`}
               type="number"
               min={0}
               step={50}
@@ -86,7 +95,7 @@ export const InvoiceTaxCard: React.FC<InvoiceTaxCardProps> = ({
           <div className="grid gap-3 sm:grid-cols-2">
             <div>
               <span className="mb-1 block text-[11px] font-semibold text-slate-500 dark:text-slate-400">
-                VAT / Sales Tax ({vatPercent}%)
+                {isIt ? `IVA (${vatPercent}%)` : `VAT / Sales Tax (${vatPercent}%)`}
               </span>
               <div className="flex flex-wrap gap-1">
                 {VAT_PRESETS.map((v) => (
@@ -108,7 +117,9 @@ export const InvoiceTaxCard: React.FC<InvoiceTaxCardProps> = ({
 
             <div>
               <span className="mb-1 block text-[11px] font-semibold text-slate-500 dark:text-slate-400">
-                Withholding Tax ({withholdingPercent}%)
+                {isIt
+                  ? `Ritenuta d’acconto (${withholdingPercent}%)`
+                  : `Withholding Tax (${withholdingPercent}%)`}
               </span>
               <div className="flex flex-wrap gap-1">
                 {WH_PRESETS.map((w) => (
@@ -132,25 +143,33 @@ export const InvoiceTaxCard: React.FC<InvoiceTaxCardProps> = ({
 
         <div className="grid grid-cols-2 gap-2.5 rounded-xl bg-slate-50 p-4 text-xs tabular-nums sm:grid-cols-4 md:col-span-6 md:grid-cols-2 dark:bg-slate-950/60">
           <div>
-            <div className="text-slate-500 dark:text-slate-400">Taxable Fee</div>
+            <div className="text-slate-500 dark:text-slate-400">
+              {isIt ? 'Imponibile' : 'Taxable Fee'}
+            </div>
             <div className="mt-0.5 text-base font-bold text-slate-900 dark:text-white">
               {formatMoney(result.taxableSubtotal, currency, 2)}
             </div>
           </div>
           <div>
-            <div className="text-slate-500 dark:text-slate-400">+ VAT ({vatPercent}%)</div>
+            <div className="text-slate-500 dark:text-slate-400">
+              + {isIt ? 'IVA' : 'VAT'} ({vatPercent}%)
+            </div>
             <div className="mt-0.5 text-base font-bold text-indigo-600 dark:text-indigo-400">
               {formatMoney(result.vatAmount, currency, 2)}
             </div>
           </div>
           <div>
-            <div className="text-slate-500 dark:text-slate-400">− Withholding ({withholdingPercent}%)</div>
+            <div className="text-slate-500 dark:text-slate-400">
+              − {isIt ? 'Ritenuta' : 'Withholding'} ({withholdingPercent}%)
+            </div>
             <div className="mt-0.5 text-base font-bold text-amber-600 dark:text-amber-400">
               {formatMoney(result.withholdingAmount, currency, 2)}
             </div>
           </div>
           <div>
-            <div className="text-slate-500 dark:text-slate-400">Amount Client Pays</div>
+            <div className="text-slate-500 dark:text-slate-400">
+              {isIt ? 'Netto a Pagare' : 'Amount Client Pays'}
+            </div>
             <div className="mt-0.5 text-base font-extrabold text-emerald-600 dark:text-emerald-400">
               {formatMoney(result.netCashReceived, currency, 2)}
             </div>

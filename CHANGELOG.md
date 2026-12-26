@@ -2,6 +2,17 @@
 
 All notable changes to this project will be documented in this file.
 
+## [4.0.0] — 2026-12-26
+### Added
+- **Free Freelance Invoice Generator (`/tools/invoice-generator/`):** Zero-watermark client-side invoice builder with VAT/withholding, CSV export, and A4/Letter PDF print layout.
+- **Value-Based Pricing & ROI Fee Calculator (`/tools/value-pricing-calculator/`):** 3-tier outcome-based fee estimator anchored to risk-adjusted client ROI.
+- **Major `/it/` Italian Forfettario Upgrade:** Extracted `src/lib/italyMath.ts`, added ATECO coefficient presets (`78%`, `67%`, `40%`, `86%`), RAL equivalent estimate, monthly tax reserve, June/November deadline reminder, Markdown export, and localized Italian VAT/Withholding card (`lang="it"`).
+- **Interactive SVG Utilization Sensitivity Chart** (`src/components/UtilizationCurve.tsx`) inside `RateCalculator`.
+- **Pro Kit Sample Excerpt Preview** inside `ProKitModal` to boost trust and conversion.
+- **4 New Vertical SEO Pages** (`WordPress Developer`, `Motion Designer`, `Podcast Editor`, `Fractional CFO`) — **30 total prerendered routes**.
+- **Performance & Security:** Added `React.lazy()` code splitting across secondary routes, skip-to-content accessibility link, `public/_headers` (strict security headers + immutable asset cache + iframe allow for `/embed/`), and `public/.well-known/security.txt`.
+- **Expanded Tests:** `14/14` passing Vitest tests (`src/lib/v4.test.ts` + `invoiceMath.test.ts` + `calculator.test.ts`).
+
 ## [3.2.0] — 2026-12-26
 ### Added
 - **Dedicated Italian Forfettario Calculator (`/it/`):** Full interactive calculator for Italy's Regime Forfettario (5%/15%, coefficiente di redditività, INPS, soglia €85.000 alert, VAT/withholding invoice calculator) to capture high-intent Italian SEO traffic without diluting the English main site.

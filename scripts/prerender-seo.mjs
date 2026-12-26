@@ -186,6 +186,36 @@ async function main() {
       ],
     },
     {
+      slug: '/tools/invoice-generator',
+      title: `Free Freelance Invoice Generator (PDF, Zero Watermark) | ${siteData.name}`,
+      h1: 'Free Freelance Invoice Generator (PDF)',
+      description:
+        'Create clean, watermark-free freelance invoices with VAT/sales tax, withholding tax, CSV export, and instant PDF printing — no signup.',
+      priority: '0.9',
+      faqs: [
+        {
+          question: 'Is this freelance invoice generator really free with no watermark?',
+          answer:
+            'Yes—100% free, client-side, zero signup, zero watermark, and your invoice data never leaves your browser.',
+        },
+      ],
+    },
+    {
+      slug: '/tools/value-pricing-calculator',
+      title: `Value-Based Pricing & ROI Fee Calculator | ${siteData.name}`,
+      h1: 'Value-Based Pricing & ROI Fee Calculator',
+      description:
+        'Stop trading hours for dollars. Price consulting and agency engagements as a percentage of risk-adjusted client ROI.',
+      priority: '0.9',
+      faqs: [
+        {
+          question: 'What percentage of client value should consultants capture?',
+          answer:
+            'A common rule of thumb is 10%–20% of risk-adjusted first-year revenue gain or cost savings, leaving clients a 5×–10× expected return.',
+        },
+      ],
+    },
+    {
       slug: '/it',
       title: `Calcolatore Tariffa Oraria Freelance & Partita IVA Forfettaria | ${siteData.name}`,
       h1: 'Calcolatore Tariffa Oraria Freelance & Partita IVA Forfettaria',

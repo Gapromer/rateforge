@@ -42,6 +42,16 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
         title: 'Calcolatore Partita IVA Forfettaria (IT)',
         eyebrow: 'Italia · INPS, 5%/15%, Soglia €85k',
       },
+      {
+        slug: '/tools/invoice-generator/',
+        title: 'Free Freelance Invoice Generator (PDF)',
+        eyebrow: 'Tool · Zero Watermark, VAT & CSV',
+      },
+      {
+        slug: '/tools/value-pricing-calculator/',
+        title: 'Value-Based Pricing & ROI Fee Calculator',
+        eyebrow: 'Tool · Outcome-Based 3-Tier Fees',
+      },
     ];
     const q = query.trim().toLowerCase();
     if (!q) return all;
