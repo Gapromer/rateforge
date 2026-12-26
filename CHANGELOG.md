@@ -2,6 +2,15 @@
 
 All notable changes to this project will be documented in this file.
 
+## [5.0.0] — 2026-12-26 ("Swiss Ledger" Anti-Slop Redesign)
+### Changed
+- **Complete visual overhaul** synthesizing principles from **Meta Astryx** (root CSS tokens & concentric radii), **Hallmark** (anti-slop audit, zero indigo/violet gradients), **21st.dev** (precision hairline range sliders, clean segmented controls & underline tabs), **Hairline** (custom pointer-reactive isometric SVG drafting figure), and **Unslop** (editorial typography, spacing & disciplined single-accent color).
+- **Palette:** Warm archival paper (`#f6f5f0`) / matte drafting graphite (`#0e0e0c`) with carbon ink (`#121210`) and restrained Swiss bank-note green (`#0d6e4e` / `#38c993`) signal accent + subtle dot grid canvas.
+- **Typography:** Paired **`Instrument Serif`** editorial display headlines, **`DM Sans`** UI copy, and **`JetBrains Mono`** tabular figures across all rates, formulas, and tables.
+- **New signature interactive visual:** `src/components/HairlineLedgerFigure.tsx` (zero-dependency pointer-reactive isometric SVG hairline figure in the hero).
+- **Updated favicon & OpenGraph card (`public/og-image.png`)** to match the Swiss Ledger palette and visually verified.
+- **Purged all legacy `indigo-*` / `violet-*` / `purple-*` classes** across every component and subpage.
+
 ## [4.2.1] — 2026-12-26
 ### Added
 - **Free Tools Hub (`src/components/FreeToolsBar.tsx`)** on the main workspace linking directly to Invoice Generator, Value-Based Pricing, Scope Creep, Late Fee, Freelance vs. Full-Time, and Italian Forfettario calculators.

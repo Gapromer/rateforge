@@ -65,7 +65,7 @@ Data: ${new Date().toLocaleDateString('it-IT')}
         <button
           type="button"
           onClick={() => onNavigate('/')}
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-indigo-600 hover:underline dark:text-indigo-400"
+          className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--signal)] hover:underline dark:text-[var(--signal)]"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
           Switch to English Suite (RateForge)
@@ -74,7 +74,7 @@ Data: ${new Date().toLocaleDateString('it-IT')}
           <button
             type="button"
             onClick={() => onNavigate('/tools/invoice-generator/')}
-            className="rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-semibold text-slate-700 hover:border-indigo-400 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+            className="rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-semibold text-slate-700 hover:border-[var(--ink)] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
           >
             Genera Fattura PDF →
           </button>
@@ -85,7 +85,7 @@ Data: ${new Date().toLocaleDateString('it-IT')}
       </div>
 
       <section className="space-y-2">
-        <h1 className="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl dark:text-white">
+        <h1 className="text-3xl font-extrabold tracking-tight text-[var(--ink)] sm:text-4xl">
           Calcolatore Tariffa Oraria Freelance &amp; Partita IVA Forfettaria
         </h1>
         <p className="max-w-3xl text-sm leading-relaxed text-slate-600 sm:text-base dark:text-slate-300">
@@ -96,10 +96,10 @@ Data: ${new Date().toLocaleDateString('it-IT')}
       </section>
 
       <div className="grid gap-6 lg:grid-cols-12">
-        <div className="space-y-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6 lg:col-span-5 dark:border-slate-800 dark:bg-slate-900">
+        <div className="space-y-4 rounded-2xl border border-slate-200 rf-panel p-5 sm:p-6 lg:col-span-5 dark:border-slate-800 dark:bg-slate-900">
           <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2 font-bold text-slate-900 dark:text-white">
-              <Calculator className="h-4 w-4 text-indigo-600 dark:text-indigo-400" />
+            <div className="flex items-center gap-2 font-bold text-[var(--ink)]">
+              <Calculator className="h-4 w-4 text-[var(--signal)] dark:text-[var(--signal)]" />
               Parametri Partita IVA
             </div>
             <button
@@ -125,8 +125,8 @@ Data: ${new Date().toLocaleDateString('it-IT')}
                   onClick={() => setCoefficiente(preset.coefficiente)}
                   className={`rounded-lg px-2 py-1 text-[11px] font-semibold transition ${
                     coefficiente === preset.coefficiente
-                      ? 'bg-indigo-600 text-white'
-                      : 'border border-slate-200 bg-slate-50 text-slate-600 hover:border-indigo-400 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-300'
+                      ? 'bg-[var(--accent)] text-[var(--accent-ink)]'
+                      : 'border border-slate-200 bg-slate-50 text-slate-600 hover:border-[var(--ink)] dark:border-slate-700 bg-[var(--surface-subtle)] text-[var(--ink-secondary)]'
                   }`}
                 >
                   {preset.label}
@@ -148,7 +148,7 @@ Data: ${new Date().toLocaleDateString('it-IT')}
               step={1000}
               value={netGoal}
               onChange={(e) => setNetGoal(Number(e.target.value))}
-              className="mt-1.5 h-2 w-full rounded-lg bg-slate-200 dark:bg-slate-800"
+              className="mt-1.5 w-full"
             />
           </div>
 
@@ -165,8 +165,8 @@ Data: ${new Date().toLocaleDateString('it-IT')}
                     onClick={() => setAliquota(val)}
                     className={`flex-1 rounded-lg py-1.5 text-xs font-bold transition ${
                       aliquota === val
-                        ? 'bg-indigo-600 text-white'
-                        : 'border border-slate-200 bg-slate-50 text-slate-700 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-300'
+                        ? 'bg-[var(--accent)] text-[var(--accent-ink)]'
+                        : 'border border-slate-200 bg-slate-50 text-slate-700 dark:border-slate-700 bg-[var(--surface-subtle)] text-[var(--ink-secondary)]'
                     }`}
                   >
                     {val}%
@@ -235,7 +235,7 @@ Data: ${new Date().toLocaleDateString('it-IT')}
               max={52}
               value={workingWeeks}
               onChange={(e) => setWorkingWeeks(Number(e.target.value))}
-              className="mt-1 h-2 w-full rounded-lg bg-slate-200 dark:bg-slate-800"
+              className="mt-1 w-full"
             />
           </div>
 
@@ -253,23 +253,23 @@ Data: ${new Date().toLocaleDateString('it-IT')}
               max={95}
               value={billableRatio}
               onChange={(e) => setBillableRatio(Number(e.target.value))}
-              className="mt-1 h-2 w-full rounded-lg bg-slate-200 dark:bg-slate-800"
+              className="mt-1 w-full"
             />
           </div>
         </div>
 
         <div className="space-y-4 lg:col-span-7">
-          <div className="rounded-2xl bg-gradient-to-br from-indigo-600 to-violet-600 p-6 text-white shadow-lg">
-            <p className="text-xs font-semibold uppercase tracking-wider text-indigo-100">
+          <div className="rf-panel border-t-[3px] border-t-[var(--signal)] p-6">
+            <p className="text-xs font-semibold uppercase tracking-wider text-[var(--ink-secondary)]">
               Tariffa Oraria Consigliata (+15% margine)
             </p>
             <div className="mt-1 flex items-baseline gap-2 tabular-nums">
               <span className="text-4xl font-extrabold sm:text-5xl">
                 {formatMoney(forfettario.recommendedHourly, 'EUR')}
               </span>
-              <span className="text-lg text-indigo-100">/ ora</span>
+              <span className="text-lg text-[var(--ink-secondary)]">/ ora</span>
             </div>
-            <p className="mt-1 text-sm text-indigo-100">
+            <p className="mt-1 text-sm text-[var(--ink-secondary)]">
               Tariffa giornaliera (8h): <strong>{formatMoney(forfettario.dayRate, 'EUR')}</strong> ·
               Break-even: {formatMoney(forfettario.breakEvenHourly, 'EUR')}/ora · RAL dipendente
               equiv.: ~<strong>{formatMoney(forfettario.equivalentEmployeeRal, 'EUR')}</strong>
@@ -287,7 +287,7 @@ Data: ${new Date().toLocaleDateString('it-IT')}
           <div className="grid gap-3 sm:grid-cols-3">
             <div className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
               <div className="text-xs text-slate-500">Fatturato Lordo / anno</div>
-              <div className="mt-1 text-2xl font-extrabold tabular-nums text-slate-900 dark:text-white">
+              <div className="mt-1 text-2xl font-extrabold tabular-nums text-[var(--ink)]">
                 {formatMoney(forfettario.grossNeeded, 'EUR')}
               </div>
               <div className="text-[11px] text-slate-400">
@@ -305,7 +305,7 @@ Data: ${new Date().toLocaleDateString('it-IT')}
             </div>
             <div className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
               <div className="text-xs text-slate-500">Accantonamento Mensile</div>
-              <div className="mt-1 text-2xl font-extrabold tabular-nums text-indigo-600 dark:text-indigo-400">
+              <div className="mt-1 text-2xl font-extrabold tabular-nums text-[var(--signal)] dark:text-[var(--signal)]">
                 {formatMoney((forfettario.inps + forfettario.imposta) / 12, 'EUR')}
               </div>
               <div className="text-[11px] text-slate-400">
@@ -315,11 +315,11 @@ Data: ${new Date().toLocaleDateString('it-IT')}
           </div>
 
           <div className="rounded-2xl border border-slate-200 bg-white p-4 text-xs dark:border-slate-800 dark:bg-slate-900">
-            <div className="flex items-center gap-1.5 font-bold text-slate-900 dark:text-white">
-              <Calendar className="h-4 w-4 text-indigo-600 dark:text-indigo-400" />
+            <div className="flex items-center gap-1.5 font-bold text-[var(--ink)]">
+              <Calendar className="h-4 w-4 text-[var(--signal)] dark:text-[var(--signal)]" />
               Scadenze Chiave da Ricordare (Acconti &amp; Saldo)
             </div>
-            <p className="mt-1.5 leading-relaxed text-slate-600 dark:text-slate-300">
+            <p className="mt-1.5 leading-relaxed text-[var(--ink-secondary)]">
               Accantona subito <strong>{forfettario.effectiveTaxPct.toFixed(0)}%</strong> di ogni
               fattura incassata su un conto separato per coprire serenamente{' '}
               <strong>saldo + primo acconto (giugno)</strong> e{' '}
@@ -327,7 +327,7 @@ Data: ${new Date().toLocaleDateString('it-IT')}
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-indigo-200 bg-indigo-50/70 p-4 dark:border-indigo-500/30 dark:bg-indigo-950/30">
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[var(--signal-rule)] bg-[var(--signal-soft)] p-4 dark:border-[var(--signal)]/30 dark:bg-[var(--signal-soft)]">
             <div className="text-xs text-slate-700 dark:text-slate-200">
               <strong>Vuoi chiudere clienti a tariffe più alte?</strong> Scarica il kit completo di
               preventivi, contratti e script email (in inglese).
@@ -335,7 +335,7 @@ Data: ${new Date().toLocaleDateString('it-IT')}
             <button
               type="button"
               onClick={onOpenProModal}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 px-3.5 py-2 text-xs font-bold text-white transition hover:bg-indigo-500"
+              className="inline-flex items-center gap-1.5 rounded-xl rf-btn-primary px-3.5 py-2 text-xs font-semibold transition hover:bg-[var(--accent-hover)]"
             >
               <Sparkles className="h-3.5 w-3.5" />
               Scopri Pro Kit

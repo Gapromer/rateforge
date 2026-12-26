@@ -21,12 +21,12 @@ const GUIDE_LINKS: { slug: GuideSlug; label: string }[] = [
 
 export const GuidePage: React.FC<GuidePageProps> = ({ slug, onNavigate, onOpenProModal }) => {
   return (
-    <article className="mx-auto max-w-4xl space-y-8 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-10 dark:border-slate-800 dark:bg-slate-900">
+    <article className="mx-auto max-w-4xl space-y-8 rounded-3xl border border-slate-200 rf-panel p-6 sm:p-10 dark:border-slate-800 dark:bg-slate-900">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <button
           type="button"
           onClick={() => onNavigate('/')}
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-indigo-600 hover:underline dark:text-indigo-400"
+          className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--signal)] hover:underline dark:text-[var(--signal)]"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
           Back to Interactive Calculator
@@ -40,8 +40,8 @@ export const GuidePage: React.FC<GuidePageProps> = ({ slug, onNavigate, onOpenPr
               onClick={() => onNavigate(`${g.slug}/`)}
               className={`rounded-lg px-2.5 py-1 text-[11px] font-semibold transition ${
                 slug === g.slug
-                  ? 'bg-indigo-600 text-white'
-                  : 'border border-slate-200 text-slate-600 hover:border-indigo-400 dark:border-slate-700 dark:text-slate-300'
+                  ? 'bg-[var(--accent)] text-[var(--accent-ink)]'
+                  : 'border border-slate-200 text-slate-600 hover:border-[var(--ink)] dark:border-slate-700 dark:text-slate-300'
               }`}
             >
               {g.label}
@@ -53,20 +53,20 @@ export const GuidePage: React.FC<GuidePageProps> = ({ slug, onNavigate, onOpenPr
       {slug === '/guides/freelance-project-quote-guide' && (
         <>
           <header className="space-y-3 border-b border-slate-200 pb-6 dark:border-slate-800">
-            <span className="inline-flex rounded-full bg-indigo-50 px-3 py-1 text-xs font-semibold text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300">
+            <span className="inline-flex rounded-full bg-[var(--surface-subtle)] px-3 py-1 text-xs font-semibold text-[var(--signal)] dark:bg-[var(--surface-subtle)]0/15 dark:text-[var(--signal)]">
               Pricing Playbook · Fixed-Price Projects
             </span>
-            <h1 className="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl dark:text-white">
+            <h1 className="text-3xl font-extrabold tracking-tight text-[var(--ink)] sm:text-4xl">
               How to Price a Fixed-Fee Freelance Project (Without Losing Margin)
             </h1>
-            <p className="text-base leading-relaxed text-slate-600 dark:text-slate-300">
+            <p className="text-base leading-relaxed text-[var(--ink-secondary)]">
               Use risk buffers, rush multipliers, revision caps, and 3-tier anchor options so fixed
               quotes pay you more than hourly billing—never less.
             </p>
           </header>
 
-          <section className="space-y-3 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
-            <h2 className="text-xl font-bold text-slate-900 dark:text-white">
+          <section className="space-y-3 text-sm leading-relaxed text-[var(--ink-secondary)]">
+            <h2 className="text-xl font-bold text-[var(--ink)]">
               The 4 Rules of Profitable Fixed-Price Quotes
             </h2>
             <ul className="space-y-2.5">
@@ -84,8 +84,8 @@ export const GuidePage: React.FC<GuidePageProps> = ({ slug, onNavigate, onOpenPr
             </ul>
           </section>
 
-          <section className="space-y-3 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
-            <h2 className="text-xl font-bold text-slate-900 dark:text-white">
+          <section className="space-y-3 text-sm leading-relaxed text-[var(--ink-secondary)]">
+            <h2 className="text-xl font-bold text-[var(--ink)]">
               Why 3-Tier Anchor Pricing Raises Deal Size
             </h2>
             <p>
@@ -97,7 +97,7 @@ export const GuidePage: React.FC<GuidePageProps> = ({ slug, onNavigate, onOpenPr
             <button
               type="button"
               onClick={() => onNavigate('/calculators/project-quote/')}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 px-4 py-2 text-xs font-bold text-white transition hover:bg-indigo-500"
+              className="inline-flex items-center gap-1.5 rounded-xl rf-btn-primary px-4 py-2 text-xs font-semibold transition hover:bg-[var(--accent-hover)]"
             >
               Open Project Quote Builder
               <ArrowRight className="h-3.5 w-3.5" />
@@ -112,17 +112,17 @@ export const GuidePage: React.FC<GuidePageProps> = ({ slug, onNavigate, onOpenPr
             <span className="inline-flex rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300">
               Recurring Revenue · Retainer Playbook
             </span>
-            <h1 className="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl dark:text-white">
+            <h1 className="text-3xl font-extrabold tracking-tight text-[var(--ink)] sm:text-4xl">
               How to Structure &amp; Price Monthly Freelance Retainers
             </h1>
-            <p className="text-base leading-relaxed text-slate-600 dark:text-slate-300">
+            <p className="text-base leading-relaxed text-[var(--ink-secondary)]">
               Turn one-off project clients into predictable monthly cash flow without burning out
               on unlimited revisions or runaway rollover hours.
             </p>
           </header>
 
-          <section className="space-y-3 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
-            <h2 className="text-xl font-bold text-slate-900 dark:text-white">
+          <section className="space-y-3 text-sm leading-relaxed text-[var(--ink-secondary)]">
+            <h2 className="text-xl font-bold text-[var(--ink)]">
               Core Retainer Terms Every Freelancer Needs
             </h2>
             <ul className="space-y-2.5">
@@ -153,20 +153,20 @@ export const GuidePage: React.FC<GuidePageProps> = ({ slug, onNavigate, onOpenPr
       {slug === '/guides/how-to-calculate-freelance-rate' && (
         <>
           <header className="space-y-3 border-b border-slate-200 pb-6 dark:border-slate-800">
-            <span className="inline-flex rounded-full bg-indigo-50 px-3 py-1 text-xs font-semibold text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300">
+            <span className="inline-flex rounded-full bg-[var(--surface-subtle)] px-3 py-1 text-xs font-semibold text-[var(--signal)] dark:bg-[var(--surface-subtle)]0/15 dark:text-[var(--signal)]">
               Complete Pricing Guide · Updated 2026
             </span>
-            <h1 className="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl dark:text-white">
+            <h1 className="text-3xl font-extrabold tracking-tight text-[var(--ink)] sm:text-4xl">
               How to Calculate Your Freelance Rate (Without Undercharging)
             </h1>
-            <p className="text-base leading-relaxed text-slate-600 dark:text-slate-300">
+            <p className="text-base leading-relaxed text-[var(--ink-secondary)]">
               A step-by-step formula, worked $85,000 example, benchmark table by role, and practical
               rules for fixed-price quotes and monthly retainers.
             </p>
           </header>
 
-          <section className="space-y-3 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
-            <h2 className="text-xl font-bold text-slate-900 dark:text-white">
+          <section className="space-y-3 text-sm leading-relaxed text-[var(--ink-secondary)]">
+            <h2 className="text-xl font-bold text-[var(--ink)]">
               1. The #1 Mistake: Dividing Your Target Salary by 2,080
             </h2>
             <p>
@@ -185,11 +185,11 @@ export const GuidePage: React.FC<GuidePageProps> = ({ slug, onNavigate, onOpenPr
             </div>
           </section>
 
-          <section className="space-y-3 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
-            <h2 className="text-xl font-bold text-slate-900 dark:text-white">
+          <section className="space-y-3 text-sm leading-relaxed text-[var(--ink-secondary)]">
+            <h2 className="text-xl font-bold text-[var(--ink)]">
               2. Worked Example: Earning $85,000 Net Take-Home
             </h2>
-            <div className="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800">
+            <div className="overflow-x-auto rounded-2xl border border-[var(--rule)]">
               <table className="w-full text-left text-xs sm:text-sm">
                 <thead className="bg-slate-50 text-slate-600 dark:bg-slate-800/70 dark:text-slate-300">
                   <tr>
@@ -229,7 +229,7 @@ export const GuidePage: React.FC<GuidePageProps> = ({ slug, onNavigate, onOpenPr
                     <td className="px-4 py-2.5 text-slate-500">$127,656 ÷ 1,196</td>
                     <td className="px-4 py-2.5 text-right font-semibold">$107/hr</td>
                   </tr>
-                  <tr className="bg-indigo-50/70 font-bold text-indigo-900 dark:bg-indigo-950/40 dark:text-indigo-200">
+                  <tr className="bg-[var(--signal-soft)] font-bold text-[var(--ink)] dark:bg-[var(--signal-soft)] dark:text-[var(--ink)]">
                     <td className="px-4 py-2.5">Recommended Rate (+15% buffer)</td>
                     <td className="px-4 py-2.5 font-normal">Rounded for proposals</td>
                     <td className="px-4 py-2.5 text-right">$125/hr ($1,000/day)</td>
@@ -237,7 +237,7 @@ export const GuidePage: React.FC<GuidePageProps> = ({ slug, onNavigate, onOpenPr
                 </tbody>
               </table>
             </div>
-            <p className="text-xs text-slate-500 dark:text-slate-400">
+            <p className="text-xs text-[var(--ink-muted)]">
               Compare that with the naive salary calculation ($85,000 ÷ 2,080 = $41/hr): someone
               charging $41/hr works nearly <strong>3× harder</strong> to keep the same money.
             </p>
@@ -245,9 +245,9 @@ export const GuidePage: React.FC<GuidePageProps> = ({ slug, onNavigate, onOpenPr
         </>
       )}
 
-      <section className="space-y-3 rounded-2xl border border-indigo-200 bg-indigo-50/70 p-5 dark:border-indigo-500/30 dark:bg-indigo-950/30">
-        <div className="flex items-center gap-2 font-bold text-slate-900 dark:text-white">
-          <Calculator className="h-5 w-5 text-indigo-600 dark:text-indigo-400" />
+      <section className="space-y-3 rounded-2xl border border-[var(--signal-rule)] bg-[var(--signal-soft)] p-5 dark:border-[var(--signal)]/30 dark:bg-[var(--signal-soft)]">
+        <div className="flex items-center gap-2 font-bold text-[var(--ink)]">
+          <Calculator className="h-5 w-5 text-[var(--signal)] dark:text-[var(--signal)]" />
           Try a Pre-Loaded Calculator for Your Role
         </div>
         <div className="flex flex-wrap gap-2">
@@ -259,7 +259,7 @@ export const GuidePage: React.FC<GuidePageProps> = ({ slug, onNavigate, onOpenPr
                 e.preventDefault();
                 onNavigate(`${page.slug}/`);
               }}
-              className="rounded-lg border border-indigo-200 bg-white px-3 py-1.5 text-xs font-semibold text-indigo-700 transition hover:bg-indigo-600 hover:text-white dark:border-indigo-500/40 dark:bg-slate-900 dark:text-indigo-300"
+              className="rounded-lg border border-[var(--signal-rule)] bg-white px-3 py-1.5 text-xs font-semibold text-[var(--signal)] transition hover:bg-[var(--accent)] hover:text-[var(--accent-ink)] dark:border-[var(--signal)]/40 dark:bg-slate-900 dark:text-[var(--signal)]"
             >
               {page.h1.replace(' Calculator', '').replace('Freelance ', '')}
             </a>
@@ -272,7 +272,7 @@ export const GuidePage: React.FC<GuidePageProps> = ({ slug, onNavigate, onOpenPr
           <a
             href="/downloads/rateforge-free-quote-checklist.md"
             download
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 hover:text-indigo-600 dark:text-slate-300 dark:hover:text-indigo-400"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 hover:text-[var(--ink)] dark:text-slate-300 dark:hover:text-[var(--ink)]"
           >
             Free quote checklist (.md)
             <ArrowRight className="h-3.5 w-3.5" />
@@ -280,7 +280,7 @@ export const GuidePage: React.FC<GuidePageProps> = ({ slug, onNavigate, onOpenPr
           <a
             href="/downloads/rateforge-retainer-clause-cheatsheet.md"
             download
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 hover:text-indigo-600 dark:text-slate-300 dark:hover:text-indigo-400"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 hover:text-[var(--ink)] dark:text-slate-300 dark:hover:text-[var(--ink)]"
           >
             Free retainer clauses (.md)
             <ArrowRight className="h-3.5 w-3.5" />
@@ -289,7 +289,7 @@ export const GuidePage: React.FC<GuidePageProps> = ({ slug, onNavigate, onOpenPr
         <button
           type="button"
           onClick={onOpenProModal}
-          className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 px-4 py-2 text-xs font-bold text-white transition hover:bg-indigo-500"
+          className="inline-flex items-center gap-1.5 rounded-xl rf-btn-primary px-4 py-2 text-xs font-semibold transition hover:bg-[var(--accent-hover)]"
         >
           <Sparkles className="h-3.5 w-3.5" />
           Get the Pro Proposal &amp; SOW Kit

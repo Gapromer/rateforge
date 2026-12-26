@@ -4,10 +4,8 @@ import {
   Copy,
   Download,
   FileSpreadsheet,
-  Layers,
   Plus,
   Printer,
-  Sparkles,
   Trash2,
 } from 'lucide-react';
 import { formatMoney, type CurrencyCode } from '../config/site';
@@ -35,9 +33,9 @@ interface QuoteBuilderProps {
 }
 
 const RUSH_OPTIONS = [
-  { label: 'Standard (1×)', value: 1 },
-  { label: 'Expedited (1.25×)', value: 1.25 },
-  { label: 'Urgent (1.5×)', value: 1.5 },
+  { label: 'Standard 1×', value: 1 },
+  { label: 'Expedited 1.25×', value: 1.25 },
+  { label: 'Urgent 1.5×', value: 1.5 },
 ];
 
 export const QuoteBuilder: React.FC<QuoteBuilderProps> = ({
@@ -59,13 +57,12 @@ export const QuoteBuilder: React.FC<QuoteBuilderProps> = ({
   };
 
   const addItem = () => {
-    const newItem: QuoteLineItem = {
-      id: `item-${Date.now()}`,
-      title: 'New deliverable / milestone',
-      hours: 8,
-      rateOverride: null,
-    };
-    onChange({ items: [...inputs.items, newItem] });
+    onChange({
+      items: [
+        ...inputs.items,
+        { id: `item-${Date.now()}`, title: 'New deliverable', hours: 8, rateOverride: null },
+      ],
+    });
   };
 
   const removeItem = (id: string) => {
@@ -77,51 +74,51 @@ export const QuoteBuilder: React.FC<QuoteBuilderProps> = ({
     const emailText = generateQuoteEmail(inputs, results, currency, showThreeTiers);
     try {
       await navigator.clipboard.writeText(emailText);
-      onNotify('Client proposal email copied!');
+      onNotify('Client proposal email copied');
     } catch {
       window.prompt('Copy client proposal email:', emailText);
     }
   };
 
   return (
-    <div className="grid gap-6 lg:grid-cols-12">
-      {/* Editor */}
-      <div className="no-print space-y-5 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6 lg:col-span-7 dark:border-slate-800 dark:bg-slate-900">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <h2 className="text-base font-bold text-slate-900 dark:text-white">
-            Project Scope &amp; Line Items
-          </h2>
+    <div className="rf-enter grid gap-5 lg:grid-cols-12">
+      {/* Scope Editor */}
+      <div className="no-print rf-panel space-y-5 p-5 sm:p-6 lg:col-span-7">
+        <div
+          className="flex flex-wrap items-center justify-between gap-2 border-b pb-3.5"
+          style={{ borderColor: 'var(--rule)' }}
+        >
+          <div>
+            <p className="rf-eyebrow">Scope Ledger</p>
+            <h2 className="mt-0.5 text-[15px] font-semibold text-[var(--ink)]">
+              Deliverables &amp; Risk Terms
+            </h2>
+          </div>
           <button
             type="button"
             onClick={addItem}
-            className="inline-flex items-center gap-1 rounded-lg bg-indigo-50 px-3 py-1.5 text-xs font-semibold text-indigo-700 transition hover:bg-indigo-100 dark:bg-indigo-500/15 dark:text-indigo-300 dark:hover:bg-indigo-500/25"
+            className="rf-btn-ghost inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-semibold text-[var(--ink)]"
           >
             <Plus className="h-3.5 w-3.5" />
-            Add Item
+            Add Line
           </button>
         </div>
 
         <div className="grid gap-3 sm:grid-cols-2">
           <div>
-            <label
-              htmlFor="quote-client-name"
-              className="mb-1 block text-xs font-medium text-slate-500 dark:text-slate-400"
-            >
-              Client Name
+            <label htmlFor="quote-client-name" className="rf-eyebrow mb-1 block">
+              Client
             </label>
             <input
               id="quote-client-name"
               type="text"
               value={inputs.clientName}
               onChange={(e) => onChange({ clientName: e.target.value })}
-              className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-900 focus:border-indigo-500 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-white"
+              className="rf-control w-full px-3 py-2 text-sm"
             />
           </div>
           <div>
-            <label
-              htmlFor="quote-project-title"
-              className="mb-1 block text-xs font-medium text-slate-500 dark:text-slate-400"
-            >
+            <label htmlFor="quote-project-title" className="rf-eyebrow mb-1 block">
               Project Title
             </label>
             <input
@@ -129,23 +126,24 @@ export const QuoteBuilder: React.FC<QuoteBuilderProps> = ({
               type="text"
               value={inputs.projectTitle}
               onChange={(e) => onChange({ projectTitle: e.target.value })}
-              className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-900 focus:border-indigo-500 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-white"
+              className="rf-control w-full px-3 py-2 text-sm"
             />
           </div>
         </div>
 
-        <div className="space-y-2.5">
+        <div className="divide-y rounded-[9px] border" style={{ borderColor: 'var(--rule)' }}>
           {inputs.items.map((item) => (
             <div
               key={item.id}
-              className="grid items-center gap-2 rounded-xl border border-slate-200 bg-slate-50/70 p-3 sm:grid-cols-12 dark:border-slate-800 dark:bg-slate-950/60"
+              className="grid items-center gap-2 p-2.5 sm:grid-cols-12"
+              style={{ borderColor: 'var(--rule)' }}
             >
               <input
                 type="text"
                 value={item.title}
                 onChange={(e) => updateItem(item.id, { title: e.target.value })}
                 aria-label="Deliverable title"
-                className="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-sm text-slate-900 sm:col-span-6 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
+                className="rf-control px-2.5 py-1.5 text-sm sm:col-span-6"
               />
               <div className="flex items-center gap-1 sm:col-span-2">
                 <input
@@ -155,9 +153,9 @@ export const QuoteBuilder: React.FC<QuoteBuilderProps> = ({
                   value={item.hours}
                   onChange={(e) => updateItem(item.id, { hours: Number(e.target.value) })}
                   aria-label="Estimated hours"
-                  className="w-full rounded-lg border border-slate-200 bg-white px-2 py-1.5 text-right text-sm tabular-nums text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
+                  className="rf-control rf-mono w-full px-2 py-1.5 text-right text-xs"
                 />
-                <span className="text-xs text-slate-400">h</span>
+                <span className="rf-mono text-[11px] text-[var(--ink-muted)]">h</span>
               </div>
               <div className="flex items-center gap-1 sm:col-span-3">
                 <input
@@ -171,9 +169,9 @@ export const QuoteBuilder: React.FC<QuoteBuilderProps> = ({
                     })
                   }
                   aria-label="Rate override"
-                  className="w-full rounded-lg border border-slate-200 bg-white px-2 py-1.5 text-right text-sm tabular-nums text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
+                  className="rf-control rf-mono w-full px-2 py-1.5 text-right text-xs"
                 />
-                <span className="text-xs text-slate-400">/h</span>
+                <span className="rf-mono text-[11px] text-[var(--ink-muted)]">/h</span>
               </div>
               <div className="flex justify-end sm:col-span-1">
                 <button
@@ -182,23 +180,22 @@ export const QuoteBuilder: React.FC<QuoteBuilderProps> = ({
                   disabled={inputs.items.length <= 1}
                   title="Remove item"
                   aria-label="Remove item"
-                  className="rounded-lg p-1.5 text-slate-400 transition hover:bg-rose-50 hover:text-rose-600 disabled:opacity-30 dark:hover:bg-rose-500/15"
+                  className="rounded-[5px] p-1.5 text-[var(--ink-muted)] transition hover:text-[var(--danger)] disabled:opacity-30"
                 >
-                  <Trash2 className="h-4 w-4" />
+                  <Trash2 className="h-3.5 w-3.5" />
                 </button>
               </div>
             </div>
           ))}
         </div>
 
-        {/* Multipliers & Terms */}
-        <div className="grid gap-4 border-t border-slate-100 pt-4 sm:grid-cols-2 dark:border-slate-800">
+        <div
+          className="grid gap-4 border-t pt-4 sm:grid-cols-2"
+          style={{ borderColor: 'var(--rule)' }}
+        >
           <div>
-            <label
-              htmlFor="quote-default-rate"
-              className="mb-1 block text-xs font-medium text-slate-500 dark:text-slate-400"
-            >
-              Default Hourly Rate ({currency})
+            <label htmlFor="quote-default-rate" className="rf-eyebrow mb-1 block">
+              Base Rate ({currency}/hr)
             </label>
             <input
               id="quote-default-rate"
@@ -206,15 +203,12 @@ export const QuoteBuilder: React.FC<QuoteBuilderProps> = ({
               min={1}
               value={inputs.defaultHourlyRate}
               onChange={(e) => onChange({ defaultHourlyRate: Number(e.target.value) })}
-              className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-sm font-semibold tabular-nums text-slate-900 dark:border-slate-700 dark:bg-slate-950 dark:text-white"
+              className="rf-control rf-mono w-full px-3 py-2 text-sm font-semibold"
             />
           </div>
           <div>
-            <label
-              htmlFor="quote-risk-buffer"
-              className="mb-1 block text-xs font-medium text-slate-500 dark:text-slate-400"
-            >
-              Complexity / Risk Buffer ({inputs.complexityBufferPercent}%)
+            <label htmlFor="quote-risk-buffer" className="rf-eyebrow mb-1 block">
+              Risk Buffer ({inputs.complexityBufferPercent}%)
             </label>
             <input
               id="quote-risk-buffer"
@@ -223,40 +217,36 @@ export const QuoteBuilder: React.FC<QuoteBuilderProps> = ({
               max={50}
               value={inputs.complexityBufferPercent}
               onChange={(e) => onChange({ complexityBufferPercent: Number(e.target.value) })}
-              className="mt-2.5 h-2 w-full rounded-lg bg-slate-200 dark:bg-slate-800"
+              className="mt-3 w-full"
             />
           </div>
         </div>
 
-        <div className="space-y-2">
-          <span className="block text-xs font-medium text-slate-500 dark:text-slate-400">
-            Timeline / Rush Multiplier
-          </span>
-          <div className="flex flex-wrap gap-2">
-            {RUSH_OPTIONS.map((opt) => (
-              <button
-                key={opt.value}
-                type="button"
-                aria-pressed={inputs.rushMultiplier === opt.value}
-                onClick={() => onChange({ rushMultiplier: opt.value })}
-                className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
-                  inputs.rushMultiplier === opt.value
-                    ? 'bg-indigo-600 text-white shadow-sm'
-                    : 'border border-slate-200 bg-slate-50 text-slate-700 hover:border-indigo-400 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-300'
-                }`}
-              >
-                {opt.label}
-              </button>
-            ))}
+        <div className="space-y-1.5">
+          <span className="rf-eyebrow block">Turnaround Multiplier</span>
+          <div className="flex flex-wrap gap-1.5">
+            {RUSH_OPTIONS.map((opt) => {
+              const active = inputs.rushMultiplier === opt.value;
+              return (
+                <button
+                  key={opt.value}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => onChange({ rushMultiplier: opt.value })}
+                  className={`px-3 py-1.5 text-xs font-semibold ${
+                    active ? 'rf-btn-primary' : 'rf-btn-ghost'
+                  }`}
+                >
+                  {opt.label}
+                </button>
+              );
+            })}
           </div>
         </div>
 
-        <div className="grid gap-4 sm:grid-cols-3">
+        <div className="grid gap-3 sm:grid-cols-3">
           <div>
-            <label
-              htmlFor="quote-discount"
-              className="mb-1 block text-xs font-medium text-slate-500 dark:text-slate-400"
-            >
+            <label htmlFor="quote-discount" className="rf-eyebrow mb-1 block">
               Discount (%)
             </label>
             <input
@@ -266,15 +256,12 @@ export const QuoteBuilder: React.FC<QuoteBuilderProps> = ({
               max={50}
               value={inputs.discountPercent}
               onChange={(e) => onChange({ discountPercent: Number(e.target.value) })}
-              className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-sm tabular-nums text-slate-900 dark:border-slate-700 dark:bg-slate-950 dark:text-white"
+              className="rf-control rf-mono w-full px-3 py-1.5 text-sm"
             />
           </div>
           <div>
-            <label
-              htmlFor="quote-deposit"
-              className="mb-1 block text-xs font-medium text-slate-500 dark:text-slate-400"
-            >
-              Upfront Deposit (%)
+            <label htmlFor="quote-deposit" className="rf-eyebrow mb-1 block">
+              Deposit (%)
             </label>
             <input
               id="quote-deposit"
@@ -283,15 +270,12 @@ export const QuoteBuilder: React.FC<QuoteBuilderProps> = ({
               max={100}
               value={inputs.depositPercent}
               onChange={(e) => onChange({ depositPercent: Number(e.target.value) })}
-              className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-sm tabular-nums text-slate-900 dark:border-slate-700 dark:bg-slate-950 dark:text-white"
+              className="rf-control rf-mono w-full px-3 py-1.5 text-sm"
             />
           </div>
           <div>
-            <label
-              htmlFor="quote-validity"
-              className="mb-1 block text-xs font-medium text-slate-500 dark:text-slate-400"
-            >
-              Quote Validity (days)
+            <label htmlFor="quote-validity" className="rf-eyebrow mb-1 block">
+              Valid (Days)
             </label>
             <input
               id="quote-validity"
@@ -300,106 +284,108 @@ export const QuoteBuilder: React.FC<QuoteBuilderProps> = ({
               max={90}
               value={inputs.validDays}
               onChange={(e) => onChange({ validDays: Number(e.target.value) })}
-              className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-sm tabular-nums text-slate-900 dark:border-slate-700 dark:bg-slate-950 dark:text-white"
+              className="rf-control rf-mono w-full px-3 py-1.5 text-sm"
             />
           </div>
         </div>
       </div>
 
-      {/* Printable Preview */}
-      <div className="print-card space-y-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm lg:col-span-5 dark:border-slate-800 dark:bg-slate-900">
-        <div className="flex items-start justify-between gap-2 border-b border-slate-100 pb-4 dark:border-slate-800">
+      {/* Estimate Sheet */}
+      <div
+        className="print-card rf-panel space-y-4 p-6 lg:col-span-5"
+        style={{ borderTop: '3px solid var(--ink)' }}
+      >
+        <div
+          className="flex items-start justify-between gap-2 border-b pb-4"
+          style={{ borderColor: 'var(--rule)' }}
+        >
           <div>
-            <p className="text-[11px] font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
-              Client Estimate Preview
-            </p>
-            <h3 className="mt-1 text-lg font-bold text-slate-900 dark:text-white">
+            <p className="rf-eyebrow">Estimate Preview</p>
+            <h3 className="mt-1 text-lg font-semibold leading-snug text-[var(--ink)]">
               {inputs.projectTitle || 'Untitled Project'}
             </h3>
-            <p className="text-xs text-slate-500 dark:text-slate-400">
-              For {inputs.clientName || 'Client'} · Valid {inputs.validDays} days
+            <p className="mt-0.5 text-xs text-[var(--ink-muted)]">
+              For {inputs.clientName || 'Client'} · Valid {inputs.validDays}d
             </p>
           </div>
-          <span className="rounded-lg bg-slate-100 px-2.5 py-1 text-xs font-semibold tabular-nums text-slate-700 dark:bg-slate-800 dark:text-slate-300">
-            {results.totalHours}h est.
+          <span className="rf-mono rounded-[4px] border px-2 py-0.5 text-[11px]" style={{ borderColor: 'var(--rule-strong)' }}>
+            {results.totalHours}h
           </span>
         </div>
 
-        {/* Toggle Single vs 3-Tier Anchor */}
-        <div className="no-print flex items-center justify-between gap-2 rounded-xl bg-slate-50 p-1.5 dark:bg-slate-950/70">
+        {/* Single vs 3-Tier Switch */}
+        <div className="no-print grid grid-cols-2 gap-1 rounded-[7px] p-1" style={{ backgroundColor: 'var(--surface-subtle)' }}>
           <button
             type="button"
             onClick={() => setShowThreeTiers(false)}
-            className={`flex-1 rounded-lg px-2.5 py-1.5 text-[11px] font-semibold transition ${
-              !showThreeTiers
-                ? 'bg-white text-slate-900 shadow-sm dark:bg-slate-800 dark:text-white'
-                : 'text-slate-500 hover:text-slate-800 dark:text-slate-400'
-            }`}
+            className="rounded-[5px] py-1.5 text-[11px] font-semibold transition"
+            style={{
+              backgroundColor: !showThreeTiers ? 'var(--surface)' : 'transparent',
+              color: !showThreeTiers ? 'var(--ink)' : 'var(--ink-muted)',
+              border: !showThreeTiers ? '1px solid var(--rule)' : '1px solid transparent',
+            }}
           >
             Single Quote
           </button>
           <button
             type="button"
             onClick={() => setShowThreeTiers(true)}
-            className={`inline-flex flex-1 items-center justify-center gap-1 rounded-lg px-2.5 py-1.5 text-[11px] font-semibold transition ${
-              showThreeTiers
-                ? 'bg-white text-indigo-700 shadow-sm dark:bg-indigo-600 dark:text-white'
-                : 'text-slate-500 hover:text-slate-800 dark:text-slate-400'
-            }`}
+            className="rounded-[5px] py-1.5 text-[11px] font-semibold transition"
+            style={{
+              backgroundColor: showThreeTiers ? 'var(--surface)' : 'transparent',
+              color: showThreeTiers ? 'var(--signal)' : 'var(--ink-muted)',
+              border: showThreeTiers ? '1px solid var(--signal-rule)' : '1px solid transparent',
+            }}
           >
-            <Layers className="h-3 w-3" />
-            3-Tier Anchor Options
+            3-Tier Anchor
           </button>
         </div>
 
         {showThreeTiers ? (
-          <div className="space-y-2.5">
+          <div className="space-y-2">
             {anchorOptions.map((opt) => (
               <div
                 key={opt.id}
-                className={`rounded-xl border p-3 ${
-                  opt.id === 'recommended'
-                    ? 'border-indigo-500 bg-indigo-50/70 dark:border-indigo-500/60 dark:bg-indigo-950/35'
-                    : 'border-slate-200 bg-slate-50/60 dark:border-slate-800 dark:bg-slate-950/50'
-                }`}
+                className="rounded-[9px] border p-3.5"
+                style={{
+                  borderColor: opt.id === 'recommended' ? 'var(--signal)' : 'var(--rule)',
+                  backgroundColor: opt.id === 'recommended' ? 'var(--signal-soft)' : 'var(--surface-subtle)',
+                }}
               >
                 <div className="flex items-baseline justify-between gap-2">
                   <div>
-                    <span className="text-sm font-bold text-slate-900 dark:text-white">
-                      {opt.name}
-                    </span>{' '}
-                    <span className="rounded-full bg-white/80 px-2 py-0.5 text-[10px] font-bold text-indigo-700 dark:bg-slate-800 dark:text-indigo-300">
+                    <span className="text-sm font-semibold text-[var(--ink)]">{opt.name}</span>
+                    <span className="rf-mono ml-2 text-[10px] uppercase text-[var(--ink-muted)]">
                       {opt.tag}
                     </span>
                   </div>
-                  <span className="text-lg font-extrabold tabular-nums text-indigo-700 dark:text-indigo-300">
+                  <span
+                    className="rf-mono text-lg font-bold"
+                    style={{ color: opt.id === 'recommended' ? 'var(--signal)' : 'var(--ink)' }}
+                  >
                     {formatMoney(opt.total, currency)}
                   </span>
                 </div>
-                <p className="mt-1 text-[11px] leading-relaxed text-slate-600 dark:text-slate-300">
+                <p className="mt-1 text-[11px] leading-relaxed text-[var(--ink-secondary)]">
                   {opt.summary}
                 </p>
-                <div className="mt-1.5 flex justify-between text-[10px] tabular-nums text-slate-500 dark:text-slate-400">
-                  <span>
-                    Deposit ({inputs.depositPercent}%): {formatMoney(opt.deposit, currency)}
-                  </span>
-                  <span>~{formatMoney(opt.effectiveHourly, currency)}/hr eff.</span>
-                </div>
               </div>
             ))}
           </div>
         ) : (
           <>
-            <div className="space-y-2 text-sm">
+            <div className="space-y-2 text-[13px]">
               {inputs.items.map((item) => {
                 const rate = item.rateOverride ?? inputs.defaultHourlyRate;
                 return (
                   <div key={item.id} className="flex items-baseline justify-between gap-2">
-                    <span className="text-slate-700 dark:text-slate-300">
+                    <span className="text-[var(--ink-secondary)]">
                       {item.title}{' '}
-                      <span className="text-xs text-slate-400">({item.hours}h)</span>
+                      <span className="rf-mono text-[11px] text-[var(--ink-muted)]">
+                        {item.hours}h
+                      </span>
                     </span>
-                    <span className="shrink-0 font-medium tabular-nums text-slate-900 dark:text-white">
+                    <span className="rf-mono shrink-0 font-medium text-[var(--ink)]">
                       {formatMoney(item.hours * rate, currency)}
                     </span>
                   </div>
@@ -407,50 +393,58 @@ export const QuoteBuilder: React.FC<QuoteBuilderProps> = ({
               })}
             </div>
 
-            <div className="space-y-1.5 border-t border-slate-100 pt-3 text-sm tabular-nums dark:border-slate-800">
-              <div className="flex justify-between text-slate-500 dark:text-slate-400">
+            <div
+              className="rf-mono space-y-1.5 border-t pt-3 text-xs"
+              style={{ borderColor: 'var(--rule)' }}
+            >
+              <div className="flex justify-between text-[var(--ink-muted)]">
                 <span>Subtotal</span>
                 <span>{formatMoney(results.subtotal, currency)}</span>
               </div>
-              <div className="flex justify-between text-slate-500 dark:text-slate-400">
+              <div className="flex justify-between text-[var(--ink-muted)]">
                 <span>Risk Buffer ({inputs.complexityBufferPercent}%)</span>
                 <span>+{formatMoney(results.bufferAmount, currency)}</span>
               </div>
               {results.rushAmount > 0 && (
-                <div className="flex justify-between text-amber-600 dark:text-amber-400">
-                  <span>Rush Fee ({inputs.rushMultiplier}×)</span>
+                <div className="flex justify-between" style={{ color: 'var(--warn)' }}>
+                  <span>Rush ({inputs.rushMultiplier}×)</span>
                   <span>+{formatMoney(results.rushAmount, currency)}</span>
                 </div>
               )}
               {results.discountAmount > 0 && (
-                <div className="flex justify-between text-emerald-600 dark:text-emerald-400">
+                <div className="flex justify-between" style={{ color: 'var(--signal)' }}>
                   <span>Discount ({inputs.discountPercent}%)</span>
-                  <span>-{formatMoney(results.discountAmount, currency)}</span>
+                  <span>−{formatMoney(results.discountAmount, currency)}</span>
                 </div>
               )}
-              <div className="flex items-baseline justify-between border-t border-slate-200 pt-3 dark:border-slate-700">
-                <span className="font-bold text-slate-900 dark:text-white">Total Project Fee</span>
-                <span className="text-2xl font-extrabold text-indigo-600 dark:text-indigo-400">
+              <div
+                className="flex items-baseline justify-between border-t pt-3"
+                style={{ borderColor: 'var(--rule-strong)' }}
+              >
+                <span className="font-sans text-sm font-semibold text-[var(--ink)]">
+                  Total Project Fee
+                </span>
+                <span className="text-2xl font-bold" style={{ color: 'var(--signal)' }}>
                   {formatMoney(results.total, currency)}
                 </span>
               </div>
-              <p className="text-right text-[11px] text-slate-500 dark:text-slate-400">
-                Effective rate: {formatMoney(results.effectiveHourlyRate, currency)}/hr
+              <p className="text-right text-[10px] text-[var(--ink-muted)]">
+                {formatMoney(results.effectiveHourlyRate, currency)}/hr effective
               </p>
             </div>
 
-            <div className="grid grid-cols-2 gap-2.5 rounded-xl bg-slate-50 p-3 text-xs tabular-nums dark:bg-slate-950/70">
+            <div className="rf-well rf-mono grid grid-cols-2 gap-3 p-3 text-xs">
               <div>
-                <div className="text-slate-500 dark:text-slate-400">
+                <div className="text-[10px] text-[var(--ink-muted)]">
                   Deposit ({inputs.depositPercent}%)
                 </div>
-                <div className="mt-0.5 text-sm font-bold text-slate-900 dark:text-white">
+                <div className="mt-0.5 text-sm font-bold text-[var(--ink)]">
                   {formatMoney(results.depositAmount, currency)}
                 </div>
               </div>
               <div>
-                <div className="text-slate-500 dark:text-slate-400">Final Balance</div>
-                <div className="mt-0.5 text-sm font-bold text-slate-900 dark:text-white">
+                <div className="text-[10px] text-[var(--ink-muted)]">Final Balance</div>
+                <div className="mt-0.5 text-sm font-bold text-[var(--ink)]">
                   {formatMoney(results.finalBalance, currency)}
                 </div>
               </div>
@@ -458,11 +452,11 @@ export const QuoteBuilder: React.FC<QuoteBuilderProps> = ({
           </>
         )}
 
-        <div className="no-print flex flex-wrap gap-2 pt-1">
+        <div className="no-print flex flex-wrap gap-1.5 pt-1">
           <button
             type="button"
             onClick={handleCopyEmail}
-            className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-indigo-600 px-3 py-2 text-xs font-semibold text-white transition hover:bg-indigo-500"
+            className="rf-btn-primary inline-flex flex-1 items-center justify-center gap-1.5 px-3 py-2 text-xs font-semibold"
           >
             <Copy className="h-3.5 w-3.5" />
             Copy Email
@@ -470,7 +464,7 @@ export const QuoteBuilder: React.FC<QuoteBuilderProps> = ({
           <button
             type="button"
             onClick={() => window.print()}
-            className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-slate-900 px-3 py-2 text-xs font-semibold text-white transition hover:bg-slate-700 dark:bg-slate-700 dark:hover:bg-slate-600"
+            className="rf-btn-ghost inline-flex items-center gap-1 px-2.5 py-2 text-xs font-medium"
           >
             <Printer className="h-3.5 w-3.5" />
             PDF
@@ -484,7 +478,7 @@ export const QuoteBuilder: React.FC<QuoteBuilderProps> = ({
                 'text/markdown;charset=utf-8'
               )
             }
-            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-2 text-xs font-semibold text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"
+            className="rf-btn-ghost inline-flex items-center gap-1 px-2.5 py-2 text-xs font-medium"
           >
             <Download className="h-3.5 w-3.5" />
             MD
@@ -498,7 +492,7 @@ export const QuoteBuilder: React.FC<QuoteBuilderProps> = ({
                 'text/csv;charset=utf-8'
               )
             }
-            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-2 text-xs font-semibold text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"
+            className="rf-btn-ghost inline-flex items-center gap-1 px-2.5 py-2 text-xs font-medium"
           >
             <FileSpreadsheet className="h-3.5 w-3.5" />
             CSV
@@ -508,23 +502,22 @@ export const QuoteBuilder: React.FC<QuoteBuilderProps> = ({
             onClick={() =>
               onSaveSnapshot(`${inputs.projectTitle} · ${formatMoney(results.total, currency)}`)
             }
-            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-2 text-xs font-semibold text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"
+            className="rf-btn-ghost inline-flex items-center gap-1 px-2.5 py-2 text-xs font-medium"
           >
             <BookmarkPlus className="h-3.5 w-3.5" />
-            Save
           </button>
         </div>
 
         <button
           type="button"
           onClick={onOpenProModal}
-          className="no-print flex w-full items-center justify-between rounded-xl border border-indigo-200 bg-indigo-50/70 px-3.5 py-2.5 text-left text-xs transition hover:bg-indigo-50 dark:border-indigo-500/30 dark:bg-indigo-500/10 dark:hover:bg-indigo-500/20"
+          className="no-print flex w-full items-center justify-between border-t pt-3 text-left text-xs text-[var(--ink-secondary)] transition hover:text-[var(--ink)]"
+          style={{ borderColor: 'var(--rule)' }}
         >
-          <span className="flex items-center gap-2 font-medium text-indigo-800 dark:text-indigo-200">
-            <Sparkles className="h-4 w-4 shrink-0 text-indigo-600 dark:text-indigo-400" />
-            Need a signed Proposal + SOW contract template to send this quote?
+          <span>Pair this quote with an editable SOW &amp; Proposal template</span>
+          <span className="rf-mono font-semibold" style={{ color: 'var(--signal)' }}>
+            Pro Kit →
           </span>
-          <span className="shrink-0 font-bold text-indigo-700 dark:text-indigo-300">Get Kit →</span>
         </button>
       </div>
     </div>

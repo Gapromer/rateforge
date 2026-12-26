@@ -1,5 +1,4 @@
 import React, { useMemo, useState } from 'react';
-import { Target } from 'lucide-react';
 import { formatMoney, type CurrencyCode } from '../config/site';
 
 interface ClientCapacityCardProps {
@@ -15,8 +14,12 @@ export const ClientCapacityCard: React.FC<ClientCapacityCardProps> = ({
   defaultProjectFee,
   defaultRetainerFee,
 }) => {
-  const [avgProjectFee, setAvgProjectFee] = useState(Math.max(1500, Math.round(defaultProjectFee / 100) * 100));
-  const [avgRetainerFee, setAvgRetainerFee] = useState(Math.max(1000, Math.round(defaultRetainerFee / 100) * 100));
+  const [avgProjectFee, setAvgProjectFee] = useState(
+    Math.max(1500, Math.round(defaultProjectFee / 100) * 100)
+  );
+  const [avgRetainerFee, setAvgRetainerFee] = useState(
+    Math.max(1000, Math.round(defaultRetainerFee / 100) * 100)
+  );
   const [closeRatePercent, setCloseRatePercent] = useState(30);
 
   const metrics = useMemo(() => {
@@ -29,38 +32,31 @@ export const ClientCapacityCard: React.FC<ClientCapacityCardProps> = ({
     const hybridRetainers = Math.max(1, Math.floor(retainersNeeded / 2));
     const hybridRemaining = Math.max(0, gross - hybridRetainers * avgRetainerFee * 12);
     const hybridProjects = Math.ceil(hybridRemaining / Math.max(avgProjectFee, 1));
-    return {
-      projectsPerYear,
-      projectsPerQuarter,
-      proposalsPerMonth,
-      retainersNeeded,
-      hybridRetainers,
-      hybridProjects,
-    };
+    return { projectsPerYear, projectsPerQuarter, proposalsPerMonth, retainersNeeded, hybridRetainers, hybridProjects };
   }, [annualGrossNeeded, avgProjectFee, avgRetainerFee, closeRatePercent]);
 
   return (
-    <section className="no-print rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-2">
-          <Target className="h-4 w-4 text-indigo-600 dark:text-indigo-400" />
-          <h2 className="text-sm font-bold text-slate-900 dark:text-white">
-            Client Capacity &amp; Sales Pipeline Target
+    <section className="no-print rf-panel p-5 sm:p-6">
+      <div
+        className="flex flex-wrap items-baseline justify-between gap-2 border-b pb-3.5"
+        style={{ borderColor: 'var(--rule)' }}
+      >
+        <div>
+          <p className="rf-eyebrow">Pipeline Math</p>
+          <h2 className="mt-0.5 text-[15px] font-semibold text-[var(--ink)]">
+            Client Capacity Target
           </h2>
         </div>
-        <span className="text-xs text-slate-500 dark:text-slate-400">
-          To hit <strong className="text-slate-900 dark:text-white">{formatMoney(annualGrossNeeded, currency)}/yr</strong> gross
+        <span className="rf-mono text-xs text-[var(--ink-secondary)]">
+          Goal: <strong className="text-[var(--ink)]">{formatMoney(annualGrossNeeded, currency)}</strong>/yr
         </span>
       </div>
 
       <div className="mt-4 grid gap-4 md:grid-cols-12">
         <div className="grid gap-3 sm:grid-cols-3 md:col-span-6">
           <div>
-            <label
-              htmlFor="cap-proj"
-              className="mb-1 block text-[11px] font-medium text-slate-500 dark:text-slate-400"
-            >
-              Avg. Project Fee ({currency})
+            <label htmlFor="cap-proj" className="rf-eyebrow mb-1 block">
+              Avg. Project
             </label>
             <input
               id="cap-proj"
@@ -69,15 +65,12 @@ export const ClientCapacityCard: React.FC<ClientCapacityCardProps> = ({
               step={250}
               value={avgProjectFee}
               onChange={(e) => setAvgProjectFee(Number(e.target.value))}
-              className="w-full rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-2 text-sm font-bold tabular-nums text-slate-900 dark:border-slate-700 dark:bg-slate-950 dark:text-white"
+              className="rf-control rf-mono w-full px-2.5 py-2 text-sm font-semibold"
             />
           </div>
           <div>
-            <label
-              htmlFor="cap-ret"
-              className="mb-1 block text-[11px] font-medium text-slate-500 dark:text-slate-400"
-            >
-              Avg. Retainer ({currency}/mo)
+            <label htmlFor="cap-ret" className="rf-eyebrow mb-1 block">
+              Avg. Retainer
             </label>
             <input
               id="cap-ret"
@@ -86,15 +79,12 @@ export const ClientCapacityCard: React.FC<ClientCapacityCardProps> = ({
               step={100}
               value={avgRetainerFee}
               onChange={(e) => setAvgRetainerFee(Number(e.target.value))}
-              className="w-full rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-2 text-sm font-bold tabular-nums text-slate-900 dark:border-slate-700 dark:bg-slate-950 dark:text-white"
+              className="rf-control rf-mono w-full px-2.5 py-2 text-sm font-semibold"
             />
           </div>
           <div>
-            <label
-              htmlFor="cap-close"
-              className="mb-1 block text-[11px] font-medium text-slate-500 dark:text-slate-400"
-            >
-              Proposal Close Rate (%)
+            <label htmlFor="cap-close" className="rf-eyebrow mb-1 block">
+              Close Rate %
             </label>
             <input
               id="cap-close"
@@ -103,40 +93,37 @@ export const ClientCapacityCard: React.FC<ClientCapacityCardProps> = ({
               max={100}
               value={closeRatePercent}
               onChange={(e) => setCloseRatePercent(Number(e.target.value))}
-              className="w-full rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-2 text-sm font-bold tabular-nums text-slate-900 dark:border-slate-700 dark:bg-slate-950 dark:text-white"
+              className="rf-control rf-mono w-full px-2.5 py-2 text-sm font-semibold"
             />
           </div>
         </div>
 
-        <div className="grid grid-cols-3 gap-2.5 rounded-xl bg-slate-50 p-3.5 text-center tabular-nums md:col-span-6 dark:bg-slate-950/60">
-          <div>
-            <div className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
-              All Projects
-            </div>
-            <div className="mt-0.5 text-lg font-extrabold text-slate-900 dark:text-white">
+        <div
+          className="rf-well rf-mono grid grid-cols-3 divide-x p-3.5 text-center"
+          style={{ borderColor: 'var(--rule)' }}
+        >
+          <div className="px-2">
+            <div className="text-[10px] uppercase text-[var(--ink-muted)]">Projects</div>
+            <div className="mt-1 text-lg font-bold text-[var(--ink)]">
               {metrics.projectsPerYear}/yr
             </div>
-            <div className="text-[10px] text-slate-400">
-              ~{metrics.projectsPerQuarter}/qtr · {metrics.proposalsPerMonth} proposals/mo
+            <div className="text-[10px] text-[var(--ink-muted)]">
+              {metrics.proposalsPerMonth} quotes/mo
             </div>
           </div>
-          <div className="border-x border-slate-200 px-2 dark:border-slate-800">
-            <div className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
-              All Retainers
+          <div className="px-2" style={{ borderColor: 'var(--rule)' }}>
+            <div className="text-[10px] uppercase text-[var(--ink-muted)]">Retainers</div>
+            <div className="mt-1 text-lg font-bold" style={{ color: 'var(--signal)' }}>
+              {metrics.retainersNeeded}
             </div>
-            <div className="mt-0.5 text-lg font-extrabold text-emerald-600 dark:text-emerald-400">
-              {metrics.retainersNeeded} clients
-            </div>
-            <div className="text-[10px] text-slate-400">active concurrently</div>
+            <div className="text-[10px] text-[var(--ink-muted)]">active concurrent</div>
           </div>
-          <div>
-            <div className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
-              Balanced Mix
-            </div>
-            <div className="mt-0.5 text-sm font-extrabold text-indigo-600 dark:text-indigo-400">
+          <div className="px-2" style={{ borderColor: 'var(--rule)' }}>
+            <div className="text-[10px] uppercase text-[var(--ink-muted)]">Balanced</div>
+            <div className="mt-1 text-base font-bold text-[var(--ink)]">
               {metrics.hybridRetainers}R + {metrics.hybridProjects}P
             </div>
-            <div className="text-[10px] text-slate-400">retainers + projects/yr</div>
+            <div className="text-[10px] text-[var(--ink-muted)]">mix per year</div>
           </div>
         </div>
       </div>

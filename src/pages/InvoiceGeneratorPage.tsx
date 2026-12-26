@@ -91,7 +91,7 @@ export const InvoiceGeneratorPage: React.FC<InvoiceGeneratorPageProps> = ({
         <button
           type="button"
           onClick={() => onNavigate('/')}
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-indigo-600 hover:underline dark:text-indigo-400"
+          className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--signal)] hover:underline dark:text-[var(--signal)]"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
           Back to Rate Calculator
@@ -108,7 +108,7 @@ export const InvoiceGeneratorPage: React.FC<InvoiceGeneratorPageProps> = ({
           <button
             type="button"
             onClick={() => window.print()}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-indigo-600 px-3.5 py-1.5 text-xs font-bold text-white hover:bg-indigo-500"
+            className="inline-flex items-center gap-1.5 rounded-lg rf-btn-primary px-3.5 py-1.5 text-xs font-semibold hover:bg-[var(--accent-hover)]"
           >
             <Printer className="h-3.5 w-3.5" />
             Print / Save PDF
@@ -117,13 +117,13 @@ export const InvoiceGeneratorPage: React.FC<InvoiceGeneratorPageProps> = ({
       </div>
 
       <section className="no-print space-y-2">
-        <span className="inline-flex rounded-full bg-indigo-50 px-3 py-1 text-xs font-semibold text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300">
+        <span className="inline-flex rounded-full bg-[var(--surface-subtle)] px-3 py-1 text-xs font-semibold text-[var(--signal)] dark:bg-[var(--surface-subtle)]0/15 dark:text-[var(--signal)]">
           Free · Zero Watermark · No Signup
         </span>
-        <h1 className="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl dark:text-white">
+        <h1 className="text-3xl font-extrabold tracking-tight text-[var(--ink)] sm:text-4xl">
           Free Freelance Invoice Generator (PDF)
         </h1>
-        <p className="max-w-2xl text-sm text-slate-600 dark:text-slate-300">
+        <p className="max-w-2xl text-sm text-[var(--ink-secondary)]">
           Create clean, watermark-free freelance invoices with VAT/sales tax and withholding
           calculations directly in your browser. Click <strong>Print / Save PDF</strong> to export.
         </p>
@@ -132,7 +132,7 @@ export const InvoiceGeneratorPage: React.FC<InvoiceGeneratorPageProps> = ({
       <div className="grid gap-6 lg:grid-cols-12">
         {/* Editor */}
         <div className="no-print space-y-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm lg:col-span-5 dark:border-slate-800 dark:bg-slate-900">
-          <h2 className="text-sm font-bold text-slate-900 dark:text-white">Invoice Details</h2>
+          <h2 className="text-sm font-bold text-[var(--ink)]">Invoice Details</h2>
           <div className="grid grid-cols-3 gap-2">
             <div>
               <label className="text-[11px] font-medium text-slate-500">Invoice #</label>
@@ -194,11 +194,11 @@ export const InvoiceGeneratorPage: React.FC<InvoiceGeneratorPageProps> = ({
 
           <div className="space-y-2 border-t border-slate-100 pt-3 dark:border-slate-800">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-bold text-slate-900 dark:text-white">Line Items</span>
+              <span className="text-xs font-bold text-[var(--ink)]">Line Items</span>
               <button
                 type="button"
                 onClick={addItem}
-                className="inline-flex items-center gap-1 rounded-md bg-indigo-50 px-2 py-1 text-[11px] font-semibold text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300"
+                className="inline-flex items-center gap-1 rounded-md bg-[var(--surface-subtle)] px-2 py-1 text-[11px] font-semibold text-[var(--signal)] dark:bg-[var(--surface-subtle)]0/15 dark:text-[var(--signal)]"
               >
                 <Plus className="h-3 w-3" /> Add
               </button>
@@ -273,7 +273,7 @@ export const InvoiceGeneratorPage: React.FC<InvoiceGeneratorPageProps> = ({
           <button
             type="button"
             onClick={onOpenProModal}
-            className="flex w-full items-center justify-between rounded-xl border border-indigo-200 bg-indigo-50/70 px-3 py-2 text-xs text-indigo-800 dark:border-indigo-500/30 dark:bg-indigo-500/10 dark:text-indigo-200"
+            className="flex w-full items-center justify-between rounded-xl border border-[var(--signal-rule)] bg-[var(--signal-soft)] px-3 py-2 text-xs text-[var(--ink)] dark:border-[var(--signal)]/30 dark:bg-[var(--surface-subtle)]0/10 dark:text-[var(--ink)]"
           >
             <span className="inline-flex items-center gap-1.5 font-medium">
               <Sparkles className="h-3.5 w-3.5" /> Want matching Proposal + SOW + Retainer templates?

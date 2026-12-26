@@ -1,98 +1,57 @@
 import React from 'react';
-import {
-  AlertTriangle,
-  ArrowUpRight,
-  Clock,
-  FileSpreadsheet,
-  Globe,
-  Scale,
-  TrendingUp,
-} from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 
 interface FreeToolsBarProps {
   onNavigate: (path: string) => void;
 }
 
 const TOOLS = [
-  {
-    slug: '/tools/invoice-generator/',
-    title: 'Invoice Generator (PDF)',
-    desc: 'Zero-watermark invoices with VAT & CSV export.',
-    icon: FileSpreadsheet,
-    accent: 'text-indigo-600 dark:text-indigo-400',
-  },
-  {
-    slug: '/tools/value-pricing-calculator/',
-    title: 'Value-Based Pricing',
-    desc: 'Price projects at 10%–20% of client ROI.',
-    icon: TrendingUp,
-    accent: 'text-emerald-600 dark:text-emerald-400',
-  },
-  {
-    slug: '/tools/scope-creep-calculator/',
-    title: 'Scope Creep Calculator',
-    desc: 'Measure unpaid hours + copy change-order email.',
-    icon: AlertTriangle,
-    accent: 'text-rose-600 dark:text-rose-400',
-  },
-  {
-    slug: '/tools/late-fee-calculator/',
-    title: 'Late Fee & Reminder',
-    desc: 'Compute overdue interest + 3 reminder emails.',
-    icon: Clock,
-    accent: 'text-amber-600 dark:text-amber-400',
-  },
-  {
-    slug: '/tools/freelance-vs-fulltime/',
-    title: 'Freelance vs. Full-Time',
-    desc: 'Compare salary + benefits vs. freelance net.',
-    icon: Scale,
-    accent: 'text-violet-600 dark:text-violet-400',
-  },
-  {
-    slug: '/it/',
-    title: 'Partita IVA Forfettario (IT)',
-    desc: 'INPS, 5%/15%, ATECO presets & €85k alert.',
-    icon: Globe,
-    accent: 'text-teal-600 dark:text-teal-400',
-  },
+  { num: '01', slug: '/tools/invoice-generator/', title: 'Invoice Generator (PDF)', desc: 'Zero-watermark invoices with VAT, withholding & CSV export.' },
+  { num: '02', slug: '/tools/value-pricing-calculator/', title: 'Value-Based Pricing', desc: 'Price consulting fees at 10%–20% of risk-adjusted client ROI.' },
+  { num: '03', slug: '/tools/scope-creep-calculator/', title: 'Scope Creep Cost', desc: 'Quantify unpaid extra hours + copy a change-order email.' },
+  { num: '04', slug: '/tools/late-fee-calculator/', title: 'Late Fee & Reminder', desc: 'Pro-rated overdue interest + gentle, firm, or final emails.' },
+  { num: '05', slug: '/tools/freelance-vs-fulltime/', title: 'Freelance vs. Full-Time', desc: 'Compare salary + benefits against independent net pay.' },
+  { num: '06', slug: '/it/', title: 'Partita IVA Forfettario (IT)', desc: 'INPS, 5%/15%, ATECO presets, RAL equiv. & €85k threshold.' },
 ];
 
 export const FreeToolsBar: React.FC<FreeToolsBarProps> = ({ onNavigate }) => {
   return (
-    <section className="no-print space-y-3">
-      <div className="flex items-center justify-between">
-        <h2 className="text-base font-bold text-slate-900 dark:text-white">
-          More Free Freelance Finance Tools
-        </h2>
-        <span className="text-xs text-slate-500 dark:text-slate-400">All 100% private &amp; local</span>
+    <section className="no-print space-y-4 border-t pt-10" style={{ borderColor: 'var(--rule)' }}>
+      <div className="flex items-baseline justify-between gap-2">
+        <div>
+          <p className="rf-eyebrow">Utility Index</p>
+          <h2 className="mt-0.5 text-lg font-semibold text-[var(--ink)]">
+            Companion Finance Tools
+          </h2>
+        </div>
+        <span className="rf-mono text-[11px] text-[var(--ink-muted)]">100% client-side</span>
       </div>
-      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-        {TOOLS.map((tool) => {
-          const Icon = tool.icon;
-          return (
-            <a
-              key={tool.slug}
-              href={tool.slug}
-              onClick={(e) => {
-                e.preventDefault();
-                onNavigate(tool.slug);
-              }}
-              className="group flex items-start justify-between gap-3 rounded-2xl border border-slate-200 bg-white p-4 transition hover:border-indigo-400 hover:shadow-md dark:border-slate-800 dark:bg-slate-900 dark:hover:border-indigo-500/60"
-            >
-              <div className="space-y-1">
-                <div className="flex items-center gap-2">
-                  <Icon className={`h-4 w-4 ${tool.accent}`} />
-                  <h3 className="text-sm font-bold text-slate-900 group-hover:text-indigo-600 dark:text-white dark:group-hover:text-indigo-400">
-                    {tool.title}
-                  </h3>
-                </div>
-                <p className="text-xs text-slate-500 dark:text-slate-400">{tool.desc}</p>
+
+      <div
+        className="divide-y rounded-[12px] border"
+        style={{ borderColor: 'var(--rule)', backgroundColor: 'var(--surface)' }}
+      >
+        {TOOLS.map((tool) => (
+          <a
+            key={tool.slug}
+            href={tool.slug}
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate(tool.slug);
+            }}
+            className="group flex items-center justify-between gap-4 px-4 py-3.5 transition hover:bg-[var(--surface-subtle)] sm:px-5"
+            style={{ borderColor: 'var(--rule)' }}
+          >
+            <div className="flex min-w-0 items-baseline gap-4">
+              <span className="rf-mono text-[11px] text-[var(--ink-muted)]">{tool.num}</span>
+              <div className="min-w-0 sm:flex sm:items-baseline sm:gap-4">
+                <h3 className="text-sm font-semibold text-[var(--ink)]">{tool.title}</h3>
+                <p className="truncate text-xs text-[var(--ink-secondary)]">{tool.desc}</p>
               </div>
-              <ArrowUpRight className="mt-0.5 h-4 w-4 shrink-0 text-slate-400 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-indigo-600 dark:group-hover:text-indigo-400" />
-            </a>
-          );
-        })}
+            </div>
+            <ArrowUpRight className="h-4 w-4 shrink-0 text-[var(--ink-muted)] transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[var(--ink)]" />
+          </a>
+        ))}
       </div>
     </section>
   );

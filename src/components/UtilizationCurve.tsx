@@ -18,8 +18,8 @@ export const UtilizationCurve: React.FC<UtilizationCurveProps> = ({ inputs }) =>
   const minH = Math.min(...data.map((d) => d.hourly), 0);
   const span = Math.max(maxH - minH, 10);
 
-  const W = 420;
-  const H = 110;
+  const W = 440;
+  const H = 104;
   const PAD_X = 32;
   const PAD_Y = 20;
 
@@ -32,45 +32,65 @@ export const UtilizationCurve: React.FC<UtilizationCurveProps> = ({ inputs }) =>
   const polyline = coords.map((c) => `${c.x},${c.y}`).join(' ');
 
   return (
-    <div className="border-t border-slate-100 pt-4 dark:border-slate-800">
-      <div className="flex items-center justify-between text-xs">
-        <span className="font-semibold text-slate-700 dark:text-slate-200">
-          Utilization Sensitivity (Required Rate vs. % Billable)
+    <div className="border-t pt-4" style={{ borderColor: 'var(--rule)' }}>
+      <div className="flex items-baseline justify-between gap-2">
+        <span className="rf-eyebrow">Utilization Sensitivity Curve</span>
+        <span className="rf-mono text-[10px] text-[var(--ink-muted)]">
+          Required hourly vs. % billable
         </span>
-        <span className="text-[11px] text-slate-400">Lower utilization = higher rate</span>
       </div>
       <svg
         viewBox={`0 0 ${W} ${H + 22}`}
-        className="mt-2 h-32 w-full overflow-visible"
+        className="mt-2 h-28 w-full overflow-visible"
         role="img"
         aria-label="Chart showing how required hourly rate drops as billable utilization rises"
       >
+        <line
+          x1={PAD_X}
+          y1={H}
+          x2={W - PAD_X}
+          y2={H}
+          stroke="var(--rule)"
+          strokeWidth="1"
+        />
+        <line
+          x1={PAD_X}
+          y1={PAD_Y}
+          x2={W - PAD_X}
+          y2={PAD_Y}
+          stroke="var(--rule)"
+          strokeWidth="0.75"
+          strokeDasharray="2 4"
+        />
         <polyline
           fill="none"
-          stroke="#4f46e5"
-          strokeWidth="2.5"
-          strokeLinecap="round"
+          stroke="var(--ink)"
+          strokeWidth="1.5"
           strokeLinejoin="round"
           points={polyline}
         />
         {coords.map((pt) => {
-          const isClosest =
-            Math.abs(pt.ratio - inputs.billableRatioPercent) <= 5;
+          const isClosest = Math.abs(pt.ratio - inputs.billableRatioPercent) <= 5;
           return (
             <g key={pt.ratio}>
               <circle
                 cx={pt.x}
                 cy={pt.y}
-                r={isClosest ? 5.5 : 3.5}
-                fill={isClosest ? '#10b981' : '#4f46e5'}
-                stroke="#ffffff"
+                r={isClosest ? 4.5 : 3}
+                fill={isClosest ? 'var(--signal)' : 'var(--surface)'}
+                stroke={isClosest ? 'var(--signal)' : 'var(--ink)'}
                 strokeWidth="1.5"
               />
               <text
                 x={pt.x}
                 y={pt.y - 9}
                 textAnchor="middle"
-                className="fill-slate-700 text-[10px] font-bold dark:fill-slate-200"
+                style={{
+                  fontFamily: 'var(--font-mono)',
+                  fontSize: '10px',
+                  fontWeight: isClosest ? 700 : 500,
+                  fill: isClosest ? 'var(--signal)' : 'var(--ink-secondary)',
+                }}
               >
                 {formatMoney(pt.hourly, inputs.currency)}
               </text>
@@ -78,7 +98,11 @@ export const UtilizationCurve: React.FC<UtilizationCurveProps> = ({ inputs }) =>
                 x={pt.x}
                 y={H + 14}
                 textAnchor="middle"
-                className="fill-slate-400 text-[10px] font-medium"
+                style={{
+                  fontFamily: 'var(--font-mono)',
+                  fontSize: '9.5px',
+                  fill: 'var(--ink-muted)',
+                }}
               >
                 {pt.ratio}%
               </text>

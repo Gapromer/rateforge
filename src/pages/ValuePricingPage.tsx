@@ -35,17 +35,17 @@ export const ValuePricingPage: React.FC<ValuePricingPageProps> = ({
       <button
         type="button"
         onClick={() => onNavigate('/')}
-        className="inline-flex items-center gap-1.5 text-xs font-semibold text-indigo-600 hover:underline dark:text-indigo-400"
+        className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--signal)] hover:underline dark:text-[var(--signal)]"
       >
         <ArrowLeft className="h-3.5 w-3.5" />
         Back to Hourly &amp; Day Rate Calculator
       </button>
 
       <section className="space-y-2">
-        <span className="inline-flex rounded-full bg-indigo-50 px-3 py-1 text-xs font-semibold text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300">
+        <span className="inline-flex rounded-full bg-[var(--surface-subtle)] px-3 py-1 text-xs font-semibold text-[var(--signal)] dark:bg-[var(--surface-subtle)]0/15 dark:text-[var(--signal)]">
           Value-Based Pricing · Stop Billing Hours
         </span>
-        <h1 className="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl dark:text-white">
+        <h1 className="text-3xl font-extrabold tracking-tight text-[var(--ink)] sm:text-4xl">
           Value-Based Pricing &amp; ROI Fee Calculator
         </h1>
         <p className="max-w-2xl text-sm leading-relaxed text-slate-600 sm:text-base dark:text-slate-300">
@@ -55,7 +55,7 @@ export const ValuePricingPage: React.FC<ValuePricingPageProps> = ({
       </section>
 
       <div className="grid gap-6 lg:grid-cols-12">
-        <div className="space-y-5 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm lg:col-span-5 dark:border-slate-800 dark:bg-slate-900">
+        <div className="space-y-5 rounded-2xl border border-slate-200 rf-panel p-6 lg:col-span-5 dark:border-slate-800 dark:bg-slate-900">
           <div>
             <label htmlFor="vp-impact" className="flex justify-between text-sm font-medium">
               <span>Est. Client 1st-Year Impact</span>
@@ -69,7 +69,7 @@ export const ValuePricingPage: React.FC<ValuePricingPageProps> = ({
               step={5000}
               value={impact}
               onChange={(e) => setImpact(Number(e.target.value))}
-              className="mt-1.5 h-2 w-full rounded-lg bg-slate-200 dark:bg-slate-800"
+              className="mt-1.5 w-full"
             />
           </div>
 
@@ -86,7 +86,7 @@ export const ValuePricingPage: React.FC<ValuePricingPageProps> = ({
               step={5}
               value={confidence}
               onChange={(e) => setConfidence(Number(e.target.value))}
-              className="mt-1.5 h-2 w-full rounded-lg bg-slate-200 dark:bg-slate-800"
+              className="mt-1.5 w-full"
             />
           </div>
 
@@ -103,7 +103,7 @@ export const ValuePricingPage: React.FC<ValuePricingPageProps> = ({
               step={1}
               value={capture}
               onChange={(e) => setCapture(Number(e.target.value))}
-              className="mt-1.5 h-2 w-full rounded-lg bg-slate-200 dark:bg-slate-800"
+              className="mt-1.5 w-full"
             />
           </div>
 
@@ -120,15 +120,15 @@ export const ValuePricingPage: React.FC<ValuePricingPageProps> = ({
               step={5}
               value={hours}
               onChange={(e) => setHours(Number(e.target.value))}
-              className="mt-1.5 h-2 w-full rounded-lg bg-slate-200 dark:bg-slate-800"
+              className="mt-1.5 w-full"
             />
           </div>
         </div>
 
         <div className="space-y-4 lg:col-span-7">
-          <div className="rounded-2xl border border-indigo-200 bg-indigo-50/70 p-4 text-sm dark:border-indigo-500/30 dark:bg-indigo-950/30">
+          <div className="rounded-2xl border border-[var(--signal-rule)] bg-[var(--signal-soft)] p-4 text-sm dark:border-[var(--signal)]/30 dark:bg-[var(--signal-soft)]">
             Risk-adjusted first-year value for client:{' '}
-            <strong className="tabular-nums text-indigo-700 dark:text-indigo-300">
+            <strong className="tabular-nums text-[var(--signal)] dark:text-[var(--signal)]">
               {formatMoney(result.riskAdjustedValue, currency)}
             </strong>
           </div>
@@ -139,18 +139,18 @@ export const ValuePricingPage: React.FC<ValuePricingPageProps> = ({
                 key={tier.label}
                 className={`rounded-2xl border p-4 ${
                   idx === 1
-                    ? 'border-indigo-500 bg-indigo-50/60 shadow-sm dark:border-indigo-500/60 dark:bg-indigo-950/35'
-                    : 'border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900'
+                    ? 'border-[var(--signal)] bg-[var(--signal-soft)] shadow-sm dark:border-[var(--signal)]/60 dark:bg-[var(--signal-soft)]'
+                    : 'border-[var(--rule)] bg-[var(--surface)]'
                 }`}
               >
                 <div className="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-slate-500">
                   <span>{tier.label}</span>
-                  {idx === 1 && <TrendingUp className="h-3.5 w-3.5 text-indigo-600" />}
+                  {idx === 1 && <TrendingUp className="h-3.5 w-3.5 text-[var(--signal)]" />}
                 </div>
-                <div className="mt-2 text-2xl font-black tabular-nums text-slate-900 dark:text-white">
+                <div className="mt-2 text-2xl font-black tabular-nums text-[var(--ink)]">
                   {formatMoney(tier.fee, currency)}
                 </div>
-                <div className="mt-2 space-y-1 text-xs tabular-nums text-slate-600 dark:text-slate-300">
+                <div className="mt-2 space-y-1 text-xs tabular-nums text-[var(--ink-secondary)]">
                   <div className="flex justify-between">
                     <span>Value capture</span>
                     <span className="font-semibold">{tier.capturePct}%</span>
@@ -168,7 +168,7 @@ export const ValuePricingPage: React.FC<ValuePricingPageProps> = ({
                     </span>
                   </div>
                 </div>
-                <p className="mt-2.5 text-[11px] leading-relaxed text-slate-500 dark:text-slate-400">
+                <p className="mt-2.5 text-[11px] leading-relaxed text-[var(--ink-muted)]">
                   {tier.note}
                 </p>
               </div>
@@ -178,7 +178,7 @@ export const ValuePricingPage: React.FC<ValuePricingPageProps> = ({
           <button
             type="button"
             onClick={onOpenProModal}
-            className="flex w-full items-center justify-between rounded-2xl bg-slate-900 px-5 py-4 text-left text-xs text-white transition hover:bg-indigo-600 dark:bg-indigo-600 dark:hover:bg-indigo-500"
+            className="flex w-full items-center justify-between rf-btn-primary px-5 py-4 text-left text-xs"
           >
             <span className="flex items-center gap-2 font-semibold">
               <Sparkles className="h-4 w-4" />

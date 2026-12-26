@@ -1,5 +1,5 @@
 import React from 'react';
-import { BookmarkPlus, CalendarClock, Download, Repeat, ShieldCheck } from 'lucide-react';
+import { BookmarkPlus, Download } from 'lucide-react';
 import { formatMoney, type CurrencyCode } from '../config/site';
 import type { RetainerInputs, RetainerResults } from '../lib/calculator';
 import { downloadTextFile, generateRetainerMarkdown } from '../lib/exporters';
@@ -20,163 +20,124 @@ export const RetainerPlanner: React.FC<RetainerPlannerProps> = ({
   onSaveSnapshot,
 }) => {
   return (
-    <div className="grid gap-6 lg:grid-cols-12">
-      {/* Controls */}
-      <div className="space-y-5 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6 lg:col-span-5 dark:border-slate-800 dark:bg-slate-900">
-        <h2 className="text-base font-bold text-slate-900 dark:text-white">
-          Retainer Structure
-        </h2>
-
-        <div className="space-y-1.5">
-          <div className="flex justify-between text-sm">
-            <label htmlFor="ret-rate" className="font-medium text-slate-700 dark:text-slate-200">
-              Base Hourly Rate
-            </label>
-            <span className="font-bold tabular-nums text-slate-900 dark:text-white">
-              {formatMoney(inputs.hourlyRate, currency)}/hr
-            </span>
-          </div>
-          <input
-            id="ret-rate"
-            type="range"
-            min={30}
-            max={400}
-            step={5}
-            value={inputs.hourlyRate}
-            onChange={(e) => onChange({ hourlyRate: Number(e.target.value) })}
-            className="h-2 w-full rounded-lg bg-slate-200 dark:bg-slate-800"
-          />
+    <div className="rf-enter grid gap-5 lg:grid-cols-12">
+      <div className="rf-panel space-y-5 p-5 sm:p-6 lg:col-span-5">
+        <div
+          className="border-b pb-3.5"
+          style={{ borderColor: 'var(--rule)' }}
+        >
+          <p className="rf-eyebrow">Recurring Terms</p>
+          <h2 className="mt-0.5 text-[15px] font-semibold text-[var(--ink)]">
+            Retainer Structure
+          </h2>
         </div>
 
-        <div className="space-y-1.5">
-          <div className="flex justify-between text-sm">
-            <label htmlFor="ret-hours" className="font-medium text-slate-700 dark:text-slate-200">
-              Monthly Included Hours
-            </label>
-            <span className="font-bold tabular-nums text-slate-900 dark:text-white">
-              {inputs.monthlyHours} hrs/mo
-            </span>
+        {[
+          {
+            id: 'ret-rate',
+            label: 'Base Hourly Rate',
+            valueLabel: `${formatMoney(inputs.hourlyRate, currency)}/hr`,
+            min: 30,
+            max: 400,
+            step: 5,
+            value: inputs.hourlyRate,
+            onChange: (v: number) => onChange({ hourlyRate: v }),
+          },
+          {
+            id: 'ret-hours',
+            label: 'Included Monthly Hours',
+            valueLabel: `${inputs.monthlyHours} hrs`,
+            min: 5,
+            max: 160,
+            step: 1,
+            value: inputs.monthlyHours,
+            onChange: (v: number) => onChange({ monthlyHours: v }),
+          },
+          {
+            id: 'ret-months',
+            label: 'Commitment Term',
+            valueLabel: `${inputs.commitmentMonths} months`,
+            min: 1,
+            max: 24,
+            step: 1,
+            value: inputs.commitmentMonths,
+            onChange: (v: number) => onChange({ commitmentMonths: v }),
+          },
+          {
+            id: 'ret-discount',
+            label: 'Commitment Discount',
+            valueLabel: `−${inputs.discountPercent}%`,
+            min: 0,
+            max: 25,
+            step: 1,
+            value: inputs.discountPercent,
+            onChange: (v: number) => onChange({ discountPercent: v }),
+          },
+          {
+            id: 'ret-sla',
+            label: 'Priority SLA / Slack Premium',
+            valueLabel: `+${inputs.slaPremiumPercent}%`,
+            min: 0,
+            max: 40,
+            step: 5,
+            value: inputs.slaPremiumPercent,
+            onChange: (v: number) => onChange({ slaPremiumPercent: v }),
+          },
+          {
+            id: 'ret-rollover',
+            label: 'Max Rollover Cap',
+            valueLabel: `${inputs.rolloverCapPercent}% (${results.maxRolloverHours}h)`,
+            min: 0,
+            max: 50,
+            step: 5,
+            value: inputs.rolloverCapPercent,
+            onChange: (v: number) => onChange({ rolloverCapPercent: v }),
+          },
+        ].map((f) => (
+          <div key={f.id} className="space-y-2">
+            <div className="flex justify-between text-[13px]">
+              <label htmlFor={f.id} className="font-medium text-[var(--ink)]">
+                {f.label}
+              </label>
+              <span className="rf-mono font-semibold text-[var(--ink)]">{f.valueLabel}</span>
+            </div>
+            <input
+              id={f.id}
+              type="range"
+              min={f.min}
+              max={f.max}
+              step={f.step}
+              value={f.value}
+              onChange={(e) => f.onChange(Number(e.target.value))}
+              className="w-full"
+            />
           </div>
-          <input
-            id="ret-hours"
-            type="range"
-            min={5}
-            max={160}
-            step={1}
-            value={inputs.monthlyHours}
-            onChange={(e) => onChange({ monthlyHours: Number(e.target.value) })}
-            className="h-2 w-full rounded-lg bg-slate-200 dark:bg-slate-800"
-          />
-        </div>
-
-        <div className="space-y-1.5">
-          <div className="flex justify-between text-sm">
-            <label htmlFor="ret-months" className="font-medium text-slate-700 dark:text-slate-200">
-              Commitment Term
-            </label>
-            <span className="font-bold tabular-nums text-slate-900 dark:text-white">
-              {inputs.commitmentMonths} months
-            </span>
-          </div>
-          <input
-            id="ret-months"
-            type="range"
-            min={1}
-            max={24}
-            step={1}
-            value={inputs.commitmentMonths}
-            onChange={(e) => onChange({ commitmentMonths: Number(e.target.value) })}
-            className="h-2 w-full rounded-lg bg-slate-200 dark:bg-slate-800"
-          />
-        </div>
-
-        <div className="space-y-1.5">
-          <div className="flex justify-between text-sm">
-            <label htmlFor="ret-discount" className="font-medium text-slate-700 dark:text-slate-200">
-              Commitment Discount
-            </label>
-            <span className="font-bold tabular-nums text-emerald-600 dark:text-emerald-400">
-              -{inputs.discountPercent}%
-            </span>
-          </div>
-          <input
-            id="ret-discount"
-            type="range"
-            min={0}
-            max={25}
-            step={1}
-            value={inputs.discountPercent}
-            onChange={(e) => onChange({ discountPercent: Number(e.target.value) })}
-            className="h-2 w-full rounded-lg bg-slate-200 dark:bg-slate-800"
-          />
-          <p className="text-xs text-slate-500 dark:text-slate-400">
-            Optional incentive for guaranteed recurring revenue (typically 0%–10%).
-          </p>
-        </div>
-
-        <div className="space-y-1.5">
-          <div className="flex justify-between text-sm">
-            <label htmlFor="ret-sla" className="font-medium text-slate-700 dark:text-slate-200">
-              Priority SLA / Slack Access Premium
-            </label>
-            <span className="font-bold tabular-nums text-indigo-600 dark:text-indigo-400">
-              +{inputs.slaPremiumPercent}%
-            </span>
-          </div>
-          <input
-            id="ret-sla"
-            type="range"
-            min={0}
-            max={40}
-            step={5}
-            value={inputs.slaPremiumPercent}
-            onChange={(e) => onChange({ slaPremiumPercent: Number(e.target.value) })}
-            className="h-2 w-full rounded-lg bg-slate-200 dark:bg-slate-800"
-          />
-        </div>
-
-        <div className="space-y-1.5">
-          <div className="flex justify-between text-sm">
-            <label htmlFor="ret-rollover" className="font-medium text-slate-700 dark:text-slate-200">
-              Max Rollover Cap
-            </label>
-            <span className="font-bold tabular-nums text-slate-900 dark:text-white">
-              {inputs.rolloverCapPercent}% ({results.maxRolloverHours}h)
-            </span>
-          </div>
-          <input
-            id="ret-rollover"
-            type="range"
-            min={0}
-            max={50}
-            step={5}
-            value={inputs.rolloverCapPercent}
-            onChange={(e) => onChange({ rolloverCapPercent: Number(e.target.value) })}
-            className="h-2 w-full rounded-lg bg-slate-200 dark:bg-slate-800"
-          />
-        </div>
+        ))}
       </div>
 
-      {/* Output */}
       <div className="space-y-5 lg:col-span-7">
-        <div className="rounded-2xl border border-emerald-200 bg-gradient-to-br from-emerald-600 to-teal-600 p-6 text-white shadow-lg shadow-emerald-600/15 dark:border-emerald-500/30">
-          <div className="flex flex-wrap items-start justify-between gap-4">
+        <div
+          className="rf-panel overflow-hidden"
+          style={{ borderTop: '3px solid var(--signal)' }}
+        >
+          <div className="flex flex-wrap items-start justify-between gap-4 p-6">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-wider text-emerald-100">
-                Recommended Monthly Retainer Fee
+              <p className="rf-eyebrow" style={{ color: 'var(--signal)' }}>
+                Recommended Monthly Retainer
               </p>
-              <div className="mt-1 flex items-baseline gap-2 tabular-nums">
-                <span className="text-4xl font-extrabold sm:text-5xl">
+              <div className="mt-2 flex items-baseline gap-2.5">
+                <span className="rf-mono text-5xl font-bold tracking-tight text-[var(--ink)]">
                   {formatMoney(results.monthlyFee, currency)}
                 </span>
-                <span className="text-lg font-medium text-emerald-100">/ month</span>
+                <span className="rf-mono text-base text-[var(--ink-muted)]">/ mo</span>
               </div>
-              <p className="mt-1.5 text-sm text-emerald-100">
-                Effective rate: {formatMoney(results.effectiveHourly, currency)}/hr for{' '}
-                {inputs.monthlyHours} guaranteed hrs/month
+              <p className="rf-mono mt-2 text-xs text-[var(--ink-secondary)]">
+                {formatMoney(results.effectiveHourly, currency)}/hr effective ·{' '}
+                {inputs.monthlyHours} guaranteed hrs
               </p>
             </div>
-            <div className="flex gap-2">
+
+            <div className="flex gap-1.5">
               <button
                 type="button"
                 onClick={() =>
@@ -184,7 +145,7 @@ export const RetainerPlanner: React.FC<RetainerPlannerProps> = ({
                     `Retainer · ${formatMoney(results.monthlyFee, currency)}/mo (${inputs.monthlyHours}h)`
                   )
                 }
-                className="inline-flex items-center gap-1.5 rounded-lg bg-white/15 px-3 py-2 text-xs font-semibold text-white transition hover:bg-white/25"
+                className="rf-btn-ghost inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium"
               >
                 <BookmarkPlus className="h-3.5 w-3.5" />
                 Save
@@ -198,71 +159,67 @@ export const RetainerPlanner: React.FC<RetainerPlannerProps> = ({
                     'text/markdown;charset=utf-8'
                   )
                 }
-                className="inline-flex items-center gap-1.5 rounded-lg bg-white px-3 py-2 text-xs font-semibold text-emerald-700 transition hover:bg-emerald-50"
+                className="rf-btn-primary inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-semibold"
               >
                 <Download className="h-3.5 w-3.5" />
                 Export MD
               </button>
             </div>
           </div>
-        </div>
 
-        <div className="grid gap-3 sm:grid-cols-3">
-          <div className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
-            <Repeat className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
-            <div className="mt-2 text-xs text-slate-500 dark:text-slate-400">
-              {inputs.commitmentMonths}-Month Contract
+          <div
+            className="grid border-t sm:grid-cols-3 sm:divide-x"
+            style={{ borderColor: 'var(--rule)', backgroundColor: 'var(--surface-subtle)' }}
+          >
+            <div className="border-b p-4 sm:border-b-0" style={{ borderColor: 'var(--rule)' }}>
+              <div className="rf-eyebrow">{inputs.commitmentMonths}-Mo Contract</div>
+              <div className="rf-mono mt-1.5 text-xl font-bold text-[var(--ink)]">
+                {formatMoney(results.totalContractValue, currency)}
+              </div>
             </div>
-            <div className="mt-1 text-2xl font-extrabold tabular-nums text-slate-900 dark:text-white">
-              {formatMoney(results.totalContractValue, currency)}
+            <div className="border-b p-4 sm:border-b-0" style={{ borderColor: 'var(--rule)' }}>
+              <div className="rf-eyebrow">Annualized</div>
+              <div className="rf-mono mt-1.5 text-xl font-bold text-[var(--ink)]">
+                {formatMoney(results.annualizedValue, currency)}
+              </div>
             </div>
-          </div>
-
-          <div className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
-            <CalendarClock className="h-4 w-4 text-indigo-600 dark:text-indigo-400" />
-            <div className="mt-2 text-xs text-slate-500 dark:text-slate-400">
-              Annualized Value
-            </div>
-            <div className="mt-1 text-2xl font-extrabold tabular-nums text-slate-900 dark:text-white">
-              {formatMoney(results.annualizedValue, currency)}
-            </div>
-          </div>
-
-          <div className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
-            <ShieldCheck className="h-4 w-4 text-amber-500" />
-            <div className="mt-2 text-xs text-slate-500 dark:text-slate-400">
-              Rollover Limit
-            </div>
-            <div className="mt-1 text-2xl font-extrabold tabular-nums text-slate-900 dark:text-white">
-              {results.maxRolloverHours}h
-              <span className="text-sm font-medium text-slate-400"> / mo</span>
+            <div className="p-4">
+              <div className="rf-eyebrow">Rollover Cap</div>
+              <div className="rf-mono mt-1.5 text-xl font-bold text-[var(--ink)]">
+                {results.maxRolloverHours}h
+              </div>
             </div>
           </div>
         </div>
 
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 text-sm dark:border-slate-800 dark:bg-slate-900">
-          <h3 className="font-bold text-slate-900 dark:text-white">Retainer Fee Breakdown</h3>
-          <div className="mt-3 space-y-2 tabular-nums">
-            <div className="flex justify-between text-slate-600 dark:text-slate-300">
-              <span>Base ({inputs.monthlyHours}h × {formatMoney(inputs.hourlyRate, currency)})</span>
+        <div className="rf-panel p-5 sm:p-6">
+          <p className="rf-eyebrow">Fee Ledger</p>
+          <div className="rf-mono mt-3 space-y-2 text-xs">
+            <div className="flex justify-between text-[var(--ink-secondary)]">
+              <span>
+                Base ({inputs.monthlyHours}h × {formatMoney(inputs.hourlyRate, currency)})
+              </span>
               <span>{formatMoney(results.baseMonthly, currency)}</span>
             </div>
-            <div className="flex justify-between text-emerald-600 dark:text-emerald-400">
-              <span>Commitment Discount (-{inputs.discountPercent}%)</span>
-              <span>-{formatMoney(results.discountAmount, currency)}</span>
+            <div className="flex justify-between" style={{ color: 'var(--signal)' }}>
+              <span>Commitment Discount (−{inputs.discountPercent}%)</span>
+              <span>−{formatMoney(results.discountAmount, currency)}</span>
             </div>
-            <div className="flex justify-between text-indigo-600 dark:text-indigo-400">
+            <div className="flex justify-between" style={{ color: 'var(--warn)' }}>
               <span>Priority SLA Premium (+{inputs.slaPremiumPercent}%)</span>
               <span>+{formatMoney(results.slaAmount, currency)}</span>
             </div>
-            <div className="flex justify-between border-t border-slate-200 pt-2 font-bold text-slate-900 dark:border-slate-700 dark:text-white">
-              <span>Monthly Invoice Amount</span>
+            <div
+              className="flex justify-between border-t pt-2.5 text-sm font-bold text-[var(--ink)]"
+              style={{ borderColor: 'var(--rule-strong)' }}
+            >
+              <span>Monthly Invoice</span>
               <span>{formatMoney(results.monthlyFee, currency)}</span>
             </div>
           </div>
-          <p className="mt-3 text-xs text-slate-500 dark:text-slate-400">
-            Pro tip: Bill retainers upfront on the 1st of each month and include an automatic
-            expiry clause for unused rollover hours after 30 days.
+          <p className="mt-4 text-xs leading-relaxed text-[var(--ink-muted)]">
+            Invoice retainers prepaid on the 1st of each month with an automatic 30-day expiry on
+            unused rollover hours.
           </p>
         </div>
       </div>

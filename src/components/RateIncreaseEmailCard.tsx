@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { Check, Copy, Mail, Sparkles } from 'lucide-react';
+import { Check, Copy } from 'lucide-react';
 import { formatMoney, type CurrencyCode } from '../config/site';
 
 interface RateIncreaseEmailCardProps {
@@ -77,71 +77,66 @@ Best,
   };
 
   return (
-    <section className="no-print rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6 dark:border-slate-800 dark:bg-slate-900">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-2">
-          <Mail className="h-4 w-4 text-indigo-600 dark:text-indigo-400" />
-          <h2 className="text-sm font-bold text-slate-900 dark:text-white">
-            Free Rate-Increase Email Generator
-          </h2>
+    <section className="no-print rf-panel p-5 sm:p-6">
+      <div
+        className="flex flex-wrap items-baseline justify-between gap-2 border-b pb-3.5"
+        style={{ borderColor: 'var(--rule)' }}
+      >
+        <div className="flex flex-wrap items-baseline gap-2.5">
+          <div>
+            <p className="rf-eyebrow">Script Utility</p>
+            <h2 className="mt-0.5 text-[15px] font-semibold text-[var(--ink)]">
+              Rate-Increase Email Generator
+            </h2>
+          </div>
           {percentIncrease > 0 && (
-            <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-bold text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300">
-              +{percentIncrease}% raise
+            <span className="rf-mono text-[11px] font-semibold" style={{ color: 'var(--signal)' }}>
+              +{percentIncrease}%
             </span>
           )}
         </div>
         <button
           type="button"
           onClick={onOpenProModal}
-          className="inline-flex items-center gap-1 text-[11px] font-semibold text-indigo-600 hover:underline dark:text-indigo-400"
+          className="rf-mono text-[11px] font-medium text-[var(--ink-secondary)] underline decoration-[var(--rule-strong)] underline-offset-4 hover:text-[var(--ink)]"
         >
-          <Sparkles className="h-3 w-3" />
-          Unlock all 12 negotiation scripts →
+          12 negotiation scripts in Pro Kit →
         </button>
       </div>
 
-      <div className="mt-4 grid gap-4 lg:grid-cols-12">
+      <div className="mt-4 grid gap-5 lg:grid-cols-12">
         <div className="space-y-3 lg:col-span-5">
           <div className="grid grid-cols-2 gap-2.5">
             <div>
-              <label
-                htmlFor="ri-client"
-                className="mb-1 block text-[11px] font-medium text-slate-500 dark:text-slate-400"
-              >
-                Client First Name
+              <label htmlFor="ri-client" className="rf-eyebrow mb-1 block">
+                Client
               </label>
               <input
                 id="ri-client"
                 type="text"
                 value={clientName}
                 onChange={(e) => setClientName(e.target.value)}
-                className="w-full rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-sm text-slate-900 dark:border-slate-700 dark:bg-slate-950 dark:text-white"
+                className="rf-control w-full px-2.5 py-1.5 text-sm"
               />
             </div>
             <div>
-              <label
-                htmlFor="ri-date"
-                className="mb-1 block text-[11px] font-medium text-slate-500 dark:text-slate-400"
-              >
-                Effective Date
+              <label htmlFor="ri-date" className="rf-eyebrow mb-1 block">
+                Effective
               </label>
               <input
                 id="ri-date"
                 type="text"
                 value={effectiveDate}
                 onChange={(e) => setEffectiveDate(e.target.value)}
-                className="w-full rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-sm text-slate-900 dark:border-slate-700 dark:bg-slate-950 dark:text-white"
+                className="rf-control w-full px-2.5 py-1.5 text-sm"
               />
             </div>
           </div>
 
           <div className="grid grid-cols-2 gap-2.5">
             <div>
-              <label
-                htmlFor="ri-old"
-                className="mb-1 block text-[11px] font-medium text-slate-500 dark:text-slate-400"
-              >
-                Current Rate ({currency}/hr)
+              <label htmlFor="ri-old" className="rf-eyebrow mb-1 block">
+                Current ({currency})
               </label>
               <input
                 id="ri-old"
@@ -149,15 +144,12 @@ Best,
                 min={1}
                 value={currentRate}
                 onChange={(e) => setCurrentRate(Number(e.target.value))}
-                className="w-full rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-sm font-semibold tabular-nums text-slate-900 dark:border-slate-700 dark:bg-slate-950 dark:text-white"
+                className="rf-control rf-mono w-full px-2.5 py-1.5 text-sm font-semibold"
               />
             </div>
             <div>
-              <label
-                htmlFor="ri-new"
-                className="mb-1 block text-[11px] font-medium text-slate-500 dark:text-slate-400"
-              >
-                New Rate ({currency}/hr)
+              <label htmlFor="ri-new" className="rf-eyebrow mb-1 block">
+                New ({currency})
               </label>
               <input
                 id="ri-new"
@@ -165,29 +157,26 @@ Best,
                 min={1}
                 value={newRate}
                 onChange={(e) => setNewRate(Number(e.target.value))}
-                className="w-full rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-sm font-semibold tabular-nums text-emerald-700 dark:border-slate-700 dark:bg-slate-950 dark:text-emerald-400"
+                className="rf-control rf-mono w-full px-2.5 py-1.5 text-sm font-semibold"
+                style={{ color: 'var(--signal)' }}
               />
             </div>
           </div>
 
-          <div className="space-y-1">
-            <span className="block text-[11px] font-medium text-slate-500 dark:text-slate-400">
-              Email Tone
-            </span>
+          <div className="space-y-1.5">
+            <span className="rf-eyebrow block">Tone</span>
             <div className="flex flex-wrap gap-1.5">
               {[
-                { id: 'standard' as const, label: 'Warm & Direct' },
+                { id: 'standard' as const, label: 'Warm' },
                 { id: 'loyalty' as const, label: 'Retainer Offer' },
-                { id: 'firm' as const, label: 'Executive / Firm' },
+                { id: 'firm' as const, label: 'Executive' },
               ].map((t) => (
                 <button
                   key={t.id}
                   type="button"
                   onClick={() => setTone(t.id)}
-                  className={`rounded-lg px-2.5 py-1 text-xs font-semibold transition ${
-                    tone === t.id
-                      ? 'bg-indigo-600 text-white'
-                      : 'border border-slate-200 bg-slate-50 text-slate-600 hover:border-indigo-400 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-300'
+                  className={`px-3 py-1.5 text-xs font-medium ${
+                    tone === t.id ? 'rf-btn-primary' : 'rf-btn-ghost'
                   }`}
                 >
                   {t.label}
@@ -197,18 +186,18 @@ Best,
           </div>
         </div>
 
-        <div className="flex flex-col gap-2 lg:col-span-7">
-          <pre className="flex-1 whitespace-pre-wrap rounded-xl border border-slate-200 bg-slate-50 p-3.5 font-sans text-xs leading-relaxed text-slate-700 dark:border-slate-800 dark:bg-slate-950/70 dark:text-slate-200">
+        <div className="flex flex-col gap-2.5 lg:col-span-7">
+          <pre className="rf-well flex-1 whitespace-pre-wrap p-4 font-sans text-[13px] leading-relaxed text-[var(--ink-secondary)]">
             {emailBody}
           </pre>
           <div className="flex justify-end">
             <button
               type="button"
               onClick={handleCopy}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-slate-900 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-indigo-600 dark:bg-indigo-600 dark:hover:bg-indigo-500"
+              className="rf-btn-primary inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold"
             >
               {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
-              {copied ? 'Email Copied!' : 'Copy Ready-to-Send Email'}
+              {copied ? 'Copied' : 'Copy Email'}
             </button>
           </div>
         </div>

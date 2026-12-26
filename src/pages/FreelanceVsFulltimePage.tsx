@@ -54,17 +54,17 @@ export const FreelanceVsFulltimePage: React.FC<FreelanceVsFulltimePageProps> = (
       <button
         type="button"
         onClick={() => onNavigate('/')}
-        className="inline-flex items-center gap-1.5 text-xs font-semibold text-indigo-600 hover:underline dark:text-indigo-400"
+        className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--signal)] hover:underline dark:text-[var(--signal)]"
       >
         <ArrowLeft className="h-3.5 w-3.5" />
         Back to RateForge Suite
       </button>
 
       <section className="space-y-2">
-        <span className="inline-flex items-center gap-1.5 rounded-full bg-indigo-50 px-3 py-1 text-xs font-semibold text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300">
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--surface-subtle)] px-3 py-1 text-xs font-semibold text-[var(--signal)] dark:bg-[var(--surface-subtle)]0/15 dark:text-[var(--signal)]">
           <Scale className="h-3.5 w-3.5" /> Side-by-Side Career Math
         </span>
-        <h1 className="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl dark:text-white">
+        <h1 className="text-3xl font-extrabold tracking-tight text-[var(--ink)] sm:text-4xl">
           Freelance vs. Full-Time Salary Calculator
         </h1>
         <p className="max-w-2xl text-sm text-slate-600 sm:text-base dark:text-slate-300">
@@ -74,15 +74,15 @@ export const FreelanceVsFulltimePage: React.FC<FreelanceVsFulltimePageProps> = (
       </section>
 
       <div
-        className={`rounded-2xl border p-5 text-white shadow-lg ${
+        className={`rounded-[14px] border p-5 ${
           cmp.winner === 'freelance'
-            ? 'border-emerald-300 bg-gradient-to-br from-emerald-600 to-teal-600'
-            : 'border-indigo-300 bg-gradient-to-br from-indigo-600 to-violet-600'
+            ? 'border-emerald-300 rf-panel border-t-[3px] border-t-[var(--signal)]'
+            : 'rf-panel border-t-[3px] border-t-[var(--ink)]'
         }`}
       >
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-white/85">
+            <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[var(--ink-secondary)]">
               <CheckCircle2 className="h-4 w-4" />
               {cmp.winner === 'freelance'
                 ? 'Freelancing Comes Out Ahead'
@@ -91,11 +91,11 @@ export const FreelanceVsFulltimePage: React.FC<FreelanceVsFulltimePageProps> = (
             <div className="mt-1 text-3xl font-black tabular-nums sm:text-4xl">
               {cmp.winner === 'freelance' ? '+' : '−'}
               {formatMoney(Math.abs(cmp.diff), currency)} / yr{' '}
-              <span className="text-base font-medium text-white/85">effective net difference</span>
+              <span className="text-base font-medium text-[var(--ink-secondary)]">effective net difference</span>
             </div>
           </div>
-          <div className="rounded-xl bg-black/20 px-4 py-2 text-right text-xs">
-            <div className="text-white/80">Freelance Break-Even Rate</div>
+          <div className="rounded-xl bg-[var(--surface-subtle)] px-4 py-2 text-right text-xs">
+            <div className="text-[var(--ink-muted)]">Freelance Break-Even Rate</div>
             <div className="text-lg font-extrabold tabular-nums">
               {formatMoney(Math.ceil(cmp.breakEvenRate), currency)}/hr
             </div>
@@ -105,7 +105,7 @@ export const FreelanceVsFulltimePage: React.FC<FreelanceVsFulltimePageProps> = (
 
       <div className="grid gap-6 md:grid-cols-2">
         <div className="space-y-4 rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
-          <h2 className="text-base font-bold text-slate-900 dark:text-white">
+          <h2 className="text-base font-bold text-[var(--ink)]">
             Full-Time Salary Offer
           </h2>
           {[
@@ -115,7 +115,7 @@ export const FreelanceVsFulltimePage: React.FC<FreelanceVsFulltimePageProps> = (
             { label: 'Effective Employee Tax (%)', val: empTaxPct, set: setEmpTaxPct, step: 1 },
           ].map((f) => (
             <div key={f.label} className="flex items-center justify-between gap-3">
-              <span className="text-xs font-medium text-slate-600 dark:text-slate-300">{f.label}</span>
+              <span className="text-xs font-medium text-[var(--ink-secondary)]">{f.label}</span>
               <input
                 type="number"
                 step={f.step}
@@ -130,7 +130,7 @@ export const FreelanceVsFulltimePage: React.FC<FreelanceVsFulltimePageProps> = (
               <span>Total Comp (incl. benefits)</span>
               <span className="font-semibold tabular-nums">{formatMoney(cmp.empTotalComp, currency)}</span>
             </div>
-            <div className="mt-1 flex justify-between text-base font-extrabold text-slate-900 dark:text-white">
+            <div className="mt-1 flex justify-between text-base font-extrabold text-[var(--ink)]">
               <span>Est. Net + Benefits</span>
               <span className="tabular-nums">{formatMoney(cmp.empNet, currency)}</span>
             </div>
@@ -138,7 +138,7 @@ export const FreelanceVsFulltimePage: React.FC<FreelanceVsFulltimePageProps> = (
         </div>
 
         <div className="space-y-4 rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
-          <h2 className="text-base font-bold text-slate-900 dark:text-white">
+          <h2 className="text-base font-bold text-[var(--ink)]">
             Independent Freelance Scenario
           </h2>
           {[
@@ -148,7 +148,7 @@ export const FreelanceVsFulltimePage: React.FC<FreelanceVsFulltimePageProps> = (
             { label: 'Effective Self-Employed Tax (%)', val: freelanceTaxPct, set: setFreelanceTaxPct, step: 1 },
           ].map((f) => (
             <div key={f.label} className="flex items-center justify-between gap-3">
-              <span className="text-xs font-medium text-slate-600 dark:text-slate-300">{f.label}</span>
+              <span className="text-xs font-medium text-[var(--ink-secondary)]">{f.label}</span>
               <input
                 type="number"
                 step={f.step}

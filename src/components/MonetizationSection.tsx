@@ -1,5 +1,5 @@
 import React from 'react';
-import { CheckCircle2, ExternalLink, Lock, ShieldCheck, Sparkles, X } from 'lucide-react';
+import { ArrowUpRight, Check, Lock, X } from 'lucide-react';
 import { MONETIZATION_CONFIG } from '../config/monetization';
 
 interface MonetizationSectionProps {
@@ -10,95 +10,113 @@ export const MonetizationSection: React.FC<MonetizationSectionProps> = ({ onOpen
   const { proKit, affiliateStack, showAffiliateBanner, affiliateDisclosure } = MONETIZATION_CONFIG;
 
   return (
-    <section className="no-print space-y-8">
-      {/* Pro Digital Product Card */}
+    <section className="no-print space-y-10 border-t pt-10" style={{ borderColor: 'var(--rule)' }}>
+      {/* Editorial Pro Kit Strip — Matte Ink & Signal Accent */}
       {proKit.enabled && (
-        <div className="overflow-hidden rounded-3xl border border-indigo-200 bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 p-6 text-white shadow-xl sm:p-8 dark:border-indigo-500/30">
+        <div
+          className="rounded-[14px] border p-6 sm:p-8"
+          style={{
+            backgroundColor: 'var(--accent)',
+            borderColor: 'var(--accent)',
+            color: 'var(--accent-ink)',
+          }}
+        >
           <div className="grid items-center gap-6 lg:grid-cols-12">
             <div className="space-y-3 lg:col-span-8">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-indigo-500/20 px-3 py-1 text-xs font-semibold text-indigo-200 ring-1 ring-inset ring-indigo-400/30">
-                <Sparkles className="h-3.5 w-3.5" />
-                Optional Upgrade · {proKit.billingNote}
-              </span>
-              <h2 className="text-2xl font-extrabold tracking-tight sm:text-3xl">
+              <p className="rf-mono text-[11px] uppercase tracking-[0.1em] opacity-70">
+                Optional Bundle · {proKit.billingNote}
+              </p>
+              <h2 className="rf-serif text-3xl leading-[1.08] sm:text-4xl">
                 {proKit.name}
               </h2>
-              <p className="max-w-2xl text-sm leading-relaxed text-slate-300 sm:text-base">
-                {proKit.shortPitch}
-              </p>
-              <ul className="grid gap-2 pt-1 text-xs text-slate-200 sm:grid-cols-2 sm:text-sm">
+              <p className="max-w-xl text-sm leading-relaxed opacity-80">{proKit.shortPitch}</p>
+              <ul className="grid gap-1.5 pt-1 text-xs opacity-90 sm:grid-cols-2">
                 {proKit.includes.slice(0, 4).map((item) => (
                   <li key={item} className="flex items-start gap-2">
-                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" />
+                    <Check
+                      className="mt-0.5 h-3.5 w-3.5 shrink-0"
+                      style={{ color: 'var(--signal)' }}
+                    />
                     <span>{item}</span>
                   </li>
                 ))}
               </ul>
             </div>
 
-            <div className="flex flex-col items-start gap-3 rounded-2xl bg-white/10 p-5 backdrop-blur lg:col-span-4 lg:items-center lg:text-center">
-              <div className="text-xs font-semibold uppercase tracking-wider text-indigo-200">
-                Lifetime Access
+            <div
+              className="flex flex-col items-start gap-3 border-t pt-5 lg:col-span-4 lg:items-end lg:border-l lg:border-t-0 lg:pl-6 lg:pt-0 lg:text-right"
+              style={{ borderColor: 'color-mix(in srgb, var(--accent-ink) 18%, transparent)' }}
+            >
+              <div>
+                <div className="rf-mono text-[10px] uppercase tracking-widest opacity-65">
+                  One-time
+                </div>
+                <div className="rf-mono text-4xl font-bold tracking-tight">
+                  {proKit.priceDisplay}
+                </div>
               </div>
-              <div className="text-4xl font-black tabular-nums">{proKit.priceDisplay}</div>
               <button
                 type="button"
                 onClick={onOpenProModal}
-                className="w-full rounded-xl bg-indigo-500 px-5 py-3 text-sm font-bold text-white shadow-lg shadow-indigo-500/30 transition hover:bg-indigo-400"
+                className="w-full rounded-[6px] px-5 py-2.5 text-sm font-semibold transition hover:opacity-90 lg:w-auto"
+                style={{
+                  backgroundColor: 'var(--signal)',
+                  color: '#ffffff',
+                }}
               >
-                Preview &amp; Get the Kit
+                Preview &amp; Get the Kit →
               </button>
-              <span className="flex items-center gap-1 text-[11px] text-slate-300">
-                <ShieldCheck className="h-3.5 w-3.5 text-emerald-400" />
-                {proKit.guarantee}
-              </span>
+              <span className="text-[11px] opacity-65">{proKit.guarantee}</span>
             </div>
           </div>
         </div>
       )}
 
-      {/* Contextual Affiliate Stack */}
+      {/* Contextual Partner Stack */}
       {showAffiliateBanner && (
         <div className="space-y-4">
-          <div className="flex flex-wrap items-end justify-between gap-2">
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
             <div>
-              <h2 className="text-lg font-bold text-slate-900 dark:text-white">
-                Recommended Freelance Finance Stack
+              <p className="rf-eyebrow">Partner Stack</p>
+              <h2 className="mt-0.5 text-base font-semibold text-[var(--ink)]">
+                Recommended Freelance Infrastructure
               </h2>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
-                {affiliateDisclosure}
-              </p>
             </div>
+            <p className="max-w-md text-[11px] text-[var(--ink-muted)]">{affiliateDisclosure}</p>
           </div>
 
-          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            {affiliateStack.map((item) => (
+          <div
+            className="grid overflow-hidden rounded-[12px] border sm:grid-cols-2 lg:grid-cols-4"
+            style={{ borderColor: 'var(--rule)', backgroundColor: 'var(--surface)' }}
+          >
+            {affiliateStack.map((item, idx) => (
               <a
                 key={item.id}
                 href={item.url}
                 target="_blank"
                 rel="noopener noreferrer sponsored"
-                className="group flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-4 transition hover:border-indigo-400 hover:shadow-md dark:border-slate-800 dark:bg-slate-900 dark:hover:border-indigo-500/60"
+                className={`group flex flex-col justify-between p-4 transition hover:bg-[var(--surface-subtle)] ${
+                  idx > 0 ? 'border-t sm:border-l sm:border-t-0' : ''
+                }`}
+                style={{ borderColor: 'var(--rule)' }}
               >
                 <div>
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
-                      {item.category}
-                    </span>
-                    <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-bold text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300">
+                    <span className="rf-eyebrow">{item.category}</span>
+                    <span className="rf-mono text-[10px]" style={{ color: 'var(--signal)' }}>
                       {item.badge}
                     </span>
                   </div>
-                  <h3 className="mt-2 text-sm font-bold text-slate-900 group-hover:text-indigo-600 dark:text-white dark:group-hover:text-indigo-400">
-                    {item.name}
-                  </h3>
-                  <p className="mt-1 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
+                  <h3 className="mt-2 text-sm font-semibold text-[var(--ink)]">{item.name}</h3>
+                  <p className="mt-1 text-xs leading-relaxed text-[var(--ink-secondary)]">
                     {item.description}
                   </p>
                 </div>
-                <div className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-indigo-600 dark:text-indigo-400">
-                  <span>{item.cta}</span>
-                  <ExternalLink className="h-3 w-3 transition group-hover:translate-x-0.5" />
+                <div className="mt-4 inline-flex items-center gap-1 text-xs font-medium text-[var(--ink)]">
+                  <span className="underline decoration-[var(--rule-strong)] underline-offset-4 group-hover:decoration-[var(--ink)]">
+                    {item.cta}
+                  </span>
+                  <ArrowUpRight className="h-3.5 w-3.5 text-[var(--ink-muted)]" />
                 </div>
               </a>
             ))}
@@ -120,26 +138,25 @@ export const ProKitModal: React.FC<ProKitModalProps> = ({ open, onClose }) => {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-4 backdrop-blur-sm"
       role="dialog"
       aria-modal="true"
       aria-labelledby="pro-modal-title"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-lg rounded-3xl border border-slate-200 bg-white p-6 shadow-2xl dark:border-slate-800 dark:bg-slate-900"
+        className="rf-panel rf-enter w-full max-w-lg p-6 shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-start justify-between gap-4">
+        <div
+          className="flex items-start justify-between gap-4 border-b pb-4"
+          style={{ borderColor: 'var(--rule)' }}
+        >
           <div>
-            <span className="inline-flex items-center gap-1 rounded-full bg-indigo-50 px-2.5 py-0.5 text-xs font-semibold text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300">
-              <Sparkles className="h-3 w-3" />
+            <p className="rf-eyebrow" style={{ color: 'var(--signal)' }}>
               One-Time Purchase · {proKit.priceDisplay}
-            </span>
-            <h2
-              id="pro-modal-title"
-              className="mt-2 text-xl font-extrabold text-slate-900 dark:text-white"
-            >
+            </p>
+            <h2 id="pro-modal-title" className="rf-serif mt-1 text-3xl text-[var(--ink)]">
               {proKit.name}
             </h2>
           </div>
@@ -147,61 +164,64 @@ export const ProKitModal: React.FC<ProKitModalProps> = ({ open, onClose }) => {
             type="button"
             onClick={onClose}
             aria-label="Close modal"
-            className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-slate-800 dark:hover:text-white"
+            className="rf-btn-ghost p-1.5"
           >
-            <X className="h-5 w-5" />
+            <X className="h-4 w-4" />
           </button>
         </div>
 
-        <p className="mt-3 text-sm text-slate-600 dark:text-slate-300">{proKit.shortPitch}</p>
+        <p className="mt-4 text-sm leading-relaxed text-[var(--ink-secondary)]">
+          {proKit.shortPitch}
+        </p>
 
-        <ul className="mt-4 space-y-2.5 text-sm text-slate-700 dark:text-slate-200">
+        <ul className="mt-4 space-y-2 text-[13px] text-[var(--ink)]">
           {proKit.includes.map((item) => (
             <li key={item} className="flex items-start gap-2.5">
-              <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-500" />
+              <Check className="mt-0.5 h-4 w-4 shrink-0" style={{ color: 'var(--signal)' }} />
               <span>{item}</span>
             </li>
           ))}
         </ul>
 
-        <details className="mt-4 rounded-xl border border-slate-200 bg-slate-50 p-3 text-xs dark:border-slate-800 dark:bg-slate-950/60">
-          <summary className="cursor-pointer font-semibold text-indigo-600 dark:text-indigo-400">
+        <details className="rf-well mt-4 p-3 text-xs">
+          <summary className="cursor-pointer font-semibold text-[var(--ink)]">
             Preview sample excerpt inside the kit
           </summary>
-          <p className="mt-2 italic leading-relaxed text-slate-600 dark:text-slate-300">
+          <p className="mt-2 italic leading-relaxed text-[var(--ink-secondary)]">
             &ldquo;I can&apos;t discount the same scope by 30%, as that protects the quality and
             turnaround I&apos;m committing to. What I can do is adjust the scope to fit your
             budget — shipping Core Phase 1 now and moving Phase 2 items to a follow-up sprint.&rdquo;
           </p>
         </details>
 
-        <div className="mt-6 flex flex-col gap-2.5 sm:flex-row">
+        <div className="mt-5 flex flex-col gap-2 sm:flex-row">
           <a
             href={proKit.checkoutUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-indigo-600 px-5 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-indigo-500"
+            className="rf-btn-primary inline-flex flex-1 items-center justify-center gap-2 px-5 py-2.5 text-sm font-semibold"
           >
-            <Lock className="h-4 w-4" />
+            <Lock className="h-3.5 w-3.5" />
             Checkout securely · {proKit.priceDisplay}
           </a>
           <button
             type="button"
             onClick={onClose}
-            className="rounded-xl border border-slate-200 px-4 py-3 text-sm font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"
+            className="rf-btn-ghost px-4 py-2.5 text-sm font-medium"
           >
-            Maybe later
+            Cancel
           </button>
         </div>
-        <div className="mt-3 flex flex-col items-center gap-1.5 text-center text-[11px] text-slate-500 dark:text-slate-400">
+
+        <div className="mt-3 flex flex-col items-center gap-1 text-center text-[11px] text-[var(--ink-muted)]">
           <a
             href="/downloads/rateforge-free-quote-checklist.md"
             download
-            className="font-semibold text-indigo-600 hover:underline dark:text-indigo-400"
+            className="font-medium text-[var(--ink)] underline decoration-[var(--rule-strong)] underline-offset-4 hover:decoration-[var(--ink)]"
           >
-            Prefer to try first? Download the free Quote Checklist (.md) →
+            Or download the free Quote Checklist (.md) first
           </a>
-          <span>{proKit.guarantee} · Instant digital download.</span>
+          <span>{proKit.guarantee} · Instant ZIP download.</span>
         </div>
       </div>
     </div>

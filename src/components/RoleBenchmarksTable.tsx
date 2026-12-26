@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowUpRight, BarChart3 } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 
 interface RoleBenchmarksTableProps {
   onNavigate: (path: string) => void;
@@ -27,54 +27,54 @@ const BENCHMARKS = [
 
 export const RoleBenchmarksTable: React.FC<RoleBenchmarksTableProps> = ({ onNavigate }) => {
   return (
-    <section className="no-print rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6 dark:border-slate-800 dark:bg-slate-900">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-2">
-          <BarChart3 className="h-4 w-4 text-indigo-600 dark:text-indigo-400" />
-          <h2 className="text-base font-bold text-slate-900 dark:text-white">
-            2026 Freelance Rate Benchmarks by Discipline (US / EU Ballpark)
+    <section className="no-print space-y-4 border-t pt-10" style={{ borderColor: 'var(--rule)' }}>
+      <div className="flex flex-wrap items-baseline justify-between gap-2">
+        <div>
+          <p className="rf-eyebrow">Reference Index · 2026</p>
+          <h2 className="mt-0.5 text-lg font-semibold text-[var(--ink)]">
+            Freelance Rate Benchmarks by Discipline
           </h2>
         </div>
-        <span className="text-[11px] text-slate-500 dark:text-slate-400">
-          Click any role to load its preset
-        </span>
+        <span className="rf-mono text-[11px] text-[var(--ink-muted)]">US / EU ballpark</span>
       </div>
 
-      <div className="mt-4 overflow-x-auto">
-        <table className="w-full text-left text-xs sm:text-sm">
-          <thead className="border-b border-slate-200 text-slate-500 dark:border-slate-800 dark:text-slate-400">
+      <div className="rf-panel overflow-x-auto">
+        <table className="w-full text-left text-xs sm:text-[13px]">
+          <thead
+            className="border-b text-[11px] uppercase tracking-wider text-[var(--ink-muted)]"
+            style={{ borderColor: 'var(--rule)', backgroundColor: 'var(--surface-subtle)' }}
+          >
             <tr>
-              <th className="py-2 pr-4 font-semibold">Role</th>
-              <th className="px-3 py-2 text-right font-semibold">Typical Hourly</th>
-              <th className="px-3 py-2 text-right font-semibold">Day Rate (8h)</th>
-              <th className="py-2 pl-3 text-right font-semibold">Preset</th>
+              <th className="px-4 py-2.5 font-medium">Discipline</th>
+              <th className="px-3 py-2.5 text-right font-medium">Hourly</th>
+              <th className="px-3 py-2.5 text-right font-medium">Day (8h)</th>
+              <th className="px-4 py-2.5 text-right font-medium">Preset</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-slate-100 tabular-nums dark:divide-slate-800/80">
+          <tbody className="divide-y" style={{ borderColor: 'var(--rule)' }}>
             {BENCHMARKS.map((row) => (
               <tr
                 key={row.slug}
-                className="transition hover:bg-slate-50 dark:hover:bg-slate-800/40"
+                className="transition hover:bg-[var(--surface-subtle)]"
+                style={{ borderColor: 'var(--rule)' }}
               >
-                <td className="py-2.5 pr-4 font-semibold text-slate-900 dark:text-white">
-                  {row.role}
-                </td>
-                <td className="px-3 py-2.5 text-right text-slate-700 dark:text-slate-300">
+                <td className="px-4 py-2.5 font-medium text-[var(--ink)]">{row.role}</td>
+                <td className="rf-mono px-3 py-2.5 text-right text-[var(--ink-secondary)]">
                   {row.hourly}
                 </td>
-                <td className="px-3 py-2.5 text-right text-slate-700 dark:text-slate-300">
+                <td className="rf-mono px-3 py-2.5 text-right text-[var(--ink-secondary)]">
                   {row.day}
                 </td>
-                <td className="py-2.5 pl-3 text-right">
+                <td className="px-4 py-2.5 text-right">
                   <a
                     href={row.slug}
                     onClick={(e) => {
                       e.preventDefault();
                       onNavigate(row.slug);
                     }}
-                    className="inline-flex items-center gap-0.5 text-xs font-semibold text-indigo-600 hover:underline dark:text-indigo-400"
+                    className="rf-mono inline-flex items-center gap-0.5 text-[11px] font-medium text-[var(--ink)] underline decoration-[var(--rule-strong)] underline-offset-4 hover:decoration-[var(--ink)]"
                   >
-                    Open
+                    Load
                     <ArrowUpRight className="h-3 w-3" />
                   </a>
                 </td>

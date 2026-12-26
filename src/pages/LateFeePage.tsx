@@ -83,7 +83,7 @@ Best,
       <button
         type="button"
         onClick={() => onNavigate('/')}
-        className="inline-flex items-center gap-1.5 text-xs font-semibold text-indigo-600 hover:underline dark:text-indigo-400"
+        className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--signal)] hover:underline dark:text-[var(--signal)]"
       >
         <ArrowLeft className="h-3.5 w-3.5" />
         Back to RateForge Suite
@@ -93,7 +93,7 @@ Best,
         <span className="inline-flex rounded-full bg-amber-50 px-3 py-1 text-xs font-semibold text-amber-700 dark:bg-amber-500/15 dark:text-amber-300">
           Cash Flow Protection · Free Tool
         </span>
-        <h1 className="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl dark:text-white">
+        <h1 className="text-3xl font-extrabold tracking-tight text-[var(--ink)] sm:text-4xl">
           Overdue Invoice Late Fee Calculator
         </h1>
         <p className="max-w-2xl text-sm text-slate-600 sm:text-base dark:text-slate-300">
@@ -103,7 +103,7 @@ Best,
       </section>
 
       <div className="grid gap-6 lg:grid-cols-12">
-        <div className="space-y-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm lg:col-span-5 dark:border-slate-800 dark:bg-slate-900">
+        <div className="space-y-4 rounded-2xl border border-slate-200 rf-panel p-6 lg:col-span-5 dark:border-slate-800 dark:bg-slate-900">
           <div className="grid grid-cols-2 gap-3">
             <div>
               <label htmlFor="lf-amt" className="mb-1 block text-xs font-medium text-slate-500">
@@ -145,7 +145,7 @@ Best,
               max={180}
               value={daysOverdue}
               onChange={(e) => setDaysOverdue(Number(e.target.value))}
-              className="mt-1.5 h-2 w-full rounded-lg bg-slate-200 dark:bg-slate-800"
+              className="mt-1.5 w-full"
             />
           </div>
 
@@ -164,7 +164,7 @@ Best,
               step={0.25}
               value={monthlyRatePct}
               onChange={(e) => setMonthlyRatePct(Number(e.target.value))}
-              className="mt-1.5 h-2 w-full rounded-lg bg-slate-200 dark:bg-slate-800"
+              className="mt-1.5 w-full"
             />
           </div>
 
@@ -182,8 +182,8 @@ Best,
                   onClick={() => setTone(t.id)}
                   className={`flex-1 rounded-lg py-1.5 text-xs font-semibold transition ${
                     tone === t.id
-                      ? 'bg-indigo-600 text-white'
-                      : 'border border-slate-200 bg-slate-50 text-slate-600 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-300'
+                      ? 'bg-[var(--accent)] text-[var(--accent-ink)]'
+                      : 'border border-slate-200 bg-slate-50 text-slate-600 dark:border-slate-700 bg-[var(--surface-subtle)] text-[var(--ink-secondary)]'
                   }`}
                 >
                   {t.label}
@@ -197,7 +197,7 @@ Best,
           <div className="grid gap-3 sm:grid-cols-3">
             <div className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
               <div className="text-xs text-slate-500">Original Invoice</div>
-              <div className="mt-1 text-xl font-bold tabular-nums text-slate-900 dark:text-white">
+              <div className="mt-1 text-xl font-bold tabular-nums text-[var(--ink)]">
                 {formatMoney(invoiceAmount, currency, 2)}
               </div>
             </div>
@@ -209,9 +209,9 @@ Best,
                 +{formatMoney(calc.lateFee, currency, 2)}
               </div>
             </div>
-            <div className="rounded-2xl border border-indigo-200 bg-indigo-50/70 p-4 dark:border-indigo-500/30 dark:bg-indigo-950/30">
-              <div className="text-xs text-indigo-700 dark:text-indigo-300">Updated Balance</div>
-              <div className="mt-1 text-xl font-black tabular-nums text-indigo-700 dark:text-indigo-300">
+            <div className="rounded-2xl border border-[var(--signal-rule)] bg-[var(--signal-soft)] p-4 dark:border-[var(--signal)]/30 dark:bg-[var(--signal-soft)]">
+              <div className="text-xs text-[var(--signal)] dark:text-[var(--signal)]">Updated Balance</div>
+              <div className="mt-1 text-xl font-black tabular-nums text-[var(--signal)] dark:text-[var(--signal)]">
                 {formatMoney(calc.updatedTotal, currency, 2)}
               </div>
             </div>
@@ -219,13 +219,13 @@ Best,
 
           <div className="space-y-2 rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
             <div className="flex items-center justify-between">
-              <h2 className="text-sm font-bold text-slate-900 dark:text-white">
+              <h2 className="text-sm font-bold text-[var(--ink)]">
                 Overdue Payment Reminder Email
               </h2>
               <button
                 type="button"
                 onClick={handleCopy}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-semibold text-white hover:bg-indigo-600 dark:bg-indigo-600"
+                className="inline-flex items-center gap-1.5 rounded-lg rf-btn-primary px-3 py-1.5 text-xs font-semibold"
               >
                 {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
                 {copied ? 'Copied!' : 'Copy Email'}
@@ -237,7 +237,7 @@ Best,
             <button
               type="button"
               onClick={onOpenProModal}
-              className="inline-flex items-center gap-1.5 pt-1 text-xs font-semibold text-indigo-600 hover:underline dark:text-indigo-400"
+              className="inline-flex items-center gap-1.5 pt-1 text-xs font-semibold text-[var(--signal)] hover:underline dark:text-[var(--signal)]"
             >
               <Sparkles className="h-3.5 w-3.5" />
               Protect every project with airtight payment clauses in Pro Kit →

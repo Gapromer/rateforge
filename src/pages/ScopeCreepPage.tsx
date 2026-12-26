@@ -61,7 +61,7 @@ Best,
       <button
         type="button"
         onClick={() => onNavigate('/')}
-        className="inline-flex items-center gap-1.5 text-xs font-semibold text-indigo-600 hover:underline dark:text-indigo-400"
+        className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--signal)] hover:underline dark:text-[var(--signal)]"
       >
         <ArrowLeft className="h-3.5 w-3.5" />
         Back to RateForge Suite
@@ -71,7 +71,7 @@ Best,
         <span className="inline-flex rounded-full bg-rose-50 px-3 py-1 text-xs font-semibold text-rose-700 dark:bg-rose-500/15 dark:text-rose-300">
           Profit Leak Diagnostic · Free Tool
         </span>
-        <h1 className="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl dark:text-white">
+        <h1 className="text-3xl font-extrabold tracking-tight text-[var(--ink)] sm:text-4xl">
           Scope Creep Cost Calculator
         </h1>
         <p className="max-w-2xl text-sm leading-relaxed text-slate-600 sm:text-base dark:text-slate-300">
@@ -81,7 +81,7 @@ Best,
       </section>
 
       <div className="grid gap-6 lg:grid-cols-12">
-        <div className="space-y-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm lg:col-span-5 dark:border-slate-800 dark:bg-slate-900">
+        <div className="space-y-4 rounded-2xl border border-slate-200 rf-panel p-6 lg:col-span-5 dark:border-slate-800 dark:bg-slate-900">
           <div>
             <label htmlFor="sc-fee" className="flex justify-between text-sm font-medium">
               <span>Quoted Project Fee</span>
@@ -95,7 +95,7 @@ Best,
               step={500}
               value={projectFee}
               onChange={(e) => setProjectFee(Number(e.target.value))}
-              className="mt-1.5 h-2 w-full rounded-lg bg-slate-200 dark:bg-slate-800"
+              className="mt-1.5 w-full"
             />
           </div>
 
@@ -111,7 +111,7 @@ Best,
               max={300}
               value={quotedHours}
               onChange={(e) => setQuotedHours(Number(e.target.value))}
-              className="mt-1.5 h-2 w-full rounded-lg bg-slate-200 dark:bg-slate-800"
+              className="mt-1.5 w-full"
             />
           </div>
 
@@ -129,7 +129,7 @@ Best,
               max={150}
               value={extraHours}
               onChange={(e) => setExtraHours(Number(e.target.value))}
-              className="mt-1.5 h-2 w-full rounded-lg bg-slate-200 dark:bg-slate-800"
+              className="mt-1.5 w-full"
             />
           </div>
 
@@ -145,21 +145,21 @@ Best,
               max={30}
               value={projectsPerYear}
               onChange={(e) => setProjectsPerYear(Number(e.target.value))}
-              className="mt-1.5 h-2 w-full rounded-lg bg-slate-200 dark:bg-slate-800"
+              className="mt-1.5 w-full"
             />
           </div>
         </div>
 
         <div className="space-y-4 lg:col-span-7">
-          <div className="rounded-2xl border border-rose-200 bg-gradient-to-br from-rose-600 to-orange-600 p-6 text-white shadow-lg">
-            <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-rose-100">
+          <div className="rf-panel border-t-[3px] border-t-[var(--danger)] p-6">
+            <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[var(--ink-secondary)]">
               <AlertTriangle className="h-4 w-4" />
               Annual Unpaid Revenue Leak
             </div>
             <div className="mt-1 text-4xl font-black tabular-nums sm:text-5xl">
               {formatMoney(stats.annualLeak, currency)} / yr
             </div>
-            <p className="mt-1 text-sm text-rose-100">
+            <p className="mt-1 text-sm text-[var(--ink-secondary)]">
               {formatMoney(stats.lostOnThisProject, currency)} lost on this single project alone.
             </p>
           </div>
@@ -167,7 +167,7 @@ Best,
           <div className="grid gap-3 sm:grid-cols-3">
             <div className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
               <div className="text-xs text-slate-500">Planned Hourly</div>
-              <div className="mt-1 text-2xl font-extrabold tabular-nums text-slate-900 dark:text-white">
+              <div className="mt-1 text-2xl font-extrabold tabular-nums text-[var(--ink)]">
                 {formatMoney(stats.targetHourly, currency)}/h
               </div>
             </div>
@@ -187,13 +187,13 @@ Best,
 
           <div className="space-y-2 rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
             <div className="flex items-center justify-between">
-              <h2 className="text-sm font-bold text-slate-900 dark:text-white">
+              <h2 className="text-sm font-bold text-[var(--ink)]">
                 Ready-to-Send Change-Order Email
               </h2>
               <button
                 type="button"
                 onClick={handleCopy}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-semibold text-white hover:bg-indigo-600 dark:bg-indigo-600"
+                className="inline-flex items-center gap-1.5 rounded-lg rf-btn-primary px-3 py-1.5 text-xs font-semibold"
               >
                 {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
                 {copied ? 'Copied!' : 'Copy Email'}
@@ -205,7 +205,7 @@ Best,
             <button
               type="button"
               onClick={onOpenProModal}
-              className="inline-flex items-center gap-1.5 pt-1 text-xs font-semibold text-indigo-600 hover:underline dark:text-indigo-400"
+              className="inline-flex items-center gap-1.5 pt-1 text-xs font-semibold text-[var(--signal)] hover:underline dark:text-[var(--signal)]"
             >
               <Sparkles className="h-3.5 w-3.5" />
               Stop scope creep permanently with the SOW + Revision Cap template in Pro Kit →

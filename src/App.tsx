@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
 import { Calculator, FileText, Repeat, Check, X } from 'lucide-react';
 import { Header } from './components/Header';
+import { HairlineLedgerFigure } from './components/HairlineLedgerFigure';
 import { RateCalculator } from './components/RateCalculator';
 import { QuoteBuilder } from './components/QuoteBuilder';
 import { RetainerPlanner } from './components/RetainerPlanner';
@@ -422,10 +423,10 @@ export function App() {
   const isVsFulltime = pathname === '/tools/freelance-vs-fulltime';
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
+    <div className="min-h-screen bg-[var(--canvas)] text-[var(--ink)]">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-lg focus:bg-indigo-600 focus:px-4 focus:py-2 focus:text-xs focus:font-bold focus:text-white"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-[6px] focus:bg-[var(--accent)] focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:text-[var(--accent-ink)]"
       >
         Skip to main content
       </a>
@@ -441,7 +442,7 @@ export function App() {
         onNavigate={navigate}
       />
 
-      <main id="main-content" className="mx-auto max-w-7xl space-y-8 px-4 py-8 sm:px-6 sm:py-10">
+      <main id="main-content" className="mx-auto max-w-6xl space-y-10 px-4 py-8 sm:px-6 sm:py-12">
         {isLegal ? (
           <Suspense fallback={<PageLoader />}>
             <LegalPage
@@ -505,30 +506,55 @@ export function App() {
           </Suspense>
         ) : (
           <>
-            <section className="no-print space-y-3 text-center sm:text-left">
-              <span className="inline-flex items-center rounded-full bg-indigo-50 px-3 py-1 text-xs font-semibold text-indigo-700 ring-1 ring-inset ring-indigo-600/15 dark:bg-indigo-500/10 dark:text-indigo-300 dark:ring-indigo-400/20">
-                {currentPage.eyebrow}
-              </span>
-              <h1 className="max-w-3xl text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl dark:text-white">
-                {currentPage.h1}
-              </h1>
-              <p className="max-w-2xl text-sm leading-relaxed text-slate-600 sm:text-base dark:text-slate-300">
-                {currentPage.subtitle}
-              </p>
-              <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
-                Benchmark: {currentPage.benchmarkNote}
-              </p>
+            {/* Editorial Hero + Hairline Isometric Figure */}
+            <section className="no-print grid items-center gap-6 pb-2 lg:grid-cols-12">
+              <div className="space-y-3.5 lg:col-span-7">
+                <p className="rf-eyebrow" style={{ color: 'var(--signal)' }}>
+                  01 — {currentPage.eyebrow}
+                </p>
+                <h1 className="rf-serif text-4xl leading-[1.03] text-[var(--ink)] sm:text-[54px]">
+                  {currentPage.slug === '/' ? (
+                    <>
+                      Stop undercharging.{' '}
+                      <em className="italic" style={{ color: 'var(--signal)' }}>
+                        Price every project
+                      </em>{' '}
+                      with precision.
+                    </>
+                  ) : (
+                    currentPage.h1
+                  )}
+                </h1>
+                <p className="max-w-xl text-[15px] leading-relaxed text-[var(--ink-secondary)]">
+                  {currentPage.subtitle}
+                </p>
+                <p
+                  className="rf-mono border-l-2 pl-3 text-[11px] leading-relaxed text-[var(--ink-muted)]"
+                  style={{ borderColor: 'var(--rule-strong)' }}
+                >
+                  {currentPage.benchmarkNote}
+                </p>
+              </div>
+              <div className="lg:col-span-5">
+                <HairlineLedgerFigure
+                  hourlyLabel={`${rateInputs.currency === 'EUR' ? '€' : rateInputs.currency === 'GBP' ? '£' : '$'}${Math.round(rateResults.tiers.recommended.hourly)} / HR`}
+                  billableLabel={`${rateInputs.billableRatioPercent}%`}
+                  taxLabel={`${rateInputs.taxRatePercent}%`}
+                />
+              </div>
             </section>
 
+            {/* Hairline Underline Mode Tabs */}
             <div
               role="tablist"
               aria-label="Calculator modes"
-              className="no-print inline-flex w-full flex-wrap gap-1.5 rounded-2xl border border-slate-200 bg-white p-1.5 shadow-sm sm:w-auto dark:border-slate-800 dark:bg-slate-900"
+              className="no-print flex flex-wrap gap-6 border-b"
+              style={{ borderColor: 'var(--rule)' }}
             >
               {[
-                { id: 'rate' as const, label: 'Hourly & Day Rate', icon: Calculator },
-                { id: 'quote' as const, label: 'Project Quote Builder', icon: FileText },
-                { id: 'retainer' as const, label: 'Retainer Planner', icon: Repeat },
+                { id: 'rate' as const, idx: '01', label: 'Hourly & Day Rate', icon: Calculator },
+                { id: 'quote' as const, idx: '02', label: 'Project Quote', icon: FileText },
+                { id: 'retainer' as const, idx: '03', label: 'Retainer Planner', icon: Repeat },
               ].map((tab) => {
                 const Icon = tab.icon;
                 const active = activeTab === tab.id;
@@ -539,13 +565,14 @@ export function App() {
                     role="tab"
                     aria-selected={active}
                     onClick={() => setActiveTab(tab.id)}
-                    className={`inline-flex flex-1 items-center justify-center gap-2 rounded-xl px-4 py-2 text-xs font-bold transition sm:flex-none sm:text-sm ${
-                      active
-                        ? 'bg-indigo-600 text-white shadow-sm'
-                        : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white'
-                    }`}
+                    className="-mb-px inline-flex items-center gap-2 border-b-2 pb-3 text-[13px] font-semibold transition"
+                    style={{
+                      borderColor: active ? 'var(--ink)' : 'transparent',
+                      color: active ? 'var(--ink)' : 'var(--ink-muted)',
+                    }}
                   >
-                    <Icon className="h-4 w-4" />
+                    <span className="rf-mono text-[10px] opacity-60">{tab.idx}</span>
+                    <Icon className="h-3.5 w-3.5" />
                     <span>{tab.label}</span>
                   </button>
                 );
@@ -635,97 +662,51 @@ export function App() {
         )}
       </main>
 
-      <footer className="no-print mt-12 border-t border-slate-200 bg-white/60 dark:border-slate-800 dark:bg-slate-950">
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 py-6 text-xs text-slate-500 sm:flex-row sm:px-6 dark:text-slate-400">
-          <p>
-            © {new Date().getFullYear()} {SITE_CONFIG.name}. Free, privacy-first freelance pricing
-            tools. No data leaves your browser.
+      <footer
+        className="no-print mt-14 border-t"
+        style={{ borderColor: 'var(--rule)', backgroundColor: 'var(--surface)' }}
+      >
+        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 py-7 text-xs text-[var(--ink-muted)] sm:flex-row sm:px-6">
+          <p className="rf-mono text-[11px]">
+            © {new Date().getFullYear()} {SITE_CONFIG.name} · 100% client-side
           </p>
-          <div className="flex flex-wrap items-center justify-center gap-4 font-medium">
-            <a
-              href="/tools/invoice-generator/"
-              onClick={(e) => {
-                e.preventDefault();
-                navigate('/tools/invoice-generator/');
-              }}
-              className="hover:text-indigo-600 dark:hover:text-indigo-400"
-            >
-              Invoice PDF
-            </a>
-            <a
-              href="/tools/value-pricing-calculator/"
-              onClick={(e) => {
-                e.preventDefault();
-                navigate('/tools/value-pricing-calculator/');
-              }}
-              className="hover:text-indigo-600 dark:hover:text-indigo-400"
-            >
-              Value Pricing
-            </a>
-            <a
-              href="/tools/scope-creep-calculator/"
-              onClick={(e) => {
-                e.preventDefault();
-                navigate('/tools/scope-creep-calculator/');
-              }}
-              className="hover:text-indigo-600 dark:hover:text-indigo-400"
-            >
-              Scope Creep
-            </a>
-            <a
-              href="/guides/how-to-calculate-freelance-rate/"
-              onClick={(e) => {
-                e.preventDefault();
-                navigate('/guides/how-to-calculate-freelance-rate/');
-              }}
-              className="hover:text-indigo-600 dark:hover:text-indigo-400"
-            >
-              Guide
-            </a>
-            <a
-              href="/it/"
-              onClick={(e) => {
-                e.preventDefault();
-                navigate('/it/');
-              }}
-              className="hover:text-indigo-600 dark:hover:text-indigo-400"
-            >
-              Italiano (Forfettario)
-            </a>
+          <div className="flex flex-wrap items-center justify-center gap-4 font-medium text-[var(--ink-secondary)]">
+            {[
+              { href: '/tools/invoice-generator/', label: 'Invoice' },
+              { href: '/tools/value-pricing-calculator/', label: 'Value' },
+              { href: '/tools/scope-creep-calculator/', label: 'Scope Creep' },
+              { href: '/guides/how-to-calculate-freelance-rate/', label: 'Guide' },
+              { href: '/it/', label: 'Italiano' },
+              { href: '/privacy/', label: 'Privacy' },
+              { href: '/terms/', label: 'Terms' },
+            ].map((l) => (
+              <a
+                key={l.href}
+                href={l.href}
+                onClick={(e) => {
+                  e.preventDefault();
+                  navigate(l.href);
+                }}
+                className="transition hover:text-[var(--ink)]"
+              >
+                {l.label}
+              </a>
+            ))}
             <a
               href="/embed/"
               onClick={(e) => {
                 e.preventDefault();
                 window.open('/embed/', '_blank', 'noopener');
               }}
-              className="hover:text-indigo-600 dark:hover:text-indigo-400"
+              className="transition hover:text-[var(--ink)]"
             >
               Embed
-            </a>
-            <a
-              href="/privacy/"
-              onClick={(e) => {
-                e.preventDefault();
-                navigate('/privacy/');
-              }}
-              className="hover:text-indigo-600 dark:hover:text-indigo-400"
-            >
-              Privacy
-            </a>
-            <a
-              href="/terms/"
-              onClick={(e) => {
-                e.preventDefault();
-                navigate('/terms/');
-              }}
-              className="hover:text-indigo-600 dark:hover:text-indigo-400"
-            >
-              Terms
             </a>
             <button
               type="button"
               onClick={() => setProModalOpen(true)}
-              className="font-semibold text-indigo-600 hover:underline dark:text-indigo-400"
+              className="font-semibold underline decoration-[var(--signal-rule)] underline-offset-4"
+              style={{ color: 'var(--signal)' }}
             >
               Pro Kit
             </button>
@@ -742,41 +723,42 @@ export function App() {
 
       {shortcutsOpen && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-4 backdrop-blur-sm"
           role="dialog"
           aria-modal="true"
           onClick={() => setShortcutsOpen(false)}
         >
           <div
-            className="w-full max-w-sm rounded-2xl border border-slate-200 bg-white p-5 shadow-2xl dark:border-slate-800 dark:bg-slate-900"
+            className="rf-panel rf-enter w-full max-w-sm p-5 shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between">
-              <h2 className="text-sm font-bold text-slate-900 dark:text-white">
-                Keyboard Shortcuts
-              </h2>
+            <div className="flex items-center justify-between border-b pb-3" style={{ borderColor: 'var(--rule)' }}>
+              <h2 className="text-sm font-semibold text-[var(--ink)]">Keyboard Shortcuts</h2>
               <button
                 type="button"
                 onClick={() => setShortcutsOpen(false)}
                 aria-label="Close shortcuts"
-                className="rounded p-1 text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800"
+                className="rf-btn-ghost p-1"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
-            <ul className="mt-3 space-y-2 text-xs text-slate-600 dark:text-slate-300">
+            <ul className="mt-3 space-y-2 text-xs text-[var(--ink-secondary)]">
               {[
-                ['⌘K / Ctrl+K', 'Open role preset switcher'],
-                ['1', 'Switch to Hourly & Day Rate Calculator'],
-                ['2', 'Switch to Project Quote Builder'],
-                ['3', 'Switch to Retainer Planner'],
-                ['T', 'Toggle Dark / Light theme'],
-                ['?', 'Show / hide shortcuts'],
+                ['⌘K', 'Open role preset switcher'],
+                ['1', 'Hourly & Day Rate'],
+                ['2', 'Project Quote'],
+                ['3', 'Retainer Planner'],
+                ['T', 'Toggle Dark / Light'],
+                ['?', 'Shortcuts help'],
                 ['Esc', 'Close modals'],
               ].map(([key, desc]) => (
                 <li key={key} className="flex items-center justify-between gap-3">
                   <span>{desc}</span>
-                  <kbd className="rounded border border-slate-200 bg-slate-50 px-2 py-0.5 font-mono text-[11px] font-semibold text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">
+                  <kbd
+                    className="rf-mono rounded-[4px] border px-2 py-0.5 text-[11px] font-medium text-[var(--ink)]"
+                    style={{ borderColor: 'var(--rule-strong)', backgroundColor: 'var(--surface-subtle)' }}
+                  >
                     {key}
                   </kbd>
                 </li>
@@ -790,9 +772,14 @@ export function App() {
         <div
           role="status"
           aria-live="polite"
-          className="no-print fixed bottom-5 left-1/2 z-50 flex -translate-x-1/2 items-center gap-2 rounded-full bg-slate-900 px-4 py-2 text-xs font-semibold text-white shadow-lg dark:bg-white dark:text-slate-900"
+          className="no-print rf-mono fixed bottom-5 left-1/2 z-50 flex -translate-x-1/2 items-center gap-2 rounded-[6px] border px-4 py-2 text-xs font-medium shadow-lg"
+          style={{
+            backgroundColor: 'var(--accent)',
+            color: 'var(--accent-ink)',
+            borderColor: 'var(--accent)',
+          }}
         >
-          <Check className="h-3.5 w-3.5 text-emerald-400 dark:text-emerald-600" />
+          <Check className="h-3.5 w-3.5" style={{ color: 'var(--signal)' }} />
           <span>{toast}</span>
         </div>
       )}
