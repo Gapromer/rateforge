@@ -65,23 +65,34 @@ What's the biggest pricing mistake you made in year 1? 👇
 ---
 
 ## C. Reel #2 (Con Voce Neurale + Sottotitoli — già renderizzato!)
-File pronto: `marketing/instagram/rateforge-3tier-reel.mp4` (`1080×1920`, `30 fps`, `34,7 s`, voce default `en-US-AndrewNeural`, musica ambient ducked automaticamente).
+- **Video:** `marketing/instagram/rateforge-3tier-reel.mp4` (`1080×1920`, `30 fps`, `34,7 s`, voce default `en-US-AndrewNeural`, musica ambient ducked automaticamente)
+- **Copertina (template riusabile):** `marketing/instagram/rateforge-3tier-reel-cover.png` (`1080×1920`, safe zone verificata per griglia IG `3:4` e `1:1`)
+  - **Come rigenerare / creare nuove copertine dal template:** aggiungi un preset in `scripts/ig_covers.json` e lancia:
+    ```bash
+    python3 scripts/generate-ig-cover.py <preset-id>
+    ```
+    (oppure aggiungi `--guides /tmp/proof.png` per verificare i tagli `3:4` e `1:1`).
 
-### Caption Reel #2 (EN)
+### Caption Reel #2 (EN — ottimizzata per retention & salvataggi)
 ```text
-Sending one flat quote turns every project into a yes-or-no negotiation.
+Sending one flat quote turns every project into a yes-or-no gamble.
 
-Switch to 3-tier anchor options:
-• Essential (0.85×) — lean scope, 1 revision
-• Recommended (1.00×) — full scope + QA + 2 revisions
-• Signature (1.35×) — priority SLA + 30-day support
+Give clients three anchored options instead — here's the real $6,000 breakdown:
 
-When clients compare three scopes instead of your price vs. $0, most pick the middle option — and you keep your margin protected with a 50% upfront deposit + complexity buffer.
+• Essential ($5,100 · 0.85×) — lean scope, 1 revision round
+• Recommended ($6,000 · 1.00×) — full scope + QA + 2 revisions
+• Signature ($8,100 · 1.35×) — priority SLA + 30-day support
 
-Build yours free (no signup, zero watermarks):
+When clients compare three clear scopes instead of your price vs. $0, most pick the middle tier. Pair it with a 50% upfront deposit ($3,000 before work starts) and a +15% complexity buffer, and your margin stays protected.
+
+Save this for your next proposal.
+
+Build your own 3-tier quote free (no signup, zero watermarks, PDF export):
 Link in bio → rateforge-theta.vercel.app
 
-#freelance #freelancer #pricingstrategy #proposal #webdesign #webdevelopment #uxdesign #solopreneur #clientwork #agency
+Do you send 1 flat price or 3 options right now? 👇
+
+#freelance #freelancer #pricingstrategy #freelancetips #proposal #webdesign #webdevelopment #uxdesign #solopreneur #clientwork
 ```
 
 ---

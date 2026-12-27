@@ -1,0 +1,51 @@
+{
+  "covers": [
+    {
+      "id": "reel-02-3tier",
+      "output": "rateforge-3tier-reel-cover.png",
+      "episode": "REEL · 02",
+      "accent": "emerald",
+      "kicker": "PRICING FRAMEWORK",
+      "title_line1": "Stop sending",
+      "title_line2": "one flat quote.",
+      "subtitle": "Use 3-tier anchor options instead:",
+      "rows": [
+        {
+          "label": "Essential",
+          "meta": "0.85×",
+          "value": "$5,100",
+          "note": "Lean scope · 1 rev",
+          "bar": 0.63,
+          "accent": "muted",
+          "highlight": false
+        },
+        {
+          "label": "Recommended",
+          "badge": "MOST PICKED",
+          "value": "$6,000",
+          "note": "Full scope + QA",
+          "bar": 0.74,
+          "accent": "emerald",
+          "highlight": true
+        },
+        {
+          "label": "Signature",
+          "meta": "1.35×",
+          "value": "$8,100",
+          "note": "Priority SLA + support",
+          "bar": 1.0,
+          "accent": "amber",
+          "highlight": false
+        }
+      ],
+      "chips": [
+        "50% Deposit",
+        "+15% Buffer",
+        "Free PDF"
+      ],
+      "url": "rateforge-theta.vercel.app",
+      "cta": "WATCH REEL  →",
+      "colophon": "FREE  ·  ZERO SIGNUP  ·  ZERO WATERMARKS"
+    }
+  ]
+}
