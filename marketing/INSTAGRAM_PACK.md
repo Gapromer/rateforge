@@ -118,3 +118,30 @@ Link in bio → rateforge-theta.vercel.app/tools/scope-creep-calculator/
 
 #freelance #freelancetips #scopecreep #pricing #webdev #uxdesign #solopreneur #clientmanagement #remotework
 ```
+
+---
+
+## E. Reel #4 (Late Fee — Versione Semplice + Voce Neurale + Copertina!)
+- **Video:** `marketing/instagram/rateforge-latefee-reel.mp4` (`1080×1920`, `30 fps`, `25,9 s`, voce default `en-US-AndrewNeural`, linguaggio semplice e diretto, musica ambient ducked automaticamente)
+- **Copertina (dal template):** `marketing/instagram/rateforge-latefee-reel-cover.png` (`1080×1920`, safe zone `3:4` e `1:1` verificate)
+
+### Caption Reel #4 (EN — breve, chiara e leggibile subito)
+```text
+Client didn't pay your invoice on time? Skip the awkward texts.
+
+Just use a simple 1.5% monthly late fee:
+
+• $3,500 invoice, 30 days late → +$52.50 ($3,552.50 total)
+• $3,500 invoice, 60 days late → +$105.00 ($3,605.00 total)
+
+Then pick your tone — Gentle, Firm, or Final — and copy a ready-to-send email in one click.
+
+Save this for the next time a payment runs late.
+
+Free tool (no login needed):
+Link in bio → rateforge-theta.vercel.app
+
+How many days late was the worst invoice you ever had? 👇
+
+#freelance #freelancer #freelancetips #invoicing #getpaid #solopreneur #webdesign #webdevelopment #remotework #smallbusiness
+```

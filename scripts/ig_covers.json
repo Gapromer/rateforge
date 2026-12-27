@@ -46,6 +46,53 @@
       "url": "rateforge-theta.vercel.app",
       "cta": "WATCH REEL  →",
       "colophon": "FREE  ·  ZERO SIGNUP  ·  ZERO WATERMARKS"
+    },
+    {
+      "id": "reel-04-latefee",
+      "output": "rateforge-latefee-reel-cover.png",
+      "episode": "REEL · 04",
+      "accent": "amber",
+      "kicker": "LATE INVOICE?",
+      "title_line1": "Client didn't",
+      "title_line2": "pay on time?",
+      "subtitle": "Add a simple fee + send 1-click email:",
+      "rows": [
+        {
+          "label": "Invoice",
+          "meta": "30 DAYS LATE",
+          "value": "$3,500",
+          "note": "Original bill",
+          "bar": 0.90,
+          "accent": "muted",
+          "highlight": false
+        },
+        {
+          "label": "Late Fee",
+          "badge": "1.5% / MONTH",
+          "value": "+$52.50",
+          "note": "60 days = +$105",
+          "bar": 0.35,
+          "accent": "amber",
+          "highlight": true
+        },
+        {
+          "label": "New Total",
+          "meta": "DUE NOW",
+          "value": "$3,552.50",
+          "note": "Ready to send",
+          "bar": 1.0,
+          "accent": "emerald",
+          "highlight": false
+        }
+      ],
+      "chips": [
+        "Gentle",
+        "Firm",
+        "Final Notice"
+      ],
+      "url": "rateforge-theta.vercel.app",
+      "cta": "WATCH REEL  →",
+      "colophon": "FREE  ·  NO LOGIN  ·  3 READY EMAILS"
     }
   ]
 }
