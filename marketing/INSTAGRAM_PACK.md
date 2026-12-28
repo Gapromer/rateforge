@@ -24,8 +24,11 @@ Link in bio: rateforge-theta.vercel.app
 
 ---
 
-## B. Reel / TikTok / Shorts (18–22 secondi — registra lo schermo vero!)
-**Perché funziona meglio di un video AI:** registrare 15 secondi reali mentre muovi gli slider su `https://rateforge-theta.vercel.app/` ferma subito lo scroll e sembra 100% autentico!
+## B. Reel #1 (Intro — Hourly Rate Trap)
+- **Video:** `marketing/instagram/rateforge-intro-reel.mp4` (`1080×1920`, `30 fps`, `18,5 s`, musica ambient stereo)
+- **Copertina (dal template):** `marketing/instagram/rateforge-intro-reel-cover.png` (`1080×1920`, safe zone `3:4` e `1:1` verificate)
+
+*(In alternativa, puoi anche registrare 15 secondi reali mentre muovi gli slider su `https://rateforge-theta.vercel.app/` in **Dark Mode** con CapCut/Instagram:)*
 
 **Come farlo gratis in 3 minuti (CapCut o app Instagram):**
 1. Apri `https://rateforge-theta.vercel.app/` sul telefono (o desktop in formato verticale) in **Dark Mode**.

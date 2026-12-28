@@ -1,6 +1,53 @@
 {
   "covers": [
     {
+      "id": "reel-01-intro",
+      "output": "rateforge-intro-reel-cover.png",
+      "episode": "REEL · 01",
+      "accent": "amber",
+      "kicker": "PRICING MISTAKE #1",
+      "title_line1": "Stop dividing",
+      "title_line2": "by 2,080 hours.",
+      "subtitle": "Real math for an $85,000 goal:",
+      "rows": [
+        {
+          "label": "Naive Math",
+          "meta": "$85K ÷ 2,080 HRS",
+          "value": "$41 / hr",
+          "note": "Underpriced by ~67%",
+          "bar": 0.33,
+          "accent": "red",
+          "highlight": false
+        },
+        {
+          "label": "Real Rate",
+          "badge": "1,196 BILLABLE HRS",
+          "value": "$125 / hr",
+          "note": "Taxes + overhead + 15%",
+          "bar": 1.0,
+          "accent": "emerald",
+          "highlight": true
+        },
+        {
+          "label": "Target Net",
+          "meta": "AFTER TAX (28%)",
+          "value": "$85,000",
+          "note": "$1,000 / day rate",
+          "bar": 0.68,
+          "accent": "muted",
+          "highlight": false
+        }
+      ],
+      "chips": [
+        "1,196 Hrs/Yr",
+        "+15% Buffer",
+        "Free Tool"
+      ],
+      "url": "rateforge-theta.vercel.app",
+      "cta": "WATCH REEL  →",
+      "colophon": "FREE  ·  ZERO SIGNUP  ·  REAL RATE MATH"
+    },
+    {
       "id": "reel-02-3tier",
       "output": "rateforge-3tier-reel-cover.png",
       "episode": "REEL · 02",
