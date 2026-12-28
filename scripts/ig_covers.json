@@ -93,6 +93,100 @@
       "url": "rateforge-theta.vercel.app",
       "cta": "WATCH REEL  →",
       "colophon": "FREE  ·  NO LOGIN  ·  3 READY EMAILS"
+    },
+    {
+      "id": "reel-03-scopecreep",
+      "output": "rateforge-scopecreep-reel-cover.png",
+      "episode": "REEL · 03",
+      "accent": "red",
+      "kicker": "PROFIT LEAK",
+      "title_line1": "One quick change",
+      "title_line2": "costs $22,500/yr.",
+      "subtitle": "Real math on a $6,000 project:",
+      "rows": [
+        {
+          "label": "Quoted Deal",
+          "meta": "48 HOURS",
+          "value": "$125 / hr",
+          "note": "Healthy target rate",
+          "bar": 1.0,
+          "accent": "emerald",
+          "highlight": false
+        },
+        {
+          "label": "+18 Unpaid Hours",
+          "badge": "−27% PAY CUT",
+          "value": "$91 / hr",
+          "note": "66 total hours",
+          "bar": 0.73,
+          "accent": "red",
+          "highlight": true
+        },
+        {
+          "label": "10 Projects / Yr",
+          "meta": "FREE WORK",
+          "value": "−$22,500",
+          "note": "Given away yearly",
+          "bar": 0.86,
+          "accent": "red",
+          "highlight": false
+        }
+      ],
+      "chips": [
+        "$2,250 / Proj",
+        "1-Click Email",
+        "Free Tool"
+      ],
+      "url": "rateforge-theta.vercel.app",
+      "cta": "WATCH REEL  →",
+      "colophon": "FREE  ·  ZERO SIGNUP  ·  CHANGE-ORDER FIX"
+    },
+    {
+      "id": "reel-05-invoice",
+      "output": "rateforge-invoice-reel-cover.png",
+      "episode": "REEL · 05",
+      "accent": "emerald",
+      "kicker": "FREE INVOICE PDF",
+      "title_line1": "Send clean bills.",
+      "title_line2": "Zero watermarks.",
+      "subtitle": "Built free in 30 seconds — no login:",
+      "rows": [
+        {
+          "label": "UI/UX Sprint",
+          "meta": "1 × $1,800",
+          "value": "$1,800",
+          "note": "Discovery & design",
+          "bar": 0.56,
+          "accent": "muted",
+          "highlight": false
+        },
+        {
+          "label": "Amount Due",
+          "badge": "NO WATERMARK",
+          "value": "$3,240",
+          "note": "Due in 14 days",
+          "bar": 1.0,
+          "accent": "emerald",
+          "highlight": true
+        },
+        {
+          "label": "Build & QA Launch",
+          "meta": "12 × $120",
+          "value": "$1,440",
+          "note": "Auto tax & CSV",
+          "bar": 0.44,
+          "accent": "muted",
+          "highlight": false
+        }
+      ],
+      "chips": [
+        "Save PDF",
+        "Export CSV",
+        "100% Free"
+      ],
+      "url": "rateforge-theta.vercel.app",
+      "cta": "WATCH REEL  →",
+      "colophon": "FREE  ·  NO SIGNUP  ·  PRIVATE IN BROWSER"
     }
   ]
 }

@@ -97,8 +97,9 @@ Do you send 1 flat price or 3 options right now? 👇
 
 ---
 
-## D. Reel #3 (Pillola Scope Creep — con Voce Neurale + Sottotitoli!)
-File pronto: `marketing/instagram/rateforge-scopecreep-reel.mp4` (`1080×1920`, `30 fps`, `29,3 s`, voce default `en-US-AndrewNeural`, musica ambient ducked automaticamente).
+## D. Reel #3 (Pillola Scope Creep — con Voce Neurale + Sottotitoli + Copertina!)
+- **Video:** `marketing/instagram/rateforge-scopecreep-reel.mp4` (`1080×1920`, `30 fps`, `29,3 s`, voce default `en-US-AndrewNeural`, musica ambient ducked automaticamente)
+- **Copertina (dal template):** `marketing/instagram/rateforge-scopecreep-reel-cover.png` (`1080×1920`, safe zone `3:4` e `1:1` verificate)
 
 ### Caption Reel #3 (EN)
 ```text
@@ -144,4 +145,31 @@ Link in bio → rateforge-theta.vercel.app
 How many days late was the worst invoice you ever had? 👇
 
 #freelance #freelancer #freelancetips #invoicing #getpaid #solopreneur #webdesign #webdevelopment #remotework #smallbusiness
+```
+
+---
+
+## F. Reel #5 (Free Invoice PDF — Zero Watermarks + Voce Neurale + Copertina!)
+- **Video:** `marketing/instagram/rateforge-invoice-reel.mp4` (`1080×1920`, `30 fps`, `22,0 s`, voce default `en-US-AndrewNeural`, anteprima PDF chiara su sfondo scuro, musica ambient ducked automaticamente)
+- **Copertina (dal template):** `marketing/instagram/rateforge-invoice-reel-cover.png` (`1080×1920`, safe zone `3:4` e `1:1` verificate)
+
+### Caption Reel #5 (EN — breve, chiara e ad alto salvataggio)
+```text
+Stop paying $19/month just to remove a logo from your invoice PDF.
+
+Build clean, professional bills in 30 seconds — completely free:
+
+• Type your line items (ex: $1,800 sprint + 12 × $120 build = $3,240)
+• Auto total, VAT/sales tax & due date
+• Export clean PDF or CSV — zero watermarks, zero forced logos
+
+Runs 100% in your browser. No login, no email wall.
+
+Save this so you never fight an ugly invoice template again.
+
+Link in bio → rateforge-theta.vercel.app
+
+What do you use to make invoices right now? 👇
+
+#freelance #freelancer #invoice #freelancetips #invoicing #solopreneur #webdesign #webdevelopment #uxdesign #remotework
 ```
